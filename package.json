@@ -1,0 +1,8 @@
+{
+  "name": "ksl",
+  "private": true,
+  "description": "Khmer Science Lab: static Khmer physics labs",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

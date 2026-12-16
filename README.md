@@ -24,7 +24,7 @@ Then open http://localhost:8000/.
 
 ## Deploy on Vercel
 
-Import this repo on vercel.com (Add New > Project), framework preset **Other**, no build command, output directory left as the repo root. `vercel.json` only turns on trailing slashes so `/circuit-lab` and `/circuit-lab/` land on the same page.
+Import this repo on vercel.com (Add New > Project) and keep the default settings. Vercel runs `npm run build`, which copies the pages into `public/` with no dependencies, and serves that folder. `vercel.json` fixes those settings (no framework, `npm run build`, output `public`) so the dashboard settings do not matter, and turns on trailing slashes so `/circuit-lab` and `/circuit-lab/` land on the same page.
 
 ## Planned labs
 
