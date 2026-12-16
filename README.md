@@ -6,7 +6,7 @@ Interactive physics labs in Khmer for secondary school students. Phone-first, no
 
 | Path | Page |
 |---|---|
-| `/` | Home page linking to the labs |
+| `/` | Home page: an interactive countryside village scene (water tank, ox cart, water drop on a lotus leaf, house lights); each activity opens its lab, with a plain list of labs below |
 | `/circuit-lab/` | Simple electric circuits, grade 7 |
 | `/pressure-lab/` | Liquid pressure, grade 7 |
 

@@ -4,64 +4,366 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>មន្ទីរពិសោធន៍វិទ្យាសាស្ត្រខ្មែរ · Khmer Science Lab</title>
-<meta name="description" content="មន្ទីរពិសោធន៍រូបវិទ្យាអន្តរកម្ម ជាភាសាខ្មែរ សម្រាប់សិស្សមធ្យមសិក្សា">
+<meta name="description" content="មួយថ្ងៃនៅភូមិជនបទ៖ ចុចលើសកម្មភាពក្នុងរូប ដើម្បីចូលពិសោធន៍រូបវិទ្យាអន្តរកម្ម ជាភាសាខ្មែរ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f6f8fc;--ink:#14202b;--mut:#566372;--band:#1748c9;--card:#fff;--line:#d3dbea;--soon:#eef1f6}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1420;--ink:#e8eef6;--mut:#9fb0c3;--band:#18389a;--card:#111b2b;--line:#2a3a55;--soon:#152034}}
+:root{color-scheme:light;--bg:#f6f8fc;--ink:#14202b;--mut:#566372;--band:#1748c9;--link:#1748c9;--card:#fff;--line:#d3dbea;--soon:#eef1f6;
+--sky1:#6fbcef;--sky2:#e4f5ff;--cloud:#fff;--hill:#93c290;--hill2:#6e9f6c;--rice1:#86c957;--rice2:#a3d86a;--rice3:#74b84b;--ricest:#4f8f30;--dike:#cdb27a;--paddyw:#8fd0e8;
+--yard:#dcc391;--road:#c9a56e;--rut:#b08c56;--water:#5db2d8;--ripple:#e8f7ff;--leaf:#4f9e3f;--leaf2:#2f7428;--wood:#7d4f2c;--wood2:#a46c3c;--roof:#b4542e;--roof2:#8e3e20;
+--win:#4a3626;--tank:#2f6fd1;--clay:#a8552f;--straw:#e2b94b;--ox:#f3ecdc;--ox2:#d9cdb4;--oxleg:#8c7f69;--trunk:#6b4a2f;--palm:#3d8a35;--palm2:#2c6b26;--pipe:#8f99a6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1420;--ink:#e8eef6;--mut:#9fb0c3;--band:#18389a;--link:#8fb0ff;--card:#111b2b;--line:#2a3a55;--soon:#152034;
+--sky1:#0b1430;--sky2:#463a6b;--cloud:#55507a;--hill:#24423d;--hill2:#1a322e;--rice1:#2e5a2b;--rice2:#376932;--rice3:#284f25;--ricest:#1d3d1b;--dike:#5c4c34;--paddyw:#2c4f6e;
+--yard:#4f412c;--road:#4c3d29;--rut:#3c3020;--water:#1e4a66;--ripple:#6d8fb3;--leaf:#2d6328;--leaf2:#1c4519;--wood:#4e3220;--wood2:#6a4529;--roof:#6e3420;--roof2:#4f2414;
+--win:#f2c55c;--tank:#24528f;--clay:#6e3920;--straw:#8f7633;--ox:#bdb4a2;--ox2:#9d937f;--oxleg:#6a604f;--trunk:#3e2b1c;--palm:#22502a;--palm2:#173b1d;--pipe:#5b6470}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Khmer",system-ui,sans-serif;line-height:1.7}
-header{background:var(--band);color:#fff;padding:28px 16px 32px}
-.wrap{max-width:880px;margin:auto}
-h1{font-size:clamp(26px,6.5vw,40px);line-height:1.35;margin:0 0 6px;font-weight:700}
-header p{margin:0;font-size:16px;opacity:.92}
-.badge{display:inline-block;margin-top:12px;font-size:13px;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px}
-main{padding:20px 16px 40px}
-h2{font-size:20px;margin:8px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:inherit;text-decoration:none}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Khmer","Khmer OS",system-ui,sans-serif;line-height:1.7}
+header{background:var(--band);color:#fff;padding:14px 16px 16px}
+.wrap{max-width:1100px;margin:auto}
+h1{font-size:clamp(22px,5.6vw,34px);line-height:1.35;margin:0;font-weight:700}
+header p{margin:2px 0 0;font-size:15px;opacity:.93}
+.badge{display:inline-block;margin-top:6px;font-size:12px;background:rgba(255,255,255,.18);border-radius:999px;padding:1px 10px}
+/* stage: scene + story panel */
+.stage{max-width:1100px;margin:auto;padding:12px;display:grid;gap:14px}
+@media (min-width:880px){.stage{grid-template-columns:auto minmax(300px,380px);justify-content:center;align-items:start;padding:20px 16px}}
+.scene-box{position:relative;width:min(100%,calc(82vh * .87));margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(10,30,60,.18);background:var(--sky2)}
+.scene-box svg{display:block;width:100%;height:auto}
+.hs{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;min-height:40px;padding:3px 12px 3px 5px;border-radius:999px;
+background:rgba(255,255,255,.95);color:#14202b;border:2px solid #fff;font:700 14px/1.3 inherit;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.28);text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hs .n{position:relative;flex:0 0 26px;height:26px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-size:13px}
+.hs .n::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #ffd23f;animation:pulse 2.2s ease-out infinite}
+.hs.soon .n{background:#6f7a89}
+.hs:hover,.hs:focus-visible{outline:3px solid #ffd23f;outline-offset:1px}
+.hs[aria-current=true]{background:#ffd23f;border-color:#ffd23f}
+.hs[aria-current=true] .n::after{animation:none;border-color:transparent}
+@keyframes pulse{0%{transform:scale(.8);opacity:1}80%,100%{transform:scale(1.5);opacity:0}}
+.hint{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:10px auto 0;font-size:14px;color:var(--mut);text-align:center}
+.start{border:0;border-radius:999px;background:var(--band);color:#fff;font:700 15px/1.4 inherit;font-family:inherit;min-height:44px;padding:6px 18px;cursor:pointer}
+.start:focus-visible,.sheet button:focus-visible,.go-btn:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+/* story panel: bottom sheet on phones, side panel on wide screens */
+.sheet{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px}
+.sh-k{margin:0;font-size:13px;font-weight:700;color:var(--link)}
+.sheet h2{margin:2px 0 4px;font-size:21px;line-height:1.45}
+.sheet h2:focus{outline:none}
+.sh-s{margin:0 0 10px;font-size:16px}
+.sh-lab{margin:0 0 12px;font-size:14px;color:var(--mut)}
+.sh-lab b{color:var(--ink)}
+.sh-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.go-btn{display:inline-flex;align-items:center;min-height:46px;padding:6px 18px;border-radius:12px;background:var(--band);color:#fff;font-weight:700;text-decoration:none}
+.soon-tag{display:inline-flex;align-items:center;min-height:46px;padding:6px 16px;border-radius:12px;background:var(--soon);color:var(--mut);font-weight:700;border:1px dashed var(--line)}
+.nx,.x{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:46px;padding:4px 14px;font:600 15px/1.3 inherit;font-family:inherit;cursor:pointer}
+.x{position:absolute;top:8px;inset-inline-end:8px;min-height:40px;width:40px;padding:0;font-size:20px;line-height:1}
+.sh-card{position:relative}
+.sh-card[hidden],.sh-intro[hidden]{display:none}
+.sh-intro h2{font-size:19px}
+.sh-intro p{margin:0;color:var(--mut);font-size:15px}
+@media (max-width:879px){
+  .sheet{position:fixed;z-index:10;left:8px;right:8px;bottom:8px;max-width:560px;margin:0 auto;box-shadow:0 -4px 24px rgba(0,0,0,.25);transform:translateY(calc(100% + 16px));transition:transform .28s ease;max-height:70vh;overflow:auto}
+  body.open .sheet{transform:none}
+  .sh-intro{display:none}
+  body.open main.list{padding-bottom:300px}
+}
+@media (min-width:880px){.sheet{position:sticky;top:16px}.x{display:none}.hint{display:none}}
+/* scene animation */
+.cloud{animation:drift 40s ease-in-out infinite alternate}
+.cloud.c2{animation-duration:55s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translateX(40px)}}
+.palm{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
+.palm.b{animation-delay:-2s}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg)}}
+.night{display:none}
+@media (prefers-color-scheme:dark){.night{display:inline}.day{display:none}}
+.dusk{fill:#1d2050;opacity:0;transition:opacity .6s}
+.lit{opacity:0;transition:opacity .6s}
+.jet{fill:none;stroke:#3a9ad9;stroke-width:3;stroke-linecap:round;stroke-dasharray:3 4;opacity:0;transition:opacity .3s}
+.tank-wave{opacity:0}
+.win{fill:var(--win);transition:fill .4s}
+.glow{opacity:0;transition:opacity .5s}
+@media (prefers-color-scheme:dark){.glow.always{opacity:.55}}
+.bulb{fill:#9a8f75;transition:fill .4s}
+#cart{transition:transform .6s}
+.wheel,.drop{transform-box:fill-box;transform-origin:center}
+.drop{transition:transform .5s}
+.scene-box.act-water .jet{opacity:1;animation:flow .5s linear infinite}
+.scene-box.act-water .tank-wave{opacity:1;animation:wave 1.4s ease-in-out infinite alternate}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@keyframes wave{to{transform:translateX(4px)}}
+.scene-box.act-cart #cart{animation:roll 3.2s ease-in-out infinite alternate}
+.scene-box.act-cart .wheel{animation:spin 1.6s linear infinite}
+.scene-box.act-cart .legs{animation:step .4s ease-in-out infinite alternate}
+@keyframes roll{from{transform:translateX(-4px)}to{transform:translateX(20px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes step{to{transform:translateY(-1.5px)}}
+.scene-box.act-drop .drop{transform:scale(1.9)}
+.scene-box.act-house .dusk{opacity:.42}
+.scene-box.act-house .lit{opacity:1}
+.scene-box.act-house .win{fill:#ffe27a}
+.scene-box.act-house .glow{opacity:.9}
+.scene-box.act-house .bulb{fill:#fff2a8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene-box.act-water .jet{stroke-dasharray:none}}
+/* plain list of labs */
+main.list{max-width:1100px;margin:auto;padding:8px 16px 32px}
+main.list h2{font-size:20px;margin:8px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:inherit;text-decoration:none}
 a.card:hover,a.card:focus-visible{border-color:var(--band);box-shadow:0 2px 10px rgba(23,72,201,.15)}
-.ic{flex:0 0 52px;height:52px;border-radius:12px;background:var(--band);display:grid;place-items:center}
-.ic svg{width:32px;height:32px}
-.card h3{margin:0;font-size:18px;line-height:1.45}
+.ic{flex:0 0 48px;height:48px;border-radius:12px;background:var(--band);display:grid;place-items:center}
+.ic svg{width:30px;height:30px}
+.card h3{margin:0;font-size:17px;line-height:1.45}
 .card p{margin:2px 0 0;font-size:14px;color:var(--mut)}
-.go{display:inline-block;margin-top:8px;font-weight:600;color:var(--band)}
-@media (prefers-color-scheme:dark){.go{color:#7aa2ff}}
+.card .v{color:var(--ink)}
+.go{display:inline-block;margin-top:6px;font-weight:600;color:var(--link)}
 .soon{background:var(--soon);border-style:dashed}
 .soon .ic{background:var(--mut)}
-footer{max-width:880px;margin:auto;padding:0 16px 32px;font-size:13px;color:var(--mut)}
+footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <h1>មន្ទីរពិសោធន៍វិទ្យាសាស្ត្រខ្មែរ</h1>
-  <p>សាកល្បងពិសោធន៍រូបវិទ្យាដោយខ្លួនឯង នៅលើទូរសព្ទ ឬកុំព្យូទ័រ</p>
+  <p>មួយថ្ងៃនៅភូមិជនបទ៖ ចុចលើស្លាកក្នុងរូប ដើម្បីរកមើលរូបវិទ្យាដែលលាក់ក្នុងជីវិតប្រចាំថ្ងៃ</p>
   <span class="badge">កំណែសាកល្បង</span>
 </div></header>
 
-<main class="wrap">
-  <h2>មន្ទីរពិសោធន៍</h2>
+<div class="stage">
+<div>
+<div class="scene-box" id="box">
+<svg id="scene" viewBox="0 40 400 460" role="img" aria-labelledby="scene-t">
+<title id="scene-t">ភូមិនៅជនបទ៖ វាលស្រែ ដើមត្នោត ផ្ទះឈើខ្ពស់ ធុងទឹកលើជើងខ្ពស់ រទេះគោ និងស្រះឈូក</title>
+<defs>
+  <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+  <radialGradient id="g-glow"><stop offset="0" stop-color="#ffe27a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g-sun"><stop offset=".45" stop-color="#ffe680" stop-opacity=".9"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient>
+  <pattern id="p-rice" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M2.5 7l1-4.5M4.5 7V1.8M6.5 7l-1-4.5" stroke="var(--ricest)" stroke-width=".8" fill="none" stroke-linecap="round"/></pattern>
+  <symbol id="palm" viewBox="0 0 60 130" overflow="visible">
+    <path d="M30 130C28.5 98 32 62 30 31" stroke="var(--trunk)" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+    <path d="M30 30Q16.8 27 6 36M30 30Q18.1 22.4 8.4 21.7M30 30Q21.8 18.7 15 15M30 30Q27.1 16.7 24.7 11.3M30 30Q32.9 16.7 35.3 11.3M30 30Q38.2 18.7 45 15M30 30Q41.9 22.4 51.6 21.7M30 30Q43.2 27 54 36M30 30Q38.9 30.4 46.2 42.2M30 30Q36.2 33.2 41.2 47.3M30 30Q32.2 34.7 34 50M30 30Q27.8 34.7 26 50M30 30Q23.8 33.2 18.8 47.3M30 30Q21.1 30.4 13.8 42.2" stroke="var(--palm)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <circle cx="30" cy="30" r="5.5" fill="var(--palm2)"/><circle cx="27" cy="35" r="2.4" fill="var(--trunk)"/><circle cx="32.5" cy="35.5" r="2.4" fill="var(--trunk)"/>
+  </symbol>
+  <clipPath id="clip-drop"><circle cx="256" cy="458" r="6.2"/></clipPath>
+</defs>
+
+<!-- sky, sun or moon, clouds -->
+<rect width="400" height="240" fill="url(#g-sky)"/>
+<g class="day"><circle cx="330" cy="62" r="42" fill="url(#g-sun)"/><circle cx="330" cy="62" r="19" fill="#ffd34d"/></g>
+<g class="night" fill="#fff8dc"><path d="M330 45a17 17 0 1 0 12 29a13 13 0 1 1-12-29z"/><circle cx="60" cy="40" r="1.3"/><circle cx="120" cy="22" r="1"/><circle cx="200" cy="55" r="1.4"/><circle cx="250" cy="28" r="1"/><circle cx="380" cy="110" r="1.2"/><circle cx="30" cy="100" r="1"/><circle cx="165" cy="95" r="1"/></g>
+<g class="cloud" fill="var(--cloud)" opacity=".9"><ellipse cx="70" cy="70" rx="30" ry="10"/><ellipse cx="88" cy="62" rx="18" ry="11"/><ellipse cx="60" cy="63" rx="14" ry="8"/></g>
+<g class="cloud c2" fill="var(--cloud)" opacity=".75"><ellipse cx="215" cy="110" rx="26" ry="8"/><ellipse cx="228" cy="104" rx="14" ry="8"/></g>
+
+<!-- far hills with a small temple -->
+<path d="M0 196Q40 170 80 184Q120 160 170 182Q220 166 260 186Q310 168 350 180Q380 172 400 182V215H0Z" fill="var(--hill)"/>
+<g fill="var(--hill2)"><rect x="112" y="165" width="16" height="7"/><path d="M106 166L120 156L134 166Z"/><path d="M110 158L120 150L130 158Z"/><path d="M119 150h2v-10h-2z"/></g>
+
+<!-- rice paddies -->
+<rect y="204" width="400" height="296" fill="var(--rice1)"/>
+<rect y="204" width="400" height="18" fill="var(--rice2)"/>
+<rect y="222" width="400" height="22" fill="var(--rice3)"/>
+<rect y="272" width="400" height="34" fill="var(--rice2)"/>
+<rect y="306" width="400" height="40" fill="var(--rice3)"/>
+<path d="M0 248H150L138 270H0Z" fill="var(--paddyw)" opacity=".7"/>
+<path d="M14 256H70M30 264H100" stroke="#fff" stroke-width="1" opacity=".5"/>
+<rect y="204" width="400" height="142" fill="url(#p-rice)" opacity=".55"/>
+<g stroke="var(--dike)" fill="none" stroke-linecap="round"><path d="M0 222H400" stroke-width="1.6"/><path d="M0 244H400" stroke-width="2"/><path d="M0 272H400" stroke-width="2.6"/><path d="M0 306H400" stroke-width="3.2"/><path d="M110 204L38 346" stroke-width="2.4"/><path d="M290 204L362 346" stroke-width="2.4"/></g>
+
+<!-- far sugar palms -->
+<use href="#palm" class="palm" x="6" y="164" width="19" height="41"/>
+<use href="#palm" class="palm b" x="24" y="170" width="16" height="35"/>
+<use href="#palm" class="palm" x="140" y="168" width="17" height="37"/>
+<use href="#palm" class="palm b" x="236" y="162" width="20" height="43"/>
+<use href="#palm" class="palm" x="256" y="171" width="15" height="33"/>
+<use href="#palm" class="palm b" x="4" y="234" width="30" height="65"/>
+
+<!-- yard -->
+<path d="M118 340L400 334V380H108Z" fill="var(--yard)"/>
+
+<!-- power pole and wire to the house -->
+<g stroke="var(--wood)" stroke-linecap="round" fill="none"><path d="M386 364V232" stroke-width="4"/><path d="M376 240H396" stroke-width="3"/></g>
+<path d="M378 240Q364 264 347 285M394 240Q399 246 402 244" stroke="#3b3b3b" stroke-width="1.2" fill="none"/>
+
+<!-- water tower, pipe, tap and jar -->
+<g stroke="var(--wood)" stroke-linecap="round" fill="none"><path d="M170 362L176 262M206 362L200 262" stroke-width="4"/><path d="M172 334L204 300M204 334L172 300" stroke-width="2.2"/></g>
+<rect x="164" y="226" width="48" height="38" rx="7" fill="var(--tank)"/>
+<rect x="178" y="220" width="20" height="8" rx="3" fill="var(--tank)"/>
+<path d="M169 238h38" stroke="#fff" stroke-width="1.2" opacity=".35"/>
+<path class="tank-wave" d="M168 246q5-3 10 0t10 0t10 0t10 0" stroke="#bfe6ff" stroke-width="1.6" fill="none"/>
+<path d="M200 264V346H228V330M182 264V318H162" stroke="var(--pipe)" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+<rect x="157" y="313" width="7" height="9" rx="1.5" fill="var(--pipe)"/><rect x="158" y="309" width="5" height="3" fill="#d24b3e"/>
+<path class="jet" d="M158 321Q151 324 148 339"/>
+<g fill="var(--clay)"><ellipse cx="148" cy="352" rx="14" ry="11"/><rect x="141" y="338" width="14" height="6"/><ellipse cx="148" cy="339" rx="9" ry="2.6" fill="var(--wood)"/></g>
+
+<!-- stilt house -->
+<g>
+  <g fill="var(--wood)"><rect x="224" y="328" width="5" height="36"/><rect x="254" y="328" width="5" height="36"/><rect x="284" y="328" width="5" height="36"/><rect x="314" y="328" width="5" height="36"/><rect x="342" y="328" width="5" height="36"/></g>
+  <path d="M229 344Q244 357 254 344" stroke="#d65d5d" stroke-width="2.6" fill="none"/>
+  <circle class="glow" cx="304" cy="346" r="18" fill="url(#g-glow)"/>
+  <path d="M304 330v11" stroke="#333" stroke-width="1"/><circle class="bulb" cx="304" cy="344" r="3.6"/>
+  <rect x="216" y="322" width="138" height="8" fill="var(--wood)"/>
+  <rect x="222" y="280" width="126" height="44" fill="var(--wood2)"/>
+  <path d="M222 291H348M222 302H348M222 313H348" stroke="var(--wood)" stroke-width="1" opacity=".5"/>
+  <circle class="glow always" cx="247" cy="300" r="22" fill="url(#g-glow)"/>
+  <circle class="glow always" cx="323" cy="300" r="22" fill="url(#g-glow)"/>
+  <rect class="win" x="236" y="289" width="22" height="22"/><rect class="win" x="312" y="289" width="22" height="22"/>
+  <path d="M243.5 289v22M250.5 289v22M319.5 289v22M326.5 289v22" stroke="var(--wood)" stroke-width="1.4"/>
+  <g fill="var(--wood)"><rect x="229" y="289" width="7" height="22"/><rect x="258" y="289" width="7" height="22"/><rect x="305" y="289" width="7" height="22"/><rect x="334" y="289" width="7" height="22"/></g>
+  <rect x="275" y="291" width="20" height="31" fill="var(--wood)"/><circle cx="291" cy="307" r="1.2" fill="#e2b94b"/>
+  <rect x="340" y="282" width="6" height="8" rx="1" fill="#cfd6de"/>
+  <path d="M206 285L285 225L364 285Z" fill="var(--roof)"/>
+  <path d="M206 285H364L358 291H212Z" fill="var(--roof2)"/>
+  <path d="M244 281L285 250L326 281Z" fill="var(--roof2)" opacity=".55"/>
+  <path d="M285 226q-4-9 3-14M206 285q-8-1-11-10M364 285q8-1 11-10" stroke="var(--roof2)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <g stroke="var(--wood)" stroke-width="2.2" stroke-linecap="round"><path d="M280 330L274 364M294 330L300 364M279 338h16M278 346h18M277 354h20"/></g>
+</g>
+
+<!-- road -->
+<path d="M0 380Q200 372 400 384V414Q200 404 0 412Z" fill="var(--road)"/>
+<path d="M0 391Q200 384 400 395M0 403Q200 395 400 406" stroke="var(--rut)" stroke-width="1.2" fill="none" stroke-dasharray="10 6"/>
+
+<!-- ox cart -->
+<g id="cart">
+  <path d="M44 384Q68 356 94 384Z" fill="var(--straw)"/>
+  <path d="M54 380l4-10M66 378l1-14M78 379l-3-11M86 382l-4-7" stroke="#b58c2a" stroke-width="1.2"/>
+  <path d="M40 384H98L94 396H44Z" fill="var(--wood2)"/>
+  <path d="M94 390L128 386" stroke="var(--wood)" stroke-width="3" stroke-linecap="round"/>
+  <g class="wheel"><circle cx="66" cy="400" r="13" fill="none" stroke="var(--wood)" stroke-width="3"/><path d="M66 387V413M53 400H79M57 391L75 409M75 391L57 409" stroke="var(--wood)" stroke-width="1.6"/><circle cx="66" cy="400" r="2.6" fill="var(--wood)"/></g>
+  <g fill="var(--ox2)" transform="translate(-5 -3)"><rect x="130" y="378" width="32" height="16" rx="8"/><ellipse cx="139" cy="378" rx="6" ry="4"/><ellipse cx="167" cy="383" rx="6.5" ry="5"/></g>
+  <g class="legs" stroke="var(--oxleg)" stroke-width="3" stroke-linecap="round"><path d="M134 392v14M141 392v14M154 392v14M160 392v14"/></g>
+  <g fill="var(--ox)"><rect x="130" y="378" width="32" height="16" rx="8"/><ellipse cx="139" cy="378" rx="6" ry="4"/><ellipse cx="168" cy="384" rx="6.5" ry="5"/></g>
+  <path d="M165 380q-3-7 1-9M171 380q3-7-1-9" stroke="var(--oxleg)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <circle cx="170" cy="383" r="1" fill="#333"/>
+  <path d="M130 383q-5 6-2 12" stroke="var(--oxleg)" stroke-width="1.4" fill="none"/>
+  <path d="M128 378v10" stroke="var(--wood)" stroke-width="3" stroke-linecap="round"/>
+</g>
+
+<!-- pond with lotus and a water drop -->
+<path d="M400 422Q340 413 270 421Q186 431 194 466Q202 500 280 500H400Z" fill="var(--water)"/>
+<g stroke="var(--ripple)" fill="none" opacity=".5"><ellipse cx="300" cy="490" rx="16" ry="3"/><ellipse cx="382" cy="478" rx="10" ry="2"/></g>
+<g fill="var(--leaf)"><circle cx="360" cy="452" r="15"/><circle cx="318" cy="476" r="12"/><circle cx="296" cy="440" r="9"/></g>
+<path d="M360 452l-12-9" stroke="var(--water)" stroke-width="3"/>
+<path d="M384 446V428" stroke="var(--leaf2)" stroke-width="2"/>
+<g fill="#ef8fb0"><path d="M384 430q-8-5-5-14q7 3 5 14z"/><path d="M384 430q8-5 5-14q-7 3-5 14z"/><path d="M384 430q-3-9 0-16q3 7 0 16z" fill="#f7b6cb"/></g>
+<circle cx="250" cy="465" r="22" fill="var(--leaf)"/>
+<g stroke="var(--leaf2)" stroke-width=".9"><path d="M250 465L272 465M250 465L269 476M250 465L261 484M250 465L250 487M250 465L239 484M250 465L231 476M250 465L228 465M250 465L231 454M250 465L239 446M250 465L250 443M250 465L261 446M250 465L269 454"/></g>
+<g class="drop">
+  <g clip-path="url(#clip-drop)"><circle cx="256" cy="458" r="7" fill="var(--leaf)"/><g transform="translate(256 458) scale(2) translate(-256 -458)" stroke="var(--leaf2)" stroke-width="1"><path d="M250 465L272 465M250 465L269 454M250 465L261 446M250 465L269 476"/></g></g>
+  <circle cx="256" cy="458" r="6.2" fill="#dff3ff" fill-opacity=".28" stroke="#fff" stroke-width=".8" stroke-opacity=".9"/>
+  <ellipse cx="253.6" cy="455.4" rx="1.8" ry="1.2" fill="#fff"/>
+</g>
+
+<!-- haystacks, foreground palm, grass -->
+<path d="M16 468Q46 410 76 468Z" fill="var(--straw)"/><path d="M46 422V410" stroke="var(--wood)" stroke-width="2"/>
+<path d="M24 454q11-4 22 0t22 0" stroke="#b58c2a" stroke-width="1.2" fill="none"/>
+<path d="M84 472Q99 446 114 472Z" fill="var(--straw)" opacity=".9"/>
+<use href="#palm" class="palm b" x="166" y="402" width="44" height="96"/>
+<g stroke="var(--ricest)" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M130 488l-3-8M134 488v-9M138 488l3-8M20 492l-3-8M24 492v-9M28 492l3-8M216 432l-4-8M220 432v-9"/></g>
+
+<!-- evening light for the house story -->
+<rect class="dusk" width="400" height="500" pointer-events="none"/>
+<g class="lit" pointer-events="none"><circle cx="247" cy="300" r="24" fill="url(#g-glow)"/><circle cx="323" cy="300" r="24" fill="url(#g-glow)"/><circle cx="304" cy="346" r="18" fill="url(#g-glow)"/><rect x="236" y="289" width="22" height="22" fill="#ffe27a"/><rect x="312" y="289" width="22" height="22" fill="#ffe27a"/><path d="M243.5 289v22M250.5 289v22M319.5 289v22M326.5 289v22" stroke="var(--wood)" stroke-width="1.4"/><circle cx="304" cy="344" r="3.6" fill="#fff2a8"/></g>
+</svg>
+<a class="hs" href="pressure-lab/" data-i="0" style="--x:25%;--y:41.7%" aria-label="១ ធុងទឹក · សម្ពាធវត្ថុរាវ"><span class="n">១</span>ធុងទឹក</a>
+<a class="hs soon" href="#lab-force" data-i="1" style="--x:21%;--y:86.5%" aria-label="២ រទេះគោ · កម្លាំង និងចលនា · មកដល់ឆាប់ៗ"><span class="n">២</span>រទេះគោ</a>
+<a class="hs soon" href="#lab-lens" data-i="2" style="--x:79.5%;--y:84.3%" aria-label="៣ ដំណក់ទឹក · ចំណាំងបែរ និងកញ្ចក់ · មកដល់ឆាប់ៗ"><span class="n">៣</span>ដំណក់ទឹក</a>
+<a class="hs" href="circuit-lab/" data-i="3" style="--x:71.25%;--y:34.8%" aria-label="៤ ភ្លើងផ្ទះ · សៀគ្វីអគ្គិសនីសាមញ្ញ"><span class="n">៤</span>ភ្លើងផ្ទះ</a>
+</div>
+<p class="hint"><span>ចុចលើស្លាកលេខ ១ ដល់ ៤ ដើម្បីដើរតាមរឿង</span><button class="start" id="start" type="button">ចាប់ផ្តើមរឿង</button></p>
+</div>
+
+<section class="sheet" id="sheet" aria-live="polite">
+  <div class="sh-intro" id="intro">
+    <h2>មួយថ្ងៃនៅភូមិ</h2>
+    <p>ពីព្រឹកដល់ល្ងាច អ្នកភូមិប្រើរូបវិទ្យាគ្រប់ពេល ទោះបីគេមិនបានដឹងក៏ដោយ។ ចុចលើស្លាកលេខ ១ ដល់ ៤ ក្នុងរូប ដើម្បីដើរតាមរឿង ហើយចូលពិសោធន៍។</p>
+    <p style="margin-top:12px"><button class="start" type="button" data-start>ចាប់ផ្តើមរឿង</button></p>
+  </div>
+  <div class="sh-card" id="card" role="dialog" aria-labelledby="sh-t" hidden>
+    <button class="x" id="close" type="button" aria-label="បិទ">×</button>
+    <p class="sh-k" id="sh-k"></p>
+    <h2 id="sh-t" tabindex="-1"></h2>
+    <p class="sh-s" id="sh-s"></p>
+    <p class="sh-lab" id="sh-l"></p>
+    <div class="sh-row"><span id="sh-go"></span><button class="nx" id="next" type="button">បន្ទាប់ →</button></div>
+  </div>
+</section>
+</div>
+
+<main class="list">
+  <h2>មន្ទីរពិសោធន៍ទាំងអស់</h2>
   <div class="grid">
-    <a class="card" href="circuit-lab/">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="13" r="7"/><path d="M12.5 20v3h7v-3M13 26h6M13.5 13l2.5 3 2.5-3"/></svg></span>
-      <span><h3>សៀគ្វីអគ្គិសនីសាមញ្ញ</h3><p>រូបវិទ្យា ថ្នាក់ទី៧ · ថ្ម អំពូល កុងតាក់ ស៊េរី និងប៉ារ៉ាឡែល</p><span class="go">ចូលពិសោធន៍ →</span></span>
-    </a>
-    <a class="card" href="pressure-lab/">
+    <a class="card" href="pressure-lab/" id="lab-pressure">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4c4 6 8 10.5 8 15a8 8 0 0 1-16 0c0-4.5 4-9 8-15z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg></span>
-      <span><h3>សម្ពាធវត្ថុរាវ</h3><p>រូបវិទ្យា ថ្នាក់ទី៧ · ធុងទឹក ម៉ាស៊ីនលើកឡាន និងជីវិតប្រចាំថ្ងៃ</p><span class="go">ចូលពិសោធន៍ →</span></span>
+      <span><h3>សម្ពាធវត្ថុរាវ</h3><p>រូបវិទ្យា ថ្នាក់ទី៧ · ធុងទឹក ម៉ាស៊ីនលើកឡាន និងជីវិតប្រចាំថ្ងៃ</p><p class="v">នៅក្នុងភូមិ៖ ធុងទឹកលើជើងខ្ពស់</p><span class="go">ចូលពិសោធន៍ →</span></span>
     </a>
-    <div class="card soon">
+    <div class="card soon" id="lab-force">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14M15 16l6 6-6 6"/><rect x="5" y="6" width="10" height="10" rx="2"/></svg></span>
-      <span><h3>កម្លាំង និងចលនា</h3><p>រូបវិទ្យា ថ្នាក់ទី៨ · មកដល់ឆាប់ៗ</p></span>
+      <span><h3>កម្លាំង និងចលនា</h3><p>រូបវិទ្យា ថ្នាក់ទី៨ · មកដល់ឆាប់ៗ</p><p class="v">នៅក្នុងភូមិ៖ រទេះគោដឹកស្រូវ</p></span>
     </div>
-    <div class="card soon">
+    <div class="card soon" id="lab-lens">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4c3 4 3 20 0 24c-3-4-3-20 0-24z"/><path d="M3 12l13 4 13-4M3 20l13-4 13 4"/></svg></span>
-      <span><h3>ចំណាំងបែរ និងកញ្ចក់</h3><p>រូបវិទ្យា ថ្នាក់ទី៩ · មកដល់ឆាប់ៗ</p></span>
+      <span><h3>ចំណាំងបែរ និងកញ្ចក់</h3><p>រូបវិទ្យា ថ្នាក់ទី៩ · មកដល់ឆាប់ៗ</p><p class="v">នៅក្នុងភូមិ៖ ដំណក់ទឹកលើស្លឹកឈូក</p></span>
     </div>
+    <a class="card" href="circuit-lab/" id="lab-circuit">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="13" r="7"/><path d="M12.5 20v3h7v-3M13 26h6M13.5 13l2.5 3 2.5-3"/></svg></span>
+      <span><h3>សៀគ្វីអគ្គិសនីសាមញ្ញ</h3><p>រូបវិទ្យា ថ្នាក់ទី៧ · ថ្ម អំពូល កុងតាក់ ស៊េរី និងប៉ារ៉ាឡែល</p><p class="v">នៅក្នុងភូមិ៖ ភ្លើងក្នុងផ្ទះ</p><span class="go">ចូលពិសោធន៍ →</span></span>
+    </a>
   </div>
 </main>
 <footer>អត្ថបទទាំងអស់ជាសេចក្តីព្រាង ហើយកំពុងរង់ចាំគ្រូរូបវិទ្យាពិនិត្យ។</footer>
+
+<script>
+(function(){
+  var S=[
+    {id:'water',act:'water',k:'ព្រឹក · ១ / ៤',t:'ធុងទឹកលើជើងខ្ពស់',
+     s:'ពេលព្រឹក ក្មេងៗបើកក្បាលរ៉ូប៊ីណេ ដាក់ទឹកឲ្យពេញពាង។ ធុងទឹកនៅលើជើងខ្ពស់ ធ្វើឲ្យទឹកហូរចេញខ្លាំង។ បើធុងទាបជាងនេះ ទឹកនឹងហូរខ្សោយជាង។ ហេតុអ្វី?',
+     lab:'សម្ពាធវត្ថុរាវ',g:'ថ្នាក់ទី៧',href:'pressure-lab/'},
+    {id:'cart',act:'cart',k:'ថ្ងៃត្រង់ · ២ / ៤',t:'រទេះគោដឹកស្រូវ',
+     s:'ថ្ងៃត្រង់ កសិករបររទេះគោដឹកស្រូវពីស្រែមកផ្ទះ។ ពេលរទេះផ្ទុកធ្ងន់ គោត្រូវទាញខ្លាំងជាងមុន ទើបរទេះចាប់ផ្តើមរំកិល។ ហេតុអ្វី?',
+     lab:'កម្លាំង និងចលនា',g:'ថ្នាក់ទី៨',href:''},
+    {id:'drop',act:'drop',k:'រសៀល · ៣ / ៤',t:'ដំណក់ទឹកលើស្លឹកឈូក',
+     s:'ក្រោយភ្លៀងពេលរសៀល មានដំណក់ទឹកតូចៗនៅលើស្លឹកឈូក។ មើលតាមដំណក់ទឹក សរសៃស្លឹកមើលទៅធំជាងមុន។ ហេតុអ្វី?',
+     lab:'ចំណាំងបែរ និងកញ្ចក់',g:'ថ្នាក់ទី៩',href:''},
+    {id:'house',act:'house',k:'ល្ងាច · ៤ / ៤',t:'ភ្លើងក្នុងផ្ទះ',
+     s:'ពេលល្ងាច គ្រួសារបើកភ្លើងក្នុងផ្ទះ។ អំពូលនីមួយៗមានកុងតាក់រៀងខ្លួន ហើយបើអំពូលមួយខូច អំពូលផ្សេងទៀតនៅតែភ្លឺ។ ហេតុអ្វី?',
+     lab:'សៀគ្វីអគ្គិសនីសាមញ្ញ',g:'ថ្នាក់ទី៧',href:'circuit-lab/'}
+  ];
+  var box=document.getElementById('box'),card=document.getElementById('card'),intro=document.getElementById('intro');
+  var hs=[].slice.call(document.querySelectorAll('.hs')),cur=-1,opener=null;
+  function $(id){return document.getElementById(id)}
+  function open(i,focus){
+    var d=S[i];cur=i;
+    $('sh-k').textContent=d.k;$('sh-t').textContent=d.t;$('sh-s').textContent=d.s;
+    $('sh-l').innerHTML='';
+    var l=$('sh-l');l.appendChild(document.createTextNode('មន្ទីរពិសោធន៍៖ '));
+    var b=document.createElement('b');b.textContent=d.lab;l.appendChild(b);
+    l.appendChild(document.createTextNode(' · រូបវិទ្យា '+d.g));
+    var go=$('sh-go');go.innerHTML='';
+    if(d.href){var a=document.createElement('a');a.className='go-btn';a.href=d.href;a.textContent='ចូលពិសោធន៍ →';go.appendChild(a)}
+    else{var s=document.createElement('span');s.className='soon-tag';s.textContent='មកដល់ឆាប់ៗ';go.appendChild(s)}
+    $('next').textContent=i<S.length-1?'បន្ទាប់ →':'ចាប់ផ្តើមម្តងទៀត';
+    box.className='scene-box act-'+d.act;
+    hs.forEach(function(h,j){h.setAttribute('aria-current',j===i?'true':'false')});
+    intro.hidden=true;card.hidden=false;document.body.classList.add('open');
+    try{history.replaceState(null,'','#'+d.id)}catch(e){}
+    if(focus)$('sh-t').focus({preventScroll:true});
+    if(window.matchMedia&&matchMedia('(max-width:879px)').matches){
+      var sh=document.getElementById('sheet'),top=innerHeight-8-sh.offsetHeight,bot=box.getBoundingClientRect().bottom;
+      var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+      if(bot>top-6)window.scrollBy({top:bot-top+10,behavior:still?'auto':'smooth'});
+    }
+  }
+  function close(){
+    cur=-1;box.className='scene-box';card.hidden=true;intro.hidden=false;document.body.classList.remove('open');
+    hs.forEach(function(h){h.setAttribute('aria-current','false')});
+    try{history.replaceState(null,'',location.pathname)}catch(e){}
+    if(opener)opener.focus({preventScroll:true});
+  }
+  hs.forEach(function(h){h.addEventListener('click',function(e){e.preventDefault();opener=h;open(+h.dataset.i,true)})});
+  $('next').addEventListener('click',function(){open((cur+1)%S.length,true);opener=hs[cur]});
+  $('close').addEventListener('click',close);
+  [].forEach.call(document.querySelectorAll('#start,[data-start]'),function(b){b.addEventListener('click',function(){opener=hs[0];open(0,true)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur>=0)close()});
+  var m=location.hash.slice(1);
+  S.forEach(function(d,i){if(d.id===m)open(i,false)});
+})();
+</script>
 </body>
 </html>
