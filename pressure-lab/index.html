@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#14202b;--mut:#566372;--band:#1748c9;--blue:#1748c9;--board:#eef3fd;--line:#d3dbea;--wire:#2b3440;--card:#fff;--yel:#ffb300;--glass:#ffd23f;--ok:#137a3f;--bad:#b3261e;--sky:#dcebfb;--grnd:#c9b48f}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1420;--ink:#e8eef6;--mut:#9fb0c3;--band:#18389a;--blue:#7aa2ff;--board:#152034;--line:#2a3a55;--wire:#aab7c8;--card:#111b2b;--ok:#5fd38d;--bad:#ff8a80;--sky:#17253b;--grnd:#5a4c36}}
@@ -163,7 +165,32 @@ mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decor
 .boat{fill:#8d6e4f}
 .dv{fill:#263238}.dvm{fill:#ffca28}.bub{fill:none;stroke:#fff;stroke-width:1.2;opacity:.8}
 @media (prefers-reduced-motion:reduce){.hlr{animation:none}}
-.home{display:inline-block;color:#fff;font-size:14px;opacity:.9;text-decoration:none;padding:2px 0}.home:hover,.home:focus-visible{opacity:1;text-decoration:underline}</style>
+.home{display:inline-block;color:#fff;font-size:14px;opacity:.9;text-decoration:none;padding:2px 0}.home:hover,.home:focus-visible{opacity:1;text-decoration:underline}
+/* 3D village view of the experiment (kit3d.js); the SVG stays as the 2D view and the no-WebGL fallback */
+.story{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:12px;padding:8px 10px;margin:0 0 8px;font-size:14px;line-height:1.65}
+.story .sk{flex:none;font-size:12px;font-weight:700;color:#fff;background:#d9822b;border-radius:999px;padding:1px 9px;margin-top:2px}
+.story p{margin:0}.story a{color:var(--blue);font-weight:600;white-space:nowrap}
+.s3d{display:none;position:relative;width:100%;aspect-ratio:360/252;max-height:60vh;border-radius:12px;overflow:hidden;background:#9fd4f5;user-select:none;-webkit-user-select:none}
+@media (max-width:600px){.s3d{aspect-ratio:1/.92}}
+.lab.gl.v3 .s3d{display:block}.lab.gl.v3 #sim{display:none}
+.s3d .c3d{width:100%;height:100%;display:block;cursor:grab}
+.l3d{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb3{position:absolute;left:0;top:0;width:0;height:0}
+.lb3>b{position:absolute;left:6px;top:-10px;white-space:nowrap;font-size:12px;font-weight:700;line-height:1.4;padding:0 6px;border-radius:7px;background:rgba(255,255,255,.9);color:#14202b;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.lb3.c>b{left:0;transform:translateX(-50%)}.lb3.r>b{left:auto;right:6px}
+.lb3.rul>b{font-size:11px;font-weight:600;background:rgba(255,255,255,.78);padding:0 4px;box-shadow:none}
+.lb3.p>b{font-size:13px;background:#fff;border:2px solid #c62828}
+.lb3.h>b{background:#e04a7a;color:#fff}
+.lb3.rng>b{background:rgba(23,72,201,.88);color:#fff;font-size:11px}
+.lb3.room>b{background:rgba(20,32,43,.72);color:#fff;font-weight:600;font-size:11px}
+.lb3.amp>b{background:#fff;border:2px solid #333}
+.lb3.bat>b{background:#1d6b2f;color:#fff}
+.lb3.bi>b{background:rgba(255,236,150,.95);color:#5a3b00;font-size:11px}
+.s3r{position:absolute;right:6px;top:6px;z-index:2;width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.85);color:#14202b;font-size:20px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.vrow{display:none;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 0;font-size:12px;color:var(--mut)}
+.lab.gl.v3a .vrow{display:flex}
+.vrow .lnk{min-height:40px;font-size:13px}
+</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -173,9 +200,12 @@ mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decor
 
 <main class="wrap">
   <section class="lab" id="lab" aria-label="Lab">
+    <div class="story"><span class="sk" id="sk"></span><p><span id="stx"></span> <a href="../#water" id="sback"></a></p></div>
     <div class="tabs" role="group" aria-label="View"><button type="button" data-v="jar" id="vj"></button><button type="button" data-v="press" id="vp"></button><button type="button" data-v="life" id="vl"></button></div>
     <p class="cue" id="cue"></p>
     <svg id="sim" viewBox="0 0 360 252" role="img" aria-label="Lab"></svg>
+    <div class="s3d" id="s3d" role="img" aria-label="The village water tank in 3D"><button type="button" class="s3r" id="s3r" aria-label="Reset view">⟲</button></div>
+    <div class="vrow"><span id="drag"></span><button type="button" class="lnk" id="dd"></button></div>
     <p class="chip" id="st"></p>
     <div class="met" id="met">
       <button type="button" id="m0"><small></small><b></b></button>
@@ -248,7 +278,7 @@ const LOAD={m:{n:'ម៉ូតូ',w:1000},c:{n:'ឡាន',w:10000},t:{n:'ឡ�
 const HOLES=[0.2,0.5,0.8];
 const J0={h:0.2,dir:'d',liq:'w',holes:0,arrows:0},P0={F:100,s1:0,s2:0,load:'c',lift:0,msg:''},F0={sc:'tower',th:10,lv:30,dv:10};
 const J={...J0},P={...P0},F={...F0};let PA=null;
-const L0={step:0,pred:[null,null],tasks:[0,0,0,0,0],seen:{o:0,s:0},pushOK:0,rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,review:0,view:'jar'};
+const L0={step:0,pred:[null,null],tasks:[0,0,0,0,0],seen:{o:0,s:0},pushOK:0,rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,review:0,view:'jar',d2:0};
 let L=JSON.parse(JSON.stringify(L0));
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')Object.assign(L,v)}catch(e){}
 if(!['jar','press','life'].includes(L.view))L.view='jar';
@@ -317,7 +347,10 @@ function draw(){
   sv.innerHTML=DEFS+(L.view==='press'?drawPress():L.view==='life'?drawLife():drawJar());
   sv.setAttribute('aria-label',{jar:'Water tank with pressure gauge',press:'Hydraulic car lift',life:'Pressure in real life'}[L.view]);
   segs=[...sv.querySelectorAll('[data-sp]')].map(p=>({p,v:+p.dataset.sp,o:0}));
+  pub();
 }
+// the 3D tank (tank3d.js) follows the same state as the 2D drawing
+const pub=()=>{const s={view:L.view,J:{...J},d:LIQ[J.liq].d,HL};window.__labState=s;document.dispatchEvent(new CustomEvent('lab-state',{detail:s}))};
 function arrowH(x1,y,x2){return `<path class="parr" d="M${x1.toFixed(1)} ${y}H${x2.toFixed(1)}" marker-end="url(#ah)"/>`}
 function drawJar(){
   const m=jar(),c=LIQ[J.liq].c,top=36,bot=136,xl=50,xr=120,yp=top+100*J.h;
@@ -446,6 +479,11 @@ const pr=(el,on)=>el.setAttribute('aria-pressed',!!on);
 function ctl(){
   $('#ttl').innerHTML=T('សម្ពាធវត្ថុរាវ');$('#sub').innerHTML=T('រូបវិទ្យា ថ្នាក់ទី 7 · មន្ទីរពិសោធន៍');
   [['vj','jar','ធុងទឹក'],['vp','press','ម៉ាស៊ីនលើក'],['vl','life','ក្នុងជីវិត']].forEach(([id,v,t])=>{$('#'+id).innerHTML=T(t);pr($('#'+id),L.view===v)});
+  $('#sk').innerHTML=T('ព្រឹក · 1 / 4');
+  $('#stx').innerHTML=T('ព្រឹកនេះ ក្មេងៗឡើងមើលធុងទឹកលើជើងខ្ពស់នៅក្នុងភូមិ។ តោះដាក់ឧបករណ៍វាស់សម្ពាធចូលក្នុងធុង ហើយបើករន្ធ 3 ដើម្បីដឹងថា ហេតុអ្វីទឹកហូរខ្លាំងពេលធុងនៅខ្ពស់។');
+  $('#sback').innerHTML=T('← ត្រឡប់ទៅភូមិ');
+  const a3=L.view==='jar';$('#lab').classList.toggle('v3a',a3);$('#lab').classList.toggle('v3',a3&&!L.d2);
+  $('#dd').innerHTML=T(L.d2?'មើលធុងទឹកជា':'មើលជាគំនូស')+(L.d2?' 3D':' 2D');$('#drag').innerHTML=L.d2?'':T('អូសរូបដើម្បីបង្វិល · ច្បិចដើម្បីពង្រីក');
   $('#cj').hidden=L.view!=='jar';$('#cp').hidden=L.view!=='press';$('#cl').hidden=L.view!=='life';
   meters();
   const st=$('#st');st.className='chip';
@@ -567,6 +605,8 @@ $('#jd').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)
 $('#jo').onclick=()=>ch(()=>J.holes=J.holes?0:1);
 $('#ja').onclick=()=>ch(()=>J.arrows=J.arrows?0:1);
 $('#jr').onclick=()=>ch(()=>Object.assign(J,J0));
+$('#dd').onclick=()=>{L.d2=L.d2?0:1;update()};
+document.addEventListener('lab3d-ready',()=>update());
 $('#pf').addEventListener('input',e=>ch(()=>{P.F=+e.target.value;P.msg=''}));
 $('#p1').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!PA)ch(()=>{P.s1=+b.dataset.i;P.lift=0;P.msg=''})});
 $('#p2').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!PA)ch(()=>{P.s2=+b.dataset.i;P.lift=0;P.msg=''})});
@@ -609,5 +649,6 @@ if(L.q>=QS.length&&!L.done)L.q=0;
 update();requestAnimationFrame(tick);
 }
 </script>
+<script type="module" src="tank3d.js"></script>
 </body>
 </html>

@@ -7,8 +7,10 @@ Interactive physics labs in Khmer for secondary school students. Phone-first, no
 | Path | Page |
 |---|---|
 | `/` | Home page: a 3D countryside village (`village3d.js`, Three.js from jsDelivr) with four story spots (water tank, ox cart, water drop on a lotus leaf, house lights); each opens its lab. Without WebGL it falls back to the drawn SVG village. Add `?debug` to the URL to see which one loaded in the tab title. |
-| `/circuit-lab/` | Simple electric circuits, grade 7 |
-| `/pressure-lab/` | Liquid pressure, grade 7 |
+| `/circuit-lab/` | Simple electric circuits, grade 7. Story: a storm cuts the power line, so the family lights the stilt house with battery cells. The first view is the house in 3D (`circuit-lab/house3d.js`): tap a bulb or switch K. |
+| `/pressure-lab/` | Liquid pressure, grade 7. Story: the village water tank on tall legs. The first view is the tank in 3D (`pressure-lab/tank3d.js`) with the gauge, the three holes and their jets. |
+
+Both labs share `kit3d.js` (Three.js stage, village backdrop, labels over the 3D). The lab page's own controls drive the 3D, and its 2D drawing stays one tap away ("2D" under the picture) and is what shows without WebGL.
 
 Each lab is one self-contained HTML file (inline CSS and JS, Noto Sans Khmer from Google Fonts). Progress is saved in the browser's localStorage.
 
