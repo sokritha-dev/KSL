@@ -6,7 +6,7 @@ Interactive physics labs in Khmer for secondary school students. Phone-first, no
 
 | Path | Page |
 |---|---|
-| `/` | Home page: an interactive countryside village scene (water tank, ox cart, water drop on a lotus leaf, house lights); each activity opens its lab, with a plain list of labs below |
+| `/` | Home page: a 3D countryside village (`village3d.js`, Three.js from jsDelivr) with four story spots (water tank, ox cart, water drop on a lotus leaf, house lights); each opens its lab. Without WebGL it falls back to the drawn SVG village. Add `?debug` to the URL to see which one loaded in the tab title. |
 | `/circuit-lab/` | Simple electric circuits, grade 7 |
 | `/pressure-lab/` | Liquid pressure, grade 7 |
 

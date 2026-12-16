@@ -283,10 +283,10 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
 
   // ---------- story spots ----------
   const spots = [
-    { act: 'water', anchor: new THREE.Vector3(-6, 8.4, 0.5), focus: new THREE.Vector3(-5.6, 3.6, 0.5), dist: 17, pick: tower },
-    { act: 'cart', anchor: new THREE.Vector3(0, 3.4, 0), focus: new THREE.Vector3(-4.5, 1.2, 5.6), dist: 18, pick: cart, follow: cart },
+    { act: 'water', anchor: new THREE.Vector3(-6, 8.4, 0.5), focus: new THREE.Vector3(-5.4, 3.8, 0.8), dist: 21, pick: tower },
+    { act: 'cart', anchor: new THREE.Vector3(0, 3.4, 0), focus: new THREE.Vector3(-4.4, 1.2, 5.6), dist: 19, pick: cart, follow: cart },
     { act: 'drop', anchor: new THREE.Vector3(4.25, 1.9, 10), focus: new THREE.Vector3(4.6, 0.4, 10.2), dist: 9, pick: dropG },
-    { act: 'house', anchor: new THREE.Vector3(6.5, 8.3, -1.2), focus: new THREE.Vector3(6.5, 3.4, -1.2), dist: 20, pick: house }
+    { act: 'house', anchor: new THREE.Vector3(6.5, 8.3, -1.2), focus: new THREE.Vector3(6.5, 4.2, -1.2), dist: 25, pick: house }
   ];
   const pickables = spots.map((s, i) => { s.pick.traverse(o => { o.userData.spot = i; }); return s.pick; });
   pickables.push(pond); pond.userData.spot = 2;
@@ -295,7 +295,7 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
   const looks = {
     day: { sky: 0x9fd4f5, hemi: 1.2, sun: 2.4, sunCol: 0xfff0d6, sunPos: [18, 30, 14], win: 0, bulb: 0, light: 0 },
     dusk: { sky: 0x3b3a6e, hemi: 0.35, sun: 0.7, sunCol: 0xff9a5a, sunPos: [26, 8, 4], win: 2.6, bulb: 3, light: 6 },
-    night: { sky: 0x101a36, hemi: 0.3, sun: 0.55, sunCol: 0x9fb4e8, sunPos: [-14, 26, 10], win: 1.8, bulb: 2.2, light: 4 }
+    night: { sky: 0x152245, hemi: 0.6, sun: 0.9, sunCol: 0x9fb4e8, sunPos: [-14, 26, 10], win: 1.8, bulb: 2.2, light: 4 }
   };
   const cur = { sky: new THREE.Color(looks.day.sky), hemi: 1.2, sun: 2.4, sunCol: new THREE.Color(looks.day.sunCol), sunPos: new THREE.Vector3(...looks.day.sunPos), win: 0, bulb: 0, light: 0 };
   let act = null;
@@ -318,8 +318,8 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
     const target = s ? s.focus.clone() : HOME.target.clone();
     const dir = camera.position.clone().sub(controls.target).normalize();
     if (dir.y < 0.45) { dir.y = 0.45; dir.normalize(); }
-    const pos = s ? target.clone().add(dir.multiplyScalar(s.dist)) : HOME.pos.clone();
-    fly = { target, pos, t: 0 };
+    const offset = s ? dir.multiplyScalar(s.dist) : HOME.pos.clone().sub(HOME.target);
+    fly = { target, pos: target.clone().add(offset), offset, follow: !!(s && s.follow) };
   }
   controls.addEventListener('start', () => { fly = null; userMoved = true; box.classList.add('moved'); });
   document.addEventListener('ksl-act', e => {
@@ -399,9 +399,10 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
     dropG.scale.setScalar(dropG.scale.x + (ds - dropG.scale.x) * Math.min(1, dt * 4));
     applyLook(still ? 1 : Math.min(1, dt * 2.5));
     if (fly) {
+      if (fly.follow) { fly.target.set(cart.position.x + 2.6, 1.2, cart.position.z); fly.pos.copy(fly.target).add(fly.offset); }
       const k = still ? 1 : Math.min(1, dt * 2.2);
       controls.target.lerp(fly.target, k); camera.position.lerp(fly.pos, k);
-      if (camera.position.distanceTo(fly.pos) < 0.05) fly = null;
+      if (!fly.follow && camera.position.distanceTo(fly.pos) < 0.05) fly = null;
     }
     controls.update();
     renderer.render(scene, camera);
