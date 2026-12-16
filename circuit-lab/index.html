@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit lab, grade 7 (Khmer)</title>
+<meta name="claude:search" content="An interactive grade 7 physics lab in Khmer where students build a simple electric circuit on a phone. They add battery cells and bulbs, switch between series and parallel, open and close a switch, remove bulbs, and watch bulb brightness, moving current dots and an ammeter. A four-step lesson guides them to predict, try, read the rule I = U ÷ R, and answer questions with hints. Similar to a PhET circuit construction kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14202b;--mut:#566372;--band:#1748c9;--blue:#1748c9;--board:#eef3fd;--line:#d3dbea;--wire:#2b3440;--card:#fff;--yel:#ffb300;--glass:#ffd23f;--ok:#137a3f;--bad:#b3261e;--cell:#1f2a37;--celltx:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1420;--ink:#e8eef6;--mut:#9fb0c3;--band:#18389a;--blue:#7aa2ff;--board:#152034;--line:#2a3a55;--wire:#aab7c8;--card:#111b2b;--ok:#5fd38d;--bad:#ff8a80;--cell:#d7e0ec;--celltx:#0d1420}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1420;--ink:#e8eef6;--mut:#9fb0c3;--band:#18389a;--blue:#7aa2ff;--board:#152034;--line:#2a3a55;--wire:#aab7c8;--card:#111b2b;--ok:#5fd38d;--bad:#ff8a80;--cell:#d7e0ec;--celltx:#0d1420}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'Noto Sans Khmer','Khmer OS',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header{background:var(--band);color:#fff;padding:12px 16px}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+h1{font-size:clamp(22px,5.5vw,34px);line-height:1.35;margin:0;font-weight:700}
+.sub{font-size:14px;opacity:.9;margin:0}
+.dig{margin-inline-start:auto;display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:10px;padding:3px}
+.dig button{border:0;background:none;color:#fff;min-height:40px;min-width:52px;border-radius:8px;font-size:15px}
+.dig button[aria-pressed=true]{background:#fff;color:var(--band);font-weight:700}
+.wrap{max-width:1240px;margin:auto;padding:12px 12px 28px;display:grid;gap:14px}
+@media (min-width:880px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;padding:20px 16px 40px}.lab{position:sticky;top:12px}}
+@media (orientation:landscape) and (min-width:620px) and (max-width:879px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.lab{background:var(--board);border-radius:18px;padding:10px 10px 12px;scroll-margin-top:8px}
+.cue{margin:2px 4px 6px;font-size:14px;line-height:1.6;min-height:22px;color:var(--mut)}
+.cue b{color:var(--ink)}
+.cue.fresh{color:var(--ok)}
+#sim{width:100%;height:auto;display:block;max-height:56vh;touch-action:manipulation}
+#sim text{font-family:inherit;fill:var(--ink)}
+.w{fill:none;stroke:var(--wire);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:none;stroke:var(--yel);stroke-width:6;stroke-linecap:round;stroke-dasharray:0 14}
+.cellr{fill:var(--cell)}#sim .celltx{fill:var(--celltx);font-size:10px;font-weight:600}
+.term{fill:var(--wire)}
+.lev{stroke:var(--wire);stroke-width:4.5;stroke-linecap:round;transition:transform .2s}
+.am{fill:var(--card);stroke:var(--wire);stroke-width:3}
+.gl{fill:var(--glass);stroke:var(--wire);stroke-width:2.5}
+.fil{fill:none;stroke-width:2;stroke-linejoin:round}
+.gone{fill:var(--board);stroke:var(--mut);stroke-width:2;stroke-dasharray:4 4}
+#sim .sm{font-size:11px;fill:var(--mut)}#sim .rd{font-size:13px;font-weight:700}#sim .pm{font-size:16px;font-weight:700}
+.hit{fill:transparent;stroke:none}
+[data-act]{cursor:pointer;outline:none}
+[data-act]:focus-visible .hit{stroke:var(--blue);stroke-width:2.5}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}
+.met button{background:var(--card);border:2px solid transparent;border-radius:12px;padding:6px 8px;line-height:1.35;text-align:start;min-height:56px}
+.met button[aria-expanded=true]{border-color:var(--blue)}
+.met small::after{content:" ⓘ";font-size:12px}
+.met small{display:block;font-size:13px;color:var(--mut)}
+.met b{font-size:20px}
+.chip{margin:0 0 8px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;text-align:center;background:var(--card);color:var(--mut)}
+.chip.on{background:var(--glass);color:#3a2a00}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.row{background:var(--card);border-radius:12px;padding:4px 6px 4px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.row span{font-size:15px;font-weight:600}
+.stp{display:flex;align-items:center;gap:2px}
+.stp button{width:44px;height:44px;border:0;border-radius:10px;background:var(--board);font-size:22px;font-weight:700;line-height:1}
+.stp button:disabled{opacity:.35;cursor:default}
+.stp output{min-width:22px;text-align:center;font-size:18px;font-weight:700}
+.seg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;background:none;min-height:44px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.swb{grid-column:1/-1;border:0;border-radius:12px;min-height:56px;background:var(--ink);color:var(--bg);display:grid;line-height:1.4;padding:6px}
+.swb b{font-size:17px}.swb small{font-size:13px;opacity:.8}
+.swb.on{background:var(--glass);color:#3a2a00}
+@media (max-width:440px){.ctl{grid-template-columns:minmax(0,1fr)}}
+.lnk{grid-column:1/-1;border:0;background:none;color:var(--blue);min-height:44px;font-weight:600;text-decoration:underline}
+.panel{display:grid;gap:12px;scroll-margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.steps button{min-height:54px;border:2px solid var(--line);background:var(--card);border-radius:12px;font-size:13px;line-height:1.3;padding:4px 1px}
+.steps button b{display:block;font-size:17px}
+.steps button[aria-current=step]{border-color:var(--blue);background:var(--blue);color:#fff}
+.steps button.dn:not([aria-current]){border-color:var(--ok)}
+.steps button:disabled{opacity:.4;cursor:default}
+.term{background:var(--card);border-radius:12px;padding:10px 12px;margin:0 0 8px;display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:start;font-size:15px;line-height:1.6}
+.term b{display:block;font-size:16px}
+.term .x{width:44px;height:44px;border:0;border-radius:10px;background:var(--board);font-size:20px}
+.ico{width:64px;height:auto;display:block}
+.ico .p{fill:none;stroke:var(--wire);stroke-width:3;stroke-linejoin:round}
+.ico .wt{fill:#4aa3ff}.ico .bt{fill:var(--cell)}.ico .ar{fill:none;stroke:var(--bad);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ico .lb{fill:var(--glass);stroke:var(--wire);stroke-width:2}
+.bas{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.bas li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px;border-radius:14px;background:var(--board)}
+.bas h3{margin:0;font-size:17px}
+.bas .sym{font-family:system-ui,sans-serif;font-weight:700;color:var(--blue)}
+.bas p{margin:2px 0 0;font-size:15px;line-height:1.65}
+.see{margin-top:6px;min-height:44px;padding:4px 14px;border:2px solid var(--blue);border-radius:10px;background:var(--card);color:var(--blue);font-weight:600;font-size:14px}
+.hlr{fill:none;stroke:var(--bad);stroke-width:3;stroke-dasharray:6 4;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hlr{animation:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{font-size:clamp(20px,5vw,24px);line-height:1.45;margin:0 0 6px}
+h3{font-size:17px;line-height:1.5;margin:14px 0 2px}
+p{margin:6px 0}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-weight:600;padding:0;line-height:1.6}
+.opt{display:block;width:100%;text-align:start;min-height:48px;padding:9px 14px;margin:8px 0 0;border:2px solid var(--line);border-radius:12px;background:var(--bg);line-height:1.55}
+.opt[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.opt.yes{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);font-weight:600}
+.opt.no{border-color:var(--bad);opacity:.65;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.go{display:block;width:100%;margin-top:16px;min-height:52px;padding:10px 20px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:17px}
+:root[data-theme=dark] .go{color:#0d1420}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .go{color:#0d1420}}
+.go:disabled{opacity:.4;cursor:default}
+.need{font-size:14px;color:var(--mut);text-align:center;margin-top:6px}
+.tasks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.tasks li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:10px;border-radius:12px;background:var(--board)}
+.tasks li.now{box-shadow:inset 0 0 0 2px var(--blue)}
+.tk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--card);border:2px solid var(--line)}
+.tasks li.ok .tk{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.obs{display:block;margin-top:4px;color:var(--ok);font-size:15px}
+.law{font-size:clamp(30px,9vw,44px);font-weight:700;text-align:center;letter-spacing:.02em;margin:8px 0;font-family:system-ui,sans-serif}
+.live{background:var(--board);border-radius:12px;padding:10px 12px;font-size:15px}
+.live b{font-family:system-ui,sans-serif;font-size:18px;display:block}
+.rule{border-inline-start:4px solid var(--glass);padding-inline-start:12px;margin-top:14px}
+.pred{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.pred li{background:var(--board);border-radius:12px;padding:8px 12px;font-size:15px}
+.pred .y{color:var(--ok);font-weight:700}.pred .n{color:var(--bad);font-weight:700}
+.en{font-size:14px;color:var(--mut);margin-top:14px}
+.qn{font-size:14px;color:var(--mut);margin:0}
+.bar{height:6px;border-radius:3px;background:var(--board);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--blue)}
+.hint{margin-top:12px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 40%,transparent)}
+.good{margin-top:12px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.try{margin-top:8px;min-height:46px;padding:8px 16px;border:2px solid var(--bad);border-radius:12px;background:var(--card);font-weight:700;width:100%}
+.big{font-size:44px;font-weight:700;text-align:center;margin:6px 0;font-family:system-ui,sans-serif}
+footer{max-width:1240px;margin:auto;padding:0 12px 40px}
+.rv{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 14px;font-size:14px}
+.rv[aria-pressed=true]{border-color:#c98a00;background:#fff3c4;color:#3a2a00}
+#rev{margin-top:12px;font-size:15px;line-height:1.6}
+#rev ul{padding-inline-start:20px}
+#rev table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+#rev th,#rev td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decoration:underline dotted 2px}
+.foot{font-size:13px;color:var(--mut);margin-top:10px}
+@media (max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){.lev{transition:none}}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border-radius:12px;padding:4px;margin:0 0 6px}
+.tabs button{border:0;border-radius:9px;background:none;min-height:44px;font-size:14px;font-weight:600;line-height:1.3;padding:2px}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.tm{fill:var(--wire)}
+.wood{fill:color-mix(in srgb,#d9b98a 55%,var(--board));stroke:color-mix(in srgb,#b08a5a 60%,var(--board));stroke-width:2}
+.wr{stroke:#d32f2f}.wk{stroke:#1d1d1d}
+.holder{fill:#2b2b2b}.aa{fill:#2f3640}.aap{fill:#c87533}.nub{fill:#b9bec5}#sim .rl{fill:#fff}
+.pl{stroke:var(--wire);stroke-width:4}.ps{stroke:var(--wire);stroke-width:9}
+.swbase{fill:#6d4c33}.levr{stroke:#c0c6cc;stroke-width:5;stroke-linecap:round}.levs{stroke:var(--wire);stroke-width:4.5;stroke-linecap:round}.knob{fill:#c62828}
+.meter{fill:#fafafa;stroke:#333;stroke-width:2}.arc{fill:none;stroke:#888;stroke-width:1.5}.needle{stroke:#c62828;stroke-width:2;stroke-linecap:round;transition:all .3s}
+#sim .tiny{font-size:9px;fill:var(--mut)}#sim .dk{fill:#222}
+.glass{fill:var(--glass);stroke:var(--wire);stroke-width:1.5}.screw{fill:#b9bec5;stroke:#7d848c;stroke-width:1}.sock{fill:#3a3a3a}.hole{fill:#111}.xl{stroke:var(--wire);stroke-width:2}
+.roof{fill:#b5543c}.wall{fill:var(--card);stroke:#8a6d4b;stroke-width:2}.floor{fill:#a47a4a}.div{stroke:var(--line);stroke-width:2}
+.furn{fill:#9c7a55}.furn2{fill:#c7a27a}.leg{stroke:#7a5c3c;stroke-width:2}.mbox{fill:#7d8b99}
+.lv{fill:none;stroke:#d32f2f;stroke-width:2.5;stroke-linejoin:round}.nt{fill:none;stroke:#1e63d6;stroke-width:2.5;stroke-linejoin:round}.cn{fill:none;stroke:#e67e22;stroke-width:2.5;stroke-dasharray:5 3}
+.jd{fill:var(--ink)}.plate{fill:#f4f4f4;stroke:#888;stroke-width:1}.tog{fill:#555}.cord{stroke:var(--wire);stroke-width:1.5}.cord2{fill:none;stroke:#333;stroke-width:2}
+.blade{fill:#7fb3e6;stroke:#3a6ea5;stroke-width:1}.guard{fill:none;stroke:#8a99a8;stroke-width:1.5}.hub{fill:#555}
+.spin{animation:spin .8s linear infinite;transform-origin:290px 190px}@keyframes spin{to{transform:rotate(360deg)}}
+#sim .rm{font-size:10px;font-weight:600;fill:#fff}
+.hnote{background:var(--card);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.65;margin:6px 0}
+.leg2{font-size:14px;margin:4px 4px 0;color:var(--mut)}.leg2 i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:4px}
+.warn{background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.6;margin:6px 0 0}
+.hsee{display:block;width:100%;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.needle{transition:none}}
+.home{display:inline-block;color:#fff;font-size:14px;opacity:.9;text-decoration:none;padding:2px 0}.home:hover,.home:focus-visible{opacity:1;text-decoration:underline}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="hd">
+  <div><a class="home" href="../">← ទំព័រដើម</a><h1 id="ttl">សៀគ្វីអគ្គិសនីសាមញ្ញ</h1><p class="sub" id="sub">រូបវិទ្យា ថ្នាក់ទី៧ · មន្ទីរពិសោធន៍</p></div>
+  <div class="dig" role="group" aria-label="Digits"><button id="dk" type="button">១២៣</button><button id="dw" type="button">123</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="lab" id="lab" aria-label="Circuit">
+    <div class="tabs" role="group" aria-label="View"><button type="button" id="vr" data-v="real"></button><button type="button" id="vs" data-v="sym"></button><button type="button" id="vh" data-v="house"></button></div>
+    <p class="cue" id="cue"></p>
+    <svg id="sim" viewBox="0 0 360 252" role="img" aria-label="Circuit diagram"></svg>
+    <div id="hui" hidden>
+      <p class="chip" id="hst"></p>
+      <p class="leg2" id="hleg"></p>
+      <div class="seg" role="group"><button id="hp" type="button"></button><button id="hsr" type="button"></button></div>
+      <p class="hnote" id="hnote"></p>
+      <p class="warn" id="hwarn"></p>
+    </div>
+    <div id="bui">
+    <p class="chip" id="st"></p>
+    <div class="met">
+      <button type="button" data-term="U"><small id="nU"></small><b id="vU"></b></button>
+      <button type="button" data-term="I"><small id="nI"></small><b id="vI"></b></button>
+      <button type="button" data-term="R"><small id="nR"></small><b id="vR"></b></button>
+    </div>
+    <div class="term" id="term" hidden></div>
+    <div class="ctl">
+      <div class="row"><span id="lc"></span><div class="stp"><button id="cm" type="button" aria-label="−">−</button><output id="cv"></output><button id="cp" type="button" aria-label="+">+</button></div></div>
+      <div class="row"><span id="lb"></span><div class="stp"><button id="bm" type="button" aria-label="−">−</button><output id="bv"></output><button id="bp" type="button" aria-label="+">+</button></div></div>
+      <div class="seg" role="group"><button id="ms" type="button"></button><button id="mp" type="button"></button></div>
+      <button id="sw" class="swb" type="button"></button>
+      <button id="rs" class="lnk" type="button"></button>
+    </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel" aria-live="polite">
+    <nav class="steps" id="steps" aria-label="Lesson steps"></nav>
+    <div class="card" id="step"></div>
+  </section>
+</main>
+
+<footer>
+  <button class="rv" id="rvb" type="button" aria-pressed="false">សម្រាប់គ្រូពិនិត្យ · For the reviewing teacher</button>
+  <div id="rev" hidden>
+    <p><b>Draft Khmer, not yet checked.</b> Every Khmer word on this page is a first draft. With this button on, the physics terms are highlighted on the page. Please check each against the grade 7 physics textbook students hold today.</p>
+    <ul>
+      <li><b>Switch wording:</b> in daily speech បិទ means "turn off", but in physics សៀគ្វីបិទ means current flows. The switch button names the action and says whether current flows. Does it read clearly to a grade 7 student?</li>
+      <li><b>Series and parallel:</b> the page uses ស៊េរី and ប៉ារ៉ាឡែល. The textbook may use other words.</li>
+      <li><b>Current direction:</b> the yellow dots move from + to − (conventional current). Check this matches the textbook's diagrams.</li>
+      <li><b>Symbols and formula:</b> U for voltage, I for current, R for resistance, K for the switch, and I = U ÷ R. Is the formula taught in grade 7, or only the idea that more cells give more current?</li>
+      <li><b>Numbers:</b> Khmer or Western digits (switch at the top), and whether decimals are written 1.5 or 1,5.</li>
+      <li><b>Model:</b> each cell is 1.5 V, each bulb 3 Ω, and the battery and wires are ideal. Brightness grows with the power in each bulb and stops growing at 4 cells, so nothing burns out.</li>
+      <li><b>Water analogy:</b> the first step compares current to water flowing in a pipe, voltage to a pump's push and resistance to a narrow pipe. Check that this matches how teachers explain it, and that the definitions fit grade 7.</li>
+      <li><b>Real look and symbols:</b> the lab opens on a "real" view (wood board, AA cells, a lever switch, a dial ammeter, screw bulbs) and has a "circuit drawing" tab with symbols: long thin plate = +, short thick plate = −, a circle with × for a lamp, a circle with A for the ammeter. Check that the symbols match the textbook.</li>
+      <li><b>House view:</b> a simplified house: three rooms, each with a ceiling lamp and its own wall switch, plus a fan on a socket. Red is the live wire (ខ្សែផាស), blue the neutral (ខ្សែណឺត); there is no earth wire, breaker or meter detail. Mains is shown as 230 V for Cambodia, and no current dots are drawn because mains is alternating current. The "what if in series" button shows a wiring no house uses, to explain why houses use parallel. Please check the wire names, the safety warning, and whether students are told the house voltage in grade 7.</li>
+      <li><b>Examples:</b> a flashlight, coloured string lights and house lights. Are these familiar to students?</li>
+    </ul>
+    <table class="stack">
+      <thead><tr><th>Khmer on the page</th><th>English</th><th>Unit</th></tr></thead>
+      <tbody id="gl"></tbody>
+    </table>
+    <p class="foot">Progress is saved only on this phone. Reset it with "ធ្វើមេរៀនម្តងទៀត" at the end of the lesson.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RB=3,UC=1.5,KEY='circuitLab.v2',KM='០១២៣៤៥៦៧៨៩';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const S={cells:1,bulbs:1,mode:'s',closed:false,out:[false,false,false]};
+const L0={step:0,pred:[null,null],tasks:[0,0,0,0],rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,digits:'km',review:0,view:'real'};
+let L=JSON.parse(JSON.stringify(L0));
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')Object.assign(L,v)}catch(e){}
+if(!['real','sym','house'].includes(L.view))L.view='real';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
+
+const GLOSS=[['ចរន្តអគ្គិសនី (ចរន្ត)','electric current, I','អំពែ, A'],['តង់ស្យុង','voltage, U','វ៉ុល, V'],['រេស៊ីស្តង់','resistance, R','អូម, Ω'],['ថ្មពិល','battery cell','1.5 V'],['អំពូល','bulb',''],['កុងតាក់ K','switch',''],['សៀគ្វីបិទ / សៀគ្វីបើក','closed circuit / open circuit',''],['ការតស៊េរី','series connection',''],['ការតប៉ារ៉ាឡែល','parallel connection',''],['អំពែម៉ែត្រ','ammeter',''],['ខ្សែផាស','live wire (red)',''],['ខ្សែណឺត','neutral wire (blue)',''],['ព្រីភ្លើង','socket',''],['កង្ហារ','fan','']];
+const TERMS=['ខ្សែផាស','ខ្សែណឺត','ព្រីភ្លើង','សៀគ្វីបិទ','សៀគ្វីបើក','អំពែម៉ែត្រ','រេស៊ីស្តង់','តង់ស្យុង','ប៉ារ៉ាឡែល','ស៊េរី','កុងតាក់','ថ្មពិល','ចរន្ត','អំពូល'];
+const RX=new RegExp(TERMS.join('|'),'g');
+const kd=s=>L.digits==='km'?String(s).replace(/[0-9]/g,d=>KM[d]):String(s);
+const T=s=>{s=kd(s);return L.review?s.replace(RX,'<mark>$&</mark>'):s};
+const fmt=x=>isFinite(x)?String(Math.round(x*100)/100):'—';
+
+const PRED=[
+ {q:'ពិលរបស់អ្នកភ្លឺស្រអាប់។ បើដាក់ថ្មពិល 2 ជំនួសឲ្យថ្មពិល 1 តើអំពូលនឹងភ្លឺយ៉ាងដូចម្តេច?',o:['ភ្លឺជាងមុន','ស្រអាប់ជាងមុន','ភ្លឺដដែល'],a:0},
+ {q:'ខ្សែភ្លើងពណ៌មួយមានអំពូលច្រើន។ បើដកអំពូលមួយចេញ តើអំពូលផ្សេងទៀតនឹងទៅជាយ៉ាងណា?',o:['រលត់ទាំងអស់','នៅតែភ្លឺ','អាស្រ័យលើរបៀបតភ្ជាប់'],a:2}
+];
+const TASKS=[
+ {t:'បិទកុងតាក់ K ដើម្បីឲ្យអំពូលភ្លឺ។',o:'ចរន្តហូរតែពេលសៀគ្វីបិទ គឺគ្មានកន្លែងដាច់។',ok:m=>m.on},
+ {t:'ធ្វើឲ្យអំពូលមួយភ្លឺខ្លាំងបំផុតតាមដែលអាចធ្វើបាន។ មើលអំពែម៉ែត្រ A។',o:'ថ្មពិលកាន់តែច្រើន តង់ស្យុង U កាន់តែធំ ចរន្ត I កាន់តែធំ ហើយអំពូលកាន់តែភ្លឺ។',ok:m=>Math.max(...m.br)>=1.99},
+ {t:'តអំពូល 2 ឬ 3 ជាស៊េរី បិទកុងតាក់ ហើយចុចលើអំពូលមួយដើម្បីដកវាចេញ។',o:'ការតស៊េរីមានផ្លូវតែមួយ។ ដកអំពូលមួយ សៀគ្វីដាច់ ហើយអំពូលទាំងអស់រលត់។',ok:m=>S.mode==='s'&&m.n>=2&&S.closed&&m.np<m.n},
+ {t:'ធ្វើដូចគ្នាជាមួយការតប៉ារ៉ាឡែល៖ អំពូល 2 ឬ 3 បិទកុងតាក់ ហើយដកអំពូលមួយចេញ។',o:'ការតប៉ារ៉ាឡែលមានផ្លូវច្រើន។ ដកអំពូលមួយ អំពូលផ្សេងនៅតែភ្លឺ។',ok:m=>S.mode==='p'&&m.n>=2&&S.closed&&m.np<m.n&&m.np>0}
+];
+const QS=[
+ {q:'សៀគ្វីមួយមានថ្មពិល 2 និងអំពូល 1។ បើដកថ្មពិលមួយចេញ (នៅសល់ថ្មពិល 1) តើអំពូលនឹងទៅជាយ៉ាងណា?',o:['ភ្លឺជាងមុន','ស្រអាប់ជាងមុន','ភ្លឺដដែល'],a:1,
+  h:'កំណត់ថ្មពិល 2 ហើយមើលអំពូល និងអំពែម៉ែត្រ។ បន្ទាប់មកចុច − ឲ្យនៅសល់ថ្មពិល 1។',e:'តង់ស្យុង U តូចជាង ដូច្នេះចរន្ត I តូចជាង ហើយអំពូលស្រអាប់ជាង។',s:{cells:2,bulbs:1,mode:'s',closed:true}},
+ {q:'ថ្មពិល 3 ផ្តល់តង់ស្យុង U = 4.5 V។ អំពូលមួយមានរេស៊ីស្តង់ R = 3 Ω។ តើចរន្ត I ស្មើប៉ុន្មាន?',o:['1.5 A','0.67 A','13.5 A'],a:0,
+  h:'ប្រើ I = U ÷ R ឬកំណត់ថ្មពិល 3 និងអំពូល 1 ហើយអានអំពែម៉ែត្រ។',e:'I = 4.5 V ÷ 3 Ω = 1.5 A',s:{cells:3,bulbs:1,mode:'s',closed:true}},
+ {q:'នៅពេលអំពូលមួយក្នុងខ្សែភ្លើងពណ៌ខូច អំពូលទាំងអស់រលត់។ តើអំពូលទាំងនោះតភ្ជាប់ដូចម្តេច?',o:['តជាស៊េរី','តជាប៉ារ៉ាឡែល'],a:0,
+  h:'តអំពូល 3 ជាស៊េរី ហើយដកអំពូលមួយចេញ។ បន្ទាប់មកសាកជាមួយការតប៉ារ៉ាឡែល។',e:'ការតស៊េរីមានផ្លូវតែមួយ។ អំពូលមួយដាច់ សៀគ្វីបើក ហើយចរន្តឈប់ហូរ។',s:{cells:2,bulbs:3,mode:'s',closed:true}},
+ {q:'ប្រើថ្មពិលដដែល។ បើតអំពូល 2 ជាស៊េរី ជំនួសឲ្យអំពូល 1 តើអំពូលនីមួយៗនឹងទៅជាយ៉ាងណា?',o:['ស្រអាប់ជាង','ភ្លឺដដែល','ភ្លឺជាង'],a:0,
+  h:'កំណត់អំពូល 1 រួចចុច + ឲ្យបានអំពូល 2 ក្នុងការតស៊េរី។ មើលរេស៊ីស្តង់ R និងចរន្ត I។',e:'រេស៊ីស្តង់បូកគ្នា 3 + 3 = 6 Ω ដូច្នេះចរន្ត I តូចជាងពាក់កណ្តាល ហើយអំពូលនីមួយៗស្រអាប់ជាង។',s:{cells:2,bulbs:1,mode:'s',closed:true}},
+ {q:'ថ្មពិល 2។ បើតអំពូល 3 ជាប៉ារ៉ាឡែល ជំនួសឲ្យអំពូល 1 តើចរន្តសរុបនៅអំពែម៉ែត្រនឹងទៅជាយ៉ាងណា?',o:['ធំជាង 3 ដង','តូចជាង 3 ដង','ដដែល'],a:0,
+  h:'ជ្រើសការតប៉ារ៉ាឡែល ហើយប្តូរពីអំពូល 1 ទៅអំពូល 3។ មើលអំពែម៉ែត្រ។',e:'អំពូលនីមួយៗមានផ្លូវរៀងខ្លួន ហើយយកចរន្ត 1 A។ ចរន្តសរុបគឺ 1 + 1 + 1 = 3 A។',s:{cells:2,bulbs:1,mode:'p',closed:true}}
+];
+const STEPS=['មូលដ្ឋាន','ទាយ','សាកល្បង','ច្បាប់','សំណួរ'];
+const ICO={
+ I:'<svg class="ico" viewBox="0 0 64 48"><rect class="p" x="3" y="15" width="58" height="18" rx="9"/><circle class="wt" cx="14" cy="24" r="4"/><circle class="wt" cx="27" cy="24" r="4"/><circle class="wt" cx="40" cy="24" r="4"/><path class="ar" d="M46 24h12m-5-5 5 5-5 5"/></svg>',
+ U:'<svg class="ico" viewBox="0 0 64 48"><rect class="bt" x="6" y="12" width="20" height="28" rx="3"/><rect class="bt" x="12" y="8" width="8" height="5" rx="1"/><path class="ar" d="M32 26h26m-7-7 7 7-7 7"/><path class="ar" d="M32 16h16m-5-5 5 5-5 5" opacity=".5"/></svg>',
+ R:'<svg class="ico" viewBox="0 0 64 48"><path class="p" d="M3 14h18l8 7h6l8-7h18M3 34h18l8-7h6l8 7h18"/><circle class="wt" cx="11" cy="24" r="4"/><circle class="wt" cx="32" cy="24" r="2.5"/><circle class="wt" cx="53" cy="24" r="4"/></svg>',
+ K:'<svg class="ico" viewBox="0 0 64 48"><path class="p" d="M10 14V6h44v36H10V34"/><rect class="bt" x="4" y="14" width="12" height="20" rx="2"/><circle class="lb" cx="54" cy="24" r="8"/></svg>'
+};
+const BASICS=[
+ {k:'I',n:'ចរន្តអគ្គិសនី',sy:'I · អំពែ (A)',t:'ចរន្ត គឺលំហូរនៃបន្ទុកអគ្គិសនីក្នុងខ្សែភ្លើង ដូចទឹកហូរក្នុងបំពង់។ ក្នុងមន្ទីរពិសោធន៍ ចំណុចលឿងបង្ហាញចរន្ត៖ ហូរលឿនជាង = ចរន្តធំជាង។ អំពែម៉ែត្រ A វាស់ចរន្ត។'},
+ {k:'U',n:'តង់ស្យុង',sy:'U · វ៉ុល (V)',t:'តង់ស្យុង គឺកម្លាំងរុញពីថ្មពិល ដែលធ្វើឲ្យចរន្តហូរ ដូចម៉ាស៊ីនបូមរុញទឹក។ ថ្មពិលមួយមាន 1.5 V។ ថ្មពិលច្រើន = រុញខ្លាំងជាង។'},
+ {k:'R',n:'រេស៊ីស្តង់',sy:'R · អូម (Ω)',t:'រេស៊ីស្តង់ គឺភាពរារាំងចរន្ត ដូចបំពង់ចង្អៀតដែលធ្វើឲ្យទឹកហូរពិបាក។ អំពូលនីមួយៗមាន R = 3 Ω។ R ធំជាង = ចរន្តតូចជាង។'},
+ {k:'K',n:'សៀគ្វី និងកុងតាក់',sy:'K',t:'សៀគ្វី គឺផ្លូវជុំមួយ ពីប៉ូល + របស់ថ្មពិល ឆ្លងកាត់អំពូល ត្រឡប់ទៅប៉ូល −។ ចរន្តហូរតែពេលផ្លូវនេះជាប់ជុំ (សៀគ្វីបិទ)។ កុងតាក់ K ផ្តាច់ ឬភ្ជាប់ផ្លូវនេះ។'}
+];
+let HL='',HLt=0,TERM='';
+const flash=k=>{HL=k;clearTimeout(HLt);HLt=setTimeout(()=>{HL='';draw(model())},6000)};
+
+function model(){
+  const n=S.bulbs,U=S.cells*UC,ins=[...Array(n)].map((_,i)=>!S.out[i]),np=ins.filter(Boolean).length;
+  let br,R,I,on;
+  if(S.mode==='s'){R=np===n?n*RB:Infinity;on=S.closed&&np===n;I=on?U/R:0;br=ins.map(()=>I)}
+  else{R=np?RB/np:Infinity;on=S.closed&&np>0;br=ins.map(p=>on&&p?U/RB:0);I=br.reduce((a,b)=>a+b,0)}
+  const g=br.map((x,i)=>ins[i]&&x>0?Math.min(1,(x/2)**0.7):0);
+  return {U,R,I,br,g,on,ins,np,n};
+}
+
+let segs=[],fresh=-1;
+const DEFS='<defs><radialGradient id="gw"><stop offset="0" stop-color="#ffd84a" stop-opacity=".95"/><stop offset=".55" stop-color="#ffd84a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs>';
+const HS={mode:'p',sw:[1,1,0],out:[0,0,0],fan:1};
+function draw(m){
+  if(L.view==='house')return drawHouse();
+  const real=L.view!=='sym',n=m.n,rs=S.mode==='s'?[{x:318,bs:[...Array(n).keys()]}]:[[318],[250,318],[190,250,318]][n-1].map((x,i)=>({x,bs:[i]}));
+  const ys=[[125],[95,155],[72,125,178]][n-1],x0=rs[0].x,rI=rs.map(r=>m.br[r.bs[0]]);
+  let h=DEFS;
+  if(real){
+    h+='<rect class="wood" x="4" y="4" width="352" height="244" rx="14"/><path class="w wr" d="M40 66V36H82M124 36H318"/>';
+    rs.forEach(r=>h+=`<path class="w wr" d="M${r.x} 36V125"/><path class="w wk" d="M${r.x} 125V214"/>`);
+    h+='<path class="w wk" d="M318 214H40V186"/>';
+  }else{
+    h+='<path class="w" d="M40 66V36H82M124 36H318M318 214H40V186"/>';
+    rs.forEach(r=>h+=`<path class="w" d="M${r.x} 36V214"/>`);
+  }
+  const sg=[[`M40 66V36H${x0}`,m.I]];
+  for(let i=0;i<rs.length-1;i++){const rest=rI.slice(i+1).reduce((a,b)=>a+b,0);sg.push([`M${rs[i].x} 36H${rs[i+1].x}`,rest],[`M${rs[i+1].x} 214H${rs[i].x}`,rest])}
+  rs.forEach((r,i)=>sg.push([`M${r.x} 36V214`,rI[i]]));
+  sg.push([`M${x0} 214H40V186`,m.I]);
+  h+=sg.map(([d,i])=>`<path class="f" d="${d}" data-i="${i}" style="opacity:${i>0?1:0}"/>`).join('');
+  const ch=120/S.cells;
+  if(real){
+    h+='<rect class="holder" x="18" y="59" width="44" height="134" rx="7"/>';
+    for(let k=0;k<S.cells;k++){const y=66+k*ch;h+=`<rect class="aa" x="27" y="${y+4}" width="26" height="${ch-7}" rx="4"/><rect class="aap" x="27" y="${y+4}" width="26" height="${Math.max(5,(ch-7)*.28).toFixed(1)}" rx="3"/><rect class="nub" x="35" y="${y}" width="10" height="5" rx="1.5"/>`;if(ch>=26)h+=`<text class="celltx rl" x="40" y="${(y+ch/2+8).toFixed(1)}" text-anchor="middle">${kd('1.5V')}</text>`}
+  }else{
+    let prev=66;
+    for(let k=0;k<S.cells;k++){const yc=66+ch*(k+.5);h+=`<path class="w" d="M40 ${prev}V${yc-5}"/><line class="pl" x1="22" x2="58" y1="${yc-5}" y2="${yc-5}"/><line class="ps" x1="31" x2="49" y1="${yc+5}" y2="${yc+5}"/>`;prev=yc+5}
+    h+=`<path class="w" d="M40 ${prev}V186"/>`;
+  }
+  h+=`<text class="pm" x="66" y="80">+</text><text class="pm" x="66" y="190">−</text><text class="sm" x="40" y="240" text-anchor="middle">U = ${kd(fmt(m.U))} V</text>`;
+  h+=`<g data-act="sw" tabindex="0" role="button" aria-label="Switch K"><rect class="hit" x="70" y="4" width="66" height="50" rx="8"/>${real?'<rect class="swbase" x="72" y="29" width="62" height="14" rx="4"/>':''}<circle class="tm" cx="82" cy="36" r="4.5"/><circle class="tm" cx="124" cy="36" r="4.5"/><g class="lev" style="transform:rotate(${S.closed?0:-34}deg);transform-origin:82px 36px"><line class="${real?'levr':'levs'}" x1="82" y1="36" x2="124" y2="36"/>${real?'<circle class="knob" cx="121" cy="36" r="5"/>':''}</g><text class="sm" x="103" y="64" text-anchor="middle">K</text></g>`;
+  if(real){const a=(-60+120*Math.min(1,m.I/6))*Math.PI/180;h+=`<rect class="meter" x="137" y="13" width="42" height="33" rx="6"/><path class="arc" d="M146 40A12 12 0 0 1 170 40"/><line class="needle" x1="158" y1="40" x2="${(158+14*Math.sin(a)).toFixed(1)}" y2="${(40-14*Math.cos(a)).toFixed(1)}"/><circle class="tm" cx="158" cy="40" r="2"/><text class="tiny dk" x="174" y="24" text-anchor="end">A</text>`}
+  else h+=`<circle class="am" cx="158" cy="36" r="14"/><text class="rd" x="158" y="41" text-anchor="middle">A</text>`;
+  h+=`<text class="rd" x="158" y="70" text-anchor="middle">${kd(fmt(m.I))} A</text>`;
+  rs.forEach(r=>r.bs.forEach((b,j)=>{
+    const x=r.x,y=S.mode==='s'?ys[j]:125,g=m.g[b],fo=(.1+.9*g).toFixed(2),fs=g>0?'#d35400':'var(--mut)';
+    h+=`<g data-act="b" data-k="${b}" tabindex="0" role="button" aria-label="Bulb ${b+1}">`;
+    if(real){
+      if(m.ins[b]){
+        if(g>0)h+=`<circle cx="${x}" cy="${y-10}" r="${18+30*g}" fill="url(#gw)" opacity="${(.25+.75*g).toFixed(2)}"/>`;
+        h+=`<path class="glass" d="M${x-7} ${y+1}C${x-7} ${y-3} ${x-13} ${y-6} ${x-13} ${y-12}A13 13 0 1 1 ${x+13} ${y-12}C${x+13} ${y-6} ${x+7} ${y-3} ${x+7} ${y+1}Z" style="fill-opacity:${fo}"/><path class="fil" d="M${x-3} ${y}V${y-8}l-3-6 3 0 3-4 3 4 3 0-3 6V${y}" style="stroke:${fs}"/><rect class="screw" x="${x-7}" y="${y+1}" width="14" height="8" rx="1.5"/>`;
+      }
+      h+=`<rect class="sock" x="${x-11}" y="${y+8}" width="22" height="10" rx="2"/>`;
+      if(!m.ins[b])h+=`<ellipse cx="${x}" cy="${y+8}" rx="6" ry="2.5" class="hole"/><text class="sm" x="${x}" y="${y-2}" text-anchor="middle">×</text>`;
+    }else{
+      if(m.ins[b]){
+        if(g>0)h+=`<circle cx="${x}" cy="${y}" r="${18+30*g}" fill="url(#gw)" opacity="${(.25+.75*g).toFixed(2)}"/>`;
+        h+=`<circle class="gl" cx="${x}" cy="${y}" r="13" style="fill-opacity:${fo}"/><path class="xl" d="M${x-9} ${y-9}L${x+9} ${y+9}M${x+9} ${y-9}L${x-9} ${y+9}"/>`;
+      }else h+=`<circle class="gone" cx="${x}" cy="${y}" r="13"/>`;
+    }
+    h+=`<circle class="hit" cx="${x}" cy="${y-4}" r="25"/></g>`;
+    h+=S.mode==='s'?`<text class="sm" x="${x-26}" y="${y+4}" text-anchor="end">${kd(fmt(m.br[b]))} A</text>`:`<text class="sm" x="${x}" y="${y+36}" text-anchor="middle">${kd(fmt(m.br[b]))} A</text>`;
+  }));
+  if(HL==='U')h+='<rect class="hlr" x="13" y="54" width="54" height="144" rx="10"/>';
+  if(HL==='I')h+='<circle class="hlr" cx="158" cy="32" r="26"/>';
+  if(HL==='K')h+='<rect class="hlr" x="68" y="6" width="70" height="46" rx="10"/>';
+  if(HL==='R')rs.forEach(r=>r.bs.forEach((b,j)=>h+=`<circle class="hlr" cx="${r.x}" cy="${(S.mode==='s'?ys[j]:125)-4}" r="25"/>`));
+  $('#sim').innerHTML=h;
+  segs=[...$('#sim').querySelectorAll('.f')].map(p=>({p,i:+p.dataset.i,o:0}));
+}
+const ROOMS=['ផ្ទះបាយ','បន្ទប់ភ្ញៀវ','បន្ទប់គេង'];
+function houseLit(){const ser=HS.mode==='s';return ser?(HS.sw.every(Boolean)&&HS.out.every(v=>!v)?[.25,.25,.25]:[0,0,0]):HS.sw.map((s,i)=>s&&!HS.out[i]?.85:0)}
+function drawHouse(){
+  const ser=HS.mode==='s',RX=[28,129,230],CX=RX.map(r=>r+58),lit=houseLit();
+  let h=DEFS+'<polygon class="roof" points="14,82 180,18 346,82"/><rect class="wall" x="28" y="80" width="304" height="152"/><rect class="floor" x="28" y="232" width="304" height="16"/><path class="div" d="M129 80V232M230 80V232"/>';
+  h+='<rect class="furn" x="78" y="200" width="40" height="5" rx="1"/><path class="leg" d="M82 205V232M114 205V232"/><rect class="furn2" x="88" y="191" width="14" height="9" rx="2"/>';
+  h+='<rect class="furn2" x="150" y="206" width="58" height="20" rx="5"/><rect class="furn" x="146" y="200" width="8" height="26" rx="3"/><rect class="furn" x="204" y="200" width="8" height="26" rx="3"/>';
+  h+='<rect class="furn2" x="238" y="212" width="44" height="14" rx="2"/><rect class="furn" x="238" y="206" width="12" height="8" rx="2"/><path class="leg" d="M240 226V232M280 226V232"/>';
+  h+=`<rect class="mbox" x="1" y="80" width="18" height="24" rx="2"/><text class="tiny" x="1" y="74">${kd('230 V')}</text>`;
+  h+='<path class="lv" d="M19 88H316"/><path class="nt" d="M19 98H322"/>';
+  for(let i=0;i<3;i++){
+    const rx=RX[i],cx=CX[i],top=ser&&i>0?103:88,nEnd=ser&&i<2?103:98,g=lit[i];
+    h+=`<path class="lv" d="M${rx+14} ${top}V150"/><path class="lv" d="M${rx+18} 150V108H${cx-4}V116"/><path class="nt" d="M${cx+4} 116V${nEnd}"/>`;
+    if(ser&&i<2)h+=`<path class="cn" d="M${cx+4} 103H${RX[i+1]+14}"/>`;
+    if(!ser||i===0)h+=`<circle class="jd" cx="${rx+14}" cy="88" r="2.6"/>`;
+    if(!ser||i===2)h+=`<circle class="jd" cx="${cx+4}" cy="98" r="2.6"/>`;
+    h+=`<g data-act="hs" data-k="${i}" tabindex="0" role="button" aria-label="Switch ${i+1}"><rect class="hit" x="${rx+1}" y="138" width="30" height="46" rx="6"/><rect class="plate" x="${rx+8}" y="148" width="16" height="24" rx="3"/><rect class="tog" x="${rx+13}" y="${HS.sw[i]?151:161}" width="6" height="8" rx="1.5"/></g>`;
+    h+=`<line class="cord" x1="${cx}" y1="116" x2="${cx}" y2="122"/><g data-act="hl" data-k="${i}" tabindex="0" role="button" aria-label="Lamp ${i+1}">`;
+    if(g>0)h+=`<circle cx="${cx}" cy="134" r="${14+30*g}" fill="url(#gw)" opacity="${(.3+.7*g).toFixed(2)}"/>`;
+    h+=`<rect class="screw" x="${cx-5}" y="121" width="10" height="5" rx="1"/>`;
+    h+=HS.out[i]?`<circle class="gone" cx="${cx}" cy="135" r="9"/>`:`<circle class="glass" cx="${cx}" cy="135" r="9" style="fill-opacity:${(.1+.9*g).toFixed(2)}"/>`;
+    h+=`<circle class="hit" cx="${cx}" cy="133" r="20"/></g><text class="rm" x="${cx}" y="244" text-anchor="middle">${T(ROOMS[i])}</text>`;
+  }
+  h+='<path class="lv" d="M316 88V212"/><path class="nt" d="M322 98V212"/><circle class="jd" cx="316" cy="88" r="2.6"/><circle class="jd" cx="322" cy="98" r="2.6"/><rect class="plate" x="310" y="208" width="17" height="15" rx="2"/><path class="cord2" d="M312 219C304 232 298 232 290 234"/>';
+  h+=`<g data-act="fan" tabindex="0" role="button" aria-label="Fan"><rect class="hit" x="272" y="172" width="38" height="66" rx="8"/><line class="leg" x1="290" y1="200" x2="290" y2="234"/><ellipse class="furn" cx="290" cy="235" rx="10" ry="3"/><g class="${HS.fan?'spin':''}">${[0,120,240].map(a=>`<ellipse class="blade" cx="290" cy="181" rx="3.5" ry="8" transform="rotate(${a} 290 190)"/>`).join('')}</g><circle class="guard" cx="290" cy="190" r="13"/><circle class="hub" cx="290" cy="190" r="3"/></g>`;
+  $('#sim').innerHTML=h;segs=[];
+}
+let last=0;
+function tick(t){
+  const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  if(!RM.matches)for(const s of segs){if(s.i>0){s.o-=Math.min(220,32*s.i)*dt;s.p.style.strokeDashoffset=s.o.toFixed(1)}}
+  requestAnimationFrame(tick);
+}
+
+function ctl(m){
+  $('#lc').innerHTML=T('ថ្មពិល');$('#lb').innerHTML=T('អំពូល');
+  $('#cv').textContent=kd(S.cells);$('#bv').textContent=kd(S.bulbs);
+  $('#cm').disabled=S.cells<=1;$('#cp').disabled=S.cells>=4;$('#bm').disabled=S.bulbs<=1;$('#bp').disabled=S.bulbs>=3;
+  $('#ms').innerHTML=T('តជាស៊េរី');$('#mp').innerHTML=T('តជាប៉ារ៉ាឡែល');
+  $('#ms').setAttribute('aria-pressed',S.mode==='s');$('#mp').setAttribute('aria-pressed',S.mode==='p');
+  $('#sw').innerHTML=`<b>${T(S.closed?'បើកកុងតាក់ K':'បិទកុងតាក់ K')}</b><small>${T(S.closed?'ឥឡូវ៖ កុងតាក់បិទ · ចរន្តអាចហូរ':'ឥឡូវ៖ កុងតាក់បើក · ចរន្តមិនហូរ')}</small>`;
+  $('#sw').classList.toggle('on',S.closed);
+  $('#rs').innerHTML=T('ដាក់សៀគ្វីដូចដើមវិញ');
+  $('#nU').innerHTML=T('តង់ស្យុង U');$('#nI').innerHTML=T('ចរន្ត I');$('#nR').innerHTML=T('រេស៊ីស្តង់ R');
+  $('#vU').textContent=kd(fmt(m.U)+' V');$('#vI').textContent=kd(fmt(m.I)+' A');$('#vR').textContent=kd(fmt(m.R)+(isFinite(m.R)?' Ω':''));
+  $('#st').innerHTML=T(m.on?'សៀគ្វីបិទ · ចរន្តហូរ':(S.closed?'សៀគ្វីដាច់ · ចរន្តមិនហូរ':'សៀគ្វីបើក · ចរន្តមិនហូរ'));
+  $('#st').classList.toggle('on',m.on);
+  $('#dk').setAttribute('aria-pressed',L.digits==='km');$('#dw').setAttribute('aria-pressed',L.digits!=='km');
+  $('#sub').innerHTML=T('រូបវិទ្យា ថ្នាក់ទី 7 · មន្ទីរពិសោធន៍');
+  $('#ttl').innerHTML=T('សៀគ្វីអគ្គិសនីសាមញ្ញ');
+  const H=L.view==='house';$('#bui').hidden=H;$('#hui').hidden=!H;
+  [['vr','real','រូបពិត'],['vs','sym','គំនូសសៀគ្វី'],['vh','house','ក្នុងផ្ទះ']].forEach(([id,v,t])=>{$('#'+id).innerHTML=T(t);$('#'+id).setAttribute('aria-pressed',L.view===v)});
+  $('#sim').setAttribute('aria-label',H?'House wiring':'Circuit diagram');
+  if(H){const lit=houseLit(),n=lit.filter(x=>x>0).length,ser=HS.mode==='s';
+    $('#hst').innerHTML=T('អំពូលភ្លឺ '+n+'/3'+(ser&&n?' (ស្រអាប់)':'')+' · កង្ហារ'+(HS.fan?'ដើរ':'ឈប់'));$('#hst').classList.toggle('on',n>0);
+    $('#hleg').innerHTML=`<i style="background:#d32f2f"></i>${T('ខ្សែផាស')} &nbsp; <i style="background:#1e63d6"></i>${T('ខ្សែណឺត')}`+(ser?` &nbsp; <i style="background:#e67e22"></i>${T('ខ្សែតស៊េរី')}`:'');
+    $('#hp').innerHTML=T('តជាប៉ារ៉ាឡែល (ដូចផ្ទះពិត)');$('#hsr').innerHTML=T('បើតជាស៊េរី?');
+    $('#hp').setAttribute('aria-pressed',!ser);$('#hsr').setAttribute('aria-pressed',ser);
+    $('#hnote').innerHTML=T(ser?'បើតជាស៊េរី អំពូលទាំង 3 នៅលើផ្លូវតែមួយ។ ត្រូវបើកកុងតាក់ទាំង 3 ទើបភ្លឺ ហើយភ្លឺស្រអាប់ណាស់ ព្រោះអំពូលទាំង 3 ចែកតង់ស្យុង 230 V គ្នា។ ដកអំពូលមួយ ឬបិទកុងតាក់មួយ បន្ទប់ទាំងអស់ងងឹត។ ហេតុនេះ គេមិនតភ្លើងផ្ទះជាស៊េរីទេ។':'ភ្លើងក្នុងផ្ទះតជាប៉ារ៉ាឡែល៖ អំពូលនីមួយៗភ្ជាប់ផ្ទាល់ទៅខ្សែផាស និងខ្សែណឺត ដូច្នេះទទួលតង់ស្យុង 230 V ពេញ ហើយភ្លឺពេញ។ បន្ទប់នីមួយៗមានកុងតាក់ផ្ទាល់ខ្លួន។ ដកអំពូលមួយចេញ បន្ទប់ផ្សេងនៅតែភ្លឺ ហើយកង្ហារនៅតែដើរ។');
+    $('#hwarn').innerHTML='⚠ '+T('ភ្លើងក្នុងផ្ទះ 230 V គ្រោះថ្នាក់ដល់ជីវិត។ កុំប៉ះខ្សែភ្លើង ឬញាត់អ្វីចូលព្រីភ្លើង។ ការពិសោធពិតប្រើតែថ្មពិលប៉ុណ្ណោះ។');}
+}
+
+const unlocked=i=>i<=1||(i===2&&L.pred.every(v=>v!==null))||(i===3&&L.tasks.every(Boolean))||(i===4&&L.tasks.every(Boolean)&&L.rule);
+function cue(){
+  let c='';
+  if(L.view==='house'&&!(L.step===4&&!L.done&&L.wr.length&&!L.ok)&&!(L.step===2&&fresh>=0))c=T('ផ្ទះមួយមាន 3 បន្ទប់។ ចុចកុងតាក់លើជញ្ជាំង ចុចអំពូលដើម្បីដក ឬដាក់វាវិញ ឬចុចកង្ហារ។');
+  else if(L.step<=1)c=T('ចុចលើកុងតាក់ K ឬលើអំពូល ដើម្បីដក ឬដាក់វាវិញ។ ចុចលើ U, I ឬ R ដើម្បីដឹងន័យ។');
+  else if(L.step===2){
+    if(fresh>=0)c=`<span>✓ ${T(TASKS[fresh].o)}</span>`;
+    else{const k=L.tasks.findIndex(v=>!v);c=k<0?T('ធ្វើបានទាំងអស់ហើយ! ចុច “មើលច្បាប់” ខាងក្រោម។'):`<b>${T('កិច្ចការ '+(k+1)+'/4៖')}</b> ${T(TASKS[k].t)}`}
+  }
+  else if(L.step===4&&!L.done&&L.wr.length&&!L.ok)c=`<b>${T('ជំនួយ៖')}</b> ${T(QS[L.q].h)}`;
+  else if(L.view==='house')c=T('ចុចកុងតាក់លើជញ្ជាំង ចុចអំពូលដើម្បីដក ឬដាក់វាវិញ ឬចុចកង្ហារ។');
+  else c=T('ចំណុចលឿង = ចរន្ត ហូរពីប៉ូល + ទៅប៉ូល −');
+  $('#cue').innerHTML=c;$('#cue').classList.toggle('fresh',L.step===2&&fresh>=0);
+}
+
+function panel(m){
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<button type="button" data-s="${i}" ${i===L.step?'aria-current="step"':''} ${unlocked(i)?'':'disabled'} class="${i<L.step||(i===4&&L.done)?'dn':''}"><b>${kd(i+1)}</b>${T(s)}</button>`).join('');
+  let h='';
+  if(L.step===0){
+    h=`<h2>${T('មុននឹងចាប់ផ្តើម៖ ពាក្យសំខាន់ 4')}</h2><p>${T('អគ្គិសនីមើលមិនឃើញ ដូច្នេះយើងប្រៀបធៀបវាទៅនឹងទឹកហូរក្នុងបំពង់។ ចុច “មើលក្នុងសៀគ្វី” ដើម្បីឃើញផ្នែកនីមួយៗនៅខាងលើ។')}</p><ul class="bas">`;
+    h+=BASICS.map(b=>`<li>${ICO[b.k]}<div><h3>${T(b.n)} <span class="sym">${kd(b.sy)}</span></h3><p>${T(b.t)}</p><button type="button" class="see" data-see="${b.k}">${T('មើលក្នុងសៀគ្វី')}</button></div></li>`).join('')+'</ul>';
+    h+=`<p class="need">${T('ចុចលើ U, I ឬ R ក្រោមរូបសៀគ្វី ដើម្បីអានពាក្យទាំងនេះម្តងទៀតពេលណាក៏បាន។')}</p><button type="button" class="go" data-go="1">${T('ខ្ញុំយល់ហើយ · ទៅទាយ')}</button>`;
+  }else if(L.step===1){
+    h=`<h2>${T('ទាយមុនសាកល្បង')}</h2><p>${T('មុននឹងសាកល្បងក្នុងសៀគ្វី សូមទាយចម្លើយរបស់អ្នក។ ទាយខុសក៏មិនអីដែរ។')}</p>`;
+    h+=PRED.map((p,i)=>`<fieldset><legend>${T((i+1)+'. '+p.q)}</legend>${p.o.map((o,j)=>`<button type="button" class="opt" data-p="${i}" data-o="${j}" aria-pressed="${L.pred[i]===j}">${T(o)}</button>`).join('')}</fieldset>`).join('');
+    const ok=unlocked(2);
+    h+=`<button type="button" class="go" data-go="2" ${ok?'':'disabled'}>${T('ចាប់ផ្តើមសាកល្បង')}</button>${ok?'':`<p class="need">${T('សូមជ្រើសចម្លើយទាំងពីរសិន')}</p>`}`;
+  }else if(L.step===2){
+    const k=L.tasks.findIndex(v=>!v);
+    h=`<h2>${T('សាកល្បងក្នុងសៀគ្វី')}</h2><p>${T('ធ្វើកិច្ចការទាំង 4 ខាងក្រោម។ ប្រើប៊ូតុងក្រោមរូបសៀគ្វី ហើយមើលអំពែម៉ែត្រ A។')}</p><ol class="tasks">`;
+    h+=TASKS.map((t,i)=>`<li class="${L.tasks[i]?'ok':''} ${i===k?'now':''}"><span class="tk">${L.tasks[i]?'✓':kd(i+1)}</span><span>${T(t.t)}${L.tasks[i]?`<span class="obs">${T(t.o)}</span>`:''}</span></li>`).join('')+'</ol>';
+    const ok=unlocked(3);
+    h+=`<button type="button" class="go" data-go="3" ${ok?'':'disabled'}>${T('មើលច្បាប់')}</button>${ok?'':`<p class="need">${T('បញ្ចប់កិច្ចការទាំងអស់សិន')}</p>`}`;
+  }else if(L.step===3){
+    h=`<h2>${T('អ្វីដែលអ្នកបានរកឃើញ')}</h2><div class="rule"><h3>${T('ចរន្ត តង់ស្យុង និងរេស៊ីស្តង់')}</h3><p class="law">I = U ÷ R</p><p>${T('ចរន្ត I (គិតជាអំពែ A) ស្មើនឹងតង់ស្យុង U (គិតជាវ៉ុល V) ចែកនឹងរេស៊ីស្តង់ R (គិតជាអូម Ω)។ ថ្មពិលកាន់តែច្រើន U កាន់តែធំ ដូច្នេះ I កាន់តែធំ ហើយអំពូលកាន់តែភ្លឺ។')}</p>`;
+    h+=`<div class="live">${m.on?`${T('ក្នុងសៀគ្វីរបស់អ្នកឥឡូវនេះ៖')}<b>${kd(`I = ${fmt(m.U)} V ÷ ${fmt(m.R)} Ω = ${fmt(m.I)} A`)}</b>`:T('បិទកុងតាក់ ដើម្បីមើលលេខពីសៀគ្វីរបស់អ្នកនៅទីនេះ។')}</div></div>`;
+    h+=`<div class="rule"><h3>${T('ការតស៊េរី៖ ផ្លូវតែមួយ')}</h3><p>${T('ចរន្តដូចគ្នាឆ្លងកាត់អំពូលគ្រប់អំពូល។ រេស៊ីស្តង់បូកគ្នា (R = R₁ + R₂) ដូច្នេះចរន្តតូចជាង ហើយអំពូលស្រអាប់ជាង។ បើអំពូលមួយដាច់ សៀគ្វីដាច់ ហើយអំពូលទាំងអស់រលត់។')}</p></div>`;
+    h+=`<div class="rule"><h3>${T('ការតប៉ារ៉ាឡែល៖ ផ្លូវច្រើន')}</h3><p>${T('អំពូលនីមួយៗមានផ្លូវរៀងខ្លួន ហើយទទួលតង់ស្យុង U ពេញ ដូច្នេះភ្លឺដូចអំពូលតែមួយ។ ចរន្តសរុបស្មើនឹងផលបូកនៃចរន្តក្នុងផ្លូវនីមួយៗ។ បើអំពូលមួយដាច់ អំពូលផ្សេងនៅតែភ្លឺ ដូចភ្លើងក្នុងផ្ទះ។')}</p><button type="button" class="see hsee" data-house="1">${T('មើលភ្លើងក្នុងផ្ទះ')}</button></div>`;
+    h+=`<h3>${T('ការទាយរបស់អ្នក')}</h3><ul class="pred">`+PRED.map((p,i)=>{const a=L.pred[i],y=a===p.a;return `<li>${T((i+1)+'. អ្នកទាយ៖ '+(a!==null?p.o[a]:'—'))} · ${y?`<span class="y">${T('ត្រូវ')}</span>`:`<span class="n">${T('ចម្លើយពិត៖')}</span> ${T(p.o[p.a])}`}</li>`}).join('')+'</ul>';
+    h+=`<p class="en">${T('ពាក្យជាភាសាអង់គ្លេស៖')} ${T('ចរន្ត')} = current · ${T('តង់ស្យុង')} = voltage · ${T('រេស៊ីស្តង់')} = resistance · ${T('ស៊េរី')} = series · ${T('ប៉ារ៉ាឡែល')} = parallel</p>`;
+    h+=`<button type="button" class="go" data-go="4">${T('ទៅសំណួរ')}</button>`;
+  }else if(L.done){
+    h=`<h2>${T('អស្ចារ្យ! អ្នកបានបញ្ចប់មេរៀននេះ។')}</h2><p class="big">${kd(L.score+'/'+QS.length)}</p><p style="text-align:center">${T('សំណួរដែលអ្នកឆ្លើយត្រូវលើកដំបូង')}</p><p>${T('មេរៀនបន្ទាប់៖ សម្ពាធវត្ថុរាវ (នឹងមកដល់ឆាប់ៗ)')}</p><button type="button" class="go" data-again="1">${T('ធ្វើមេរៀនម្តងទៀត')}</button>`;
+  }else{
+    const Q=QS[L.q];
+    h=`<p class="qn">${T('សំណួរ '+(L.q+1)+'/'+QS.length)}</p><div class="bar"><i style="width:${(L.q/QS.length*100).toFixed(0)}%"></i></div><h2>${T(Q.q)}</h2>`;
+    h+=Q.o.map((o,j)=>{const c=L.ok&&j===Q.a?'yes':L.wr.includes(j)?'no':'';return `<button type="button" class="opt ${c}" data-a="${j}" ${L.ok||L.wr.includes(j)?'disabled':''}>${T(o)}</button>`}).join('');
+    if(L.ok)h+=`<div class="good"><b>${T('ត្រូវហើយ!')}</b> ${T(Q.e)}<button type="button" class="go" data-next="1">${T(L.q+1<QS.length?'សំណួរបន្ទាប់':'មើលលទ្ធផល')}</button></div>`;
+    else if(L.wr.length)h+=`<div class="hint"><b>${T('មិនទាន់ត្រូវទេ។')}</b> ${T(Q.h)}${L.tried?`<p>${T('អ្នកបានសាកល្បងហើយ។ សូមជ្រើសចម្លើយម្តងទៀត។')}</p>`:''}<button type="button" class="try" data-try="1">${T('សាកក្នុងសៀគ្វី')}</button></div>`;
+  }
+  $('#step').innerHTML=h;
+  cue();
+}
+
+function update(){
+  const m=model();draw(m);ctl(m);
+  if(L.step>=2&&!L.done)TASKS.forEach((k,i)=>{if(!L.tasks[i]&&k.ok(m)){L.tasks[i]=1;fresh=i}});
+  save();panel(m);renderRev();if(TERM)showTerm(TERM);
+}
+const sim=f=>{fresh=-1;f();S.cells=Math.max(1,Math.min(4,S.cells));S.bulbs=Math.max(1,Math.min(3,S.bulbs));update()};
+const go=(i,el)=>{if(!unlocked(i))return;L.step=i;if(i===3)L.rule=1;fresh=-1;update();(el||$('#panel')).scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})};
+
+$('#cm').onclick=()=>sim(()=>S.cells--);$('#cp').onclick=()=>sim(()=>S.cells++);
+$('#bm').onclick=()=>sim(()=>{S.bulbs--;for(let i=S.bulbs;i<3;i++)S.out[i]=false});
+$('#bp').onclick=()=>sim(()=>S.bulbs++);
+$('#ms').onclick=()=>sim(()=>S.mode='s');$('#mp').onclick=()=>sim(()=>S.mode='p');
+$('#sw').onclick=()=>sim(()=>S.closed=!S.closed);
+$('#rs').onclick=()=>sim(()=>Object.assign(S,{cells:1,bulbs:1,mode:'s',closed:false,out:[false,false,false]}));
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;L.view=b.dataset.v;HL='';update()});
+$('#hp').onclick=()=>{HS.mode='p';update()};$('#hsr').onclick=()=>{HS.mode='s';update()};
+const toLab=()=>{if(L.view==='house')L.view='real'};
+$('#dk').onclick=()=>{L.digits='km';update()};$('#dw').onclick=()=>{L.digits='en';update()};
+const act=t=>{const a=t.closest('[data-act]');if(!a)return;const q=a.dataset.act,k=+a.dataset.k;if(q==='hs'||q==='hl'||q==='fan'){if(q==='hs')HS.sw[k]^=1;else if(q==='hl')HS.out[k]^=1;else HS.fan^=1;return update()}if(q==='sw')sim(()=>S.closed=!S.closed);else{const k=+a.dataset.k;sim(()=>S.out[k]=!S.out[k])}};
+$('#sim').addEventListener('click',e=>act(e.target));
+$('#sim').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const k=e.target.closest('[data-act]');act(e.target);const sel=k&&(k.dataset.k===undefined?`[data-act=${k.dataset.act}]`:`[data-act=${k.dataset.act}][data-k="${k.dataset.k}"]`);sel&&$('#sim').querySelector(sel)?.focus()}});
+$('#panel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.s!==undefined)return go(+d.s);
+  if(d.house){L.view='house';HS.mode='p';update();$('#lab').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});return}
+  if(d.see){toLab();flash(d.see);showTerm(d.see);update();$('#lab').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});return}
+  if(d.p!==undefined){L.pred[+d.p]=+d.o;return update()}
+  if(d.go!==undefined)return go(+d.go,+d.go===2?$('#lab'):null);
+  if(d.a!==undefined){const a=+d.a,Q=QS[L.q];if(a===Q.a){L.ok=1;if(!L.wr.length)L.score++}else{L.wr.push(a);L.tried=0}return update()}
+  if(d.try){toLab();Object.assign(S,QS[L.q].s,{out:[false,false,false]});L.tried=1;update();$('#lab').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});return}
+  if(d.next){L.q++;L.wr=[];L.ok=0;L.tried=0;if(L.q>=QS.length)L.done=1;update();$('#panel').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});return}
+  if(d.again){L=Object.assign(JSON.parse(JSON.stringify(L0)),{digits:L.digits,review:L.review});Object.assign(S,{cells:1,bulbs:1,mode:'s',closed:false,out:[false,false,false]});fresh=-1;update();$('#panel').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}
+});
+function showTerm(k){TERM=k;const b=BASICS.find(x=>x.k===k);const t=$('#term');
+  if(!b){t.hidden=true;t.innerHTML='';}else{t.hidden=false;t.innerHTML=`${ICO[k]}<div><b>${T(b.n)} <span class="sym">${kd(b.sy)}</span></b>${T(b.t)}</div><button type="button" class="x" aria-label="Close">×</button>`}
+  document.querySelectorAll('.met button').forEach(x=>x.setAttribute('aria-expanded',x.dataset.term===TERM));}
+document.querySelector('.met').addEventListener('click',e=>{const b=e.target.closest('[data-term]');if(!b)return;const k=b.dataset.term;if(TERM===k){showTerm('');HL='';}else{showTerm(k);flash(k)}draw(model())});
+$('#term').addEventListener('click',e=>{if(e.target.closest('.x')){showTerm('');HL='';draw(model())}});
+function renderRev(){
+  $('#rvb').setAttribute('aria-pressed',!!L.review);$('#rev').hidden=!L.review;
+  if(L.review)$('#gl').innerHTML=GLOSS.map(r=>`<tr><td>${kd(r[0])}</td><td>${r[1]}</td><td>${kd(r[2])}</td></tr>`).join('');
+}
+$('#rvb').onclick=()=>{L.review=L.review?0:1;update()};
+if(L.q>=QS.length&&!L.done)L.q=0;
+update();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

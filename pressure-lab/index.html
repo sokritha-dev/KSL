@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid pressure lab, grade 7 (Khmer)</title>
+<meta name="claude:search" content="An interactive grade 7 physics lab in Khmer about liquid pressure and the hydraulic press. Students lower a pressure gauge into a water tank, change the liquid (kerosene, fresh water, salt water), turn the gauge in different directions and open holes to see water jets. A hydraulic car lift lets them pick piston sizes and a push force to lift a motorbike, car or truck. Real-life scenes show a water tower feeding a house, a dam and a diver. A five-step lesson: basics, predict, try, the rules p = d × h and F2 ÷ F1 = S2 ÷ S1, and questions with hints.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14202b;--mut:#566372;--band:#1748c9;--blue:#1748c9;--board:#eef3fd;--line:#d3dbea;--wire:#2b3440;--card:#fff;--yel:#ffb300;--glass:#ffd23f;--ok:#137a3f;--bad:#b3261e;--sky:#dcebfb;--grnd:#c9b48f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1420;--ink:#e8eef6;--mut:#9fb0c3;--band:#18389a;--blue:#7aa2ff;--board:#152034;--line:#2a3a55;--wire:#aab7c8;--card:#111b2b;--ok:#5fd38d;--bad:#ff8a80;--sky:#17253b;--grnd:#5a4c36}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1420;--ink:#e8eef6;--mut:#9fb0c3;--band:#18389a;--blue:#7aa2ff;--board:#152034;--line:#2a3a55;--wire:#aab7c8;--card:#111b2b;--ok:#5fd38d;--bad:#ff8a80;--sky:#17253b;--grnd:#5a4c36}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'Noto Sans Khmer','Khmer OS',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header{background:var(--band);color:#fff;padding:12px 16px}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+h1{font-size:clamp(22px,5.5vw,34px);line-height:1.35;margin:0;font-weight:700}
+.sub{font-size:14px;opacity:.9;margin:0}
+.dig{margin-inline-start:auto;display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:10px;padding:3px}
+.dig button{border:0;background:none;color:#fff;min-height:40px;min-width:52px;border-radius:8px;font-size:15px}
+.dig button[aria-pressed=true]{background:#fff;color:var(--band);font-weight:700}
+.wrap{max-width:1240px;margin:auto;padding:12px 12px 28px;display:grid;gap:14px}
+@media (min-width:880px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;padding:20px 16px 40px}.lab{position:sticky;top:12px}}
+@media (orientation:landscape) and (min-width:620px) and (max-width:879px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.lab{background:var(--board);border-radius:18px;padding:10px 10px 12px;scroll-margin-top:8px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border-radius:12px;padding:4px;margin:0 0 6px}
+.tabs button{border:0;border-radius:9px;background:none;min-height:44px;font-size:14px;font-weight:600;line-height:1.3;padding:2px}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.cue{margin:2px 4px 6px;font-size:14px;line-height:1.6;min-height:22px;color:var(--mut)}
+.cue b{color:var(--ink)}
+.cue.fresh{color:var(--ok)}
+.cue .jump{display:inline-block;margin-inline-start:6px;border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:9px;min-height:36px;padding:0 10px;font-size:13px;font-weight:700}
+#sim{width:100%;height:auto;display:block;max-height:56vh;touch-action:manipulation}
+#sim text{font-family:inherit;fill:var(--ink)}
+#sim .sm{font-size:11px;fill:var(--mut)}#sim .tiny{font-size:9px;fill:var(--mut)}#sim .rd{font-size:12px;font-weight:700}#sim .wt{fill:#fff;font-size:10px;font-weight:700}
+.chip{margin:6px 0 8px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;text-align:center;background:var(--card);color:var(--mut);line-height:1.5}
+.chip.on{background:#cfe6ff;color:#0b3a73}.chip.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}.chip.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}
+.met button{background:var(--card);border:2px solid transparent;border-radius:12px;padding:6px 8px;line-height:1.35;text-align:start;min-height:56px}
+.met button[aria-expanded=true]{border-color:var(--blue)}
+.met small{display:block;font-size:13px;color:var(--mut)}
+.met small::after{content:" ⓘ";font-size:12px}
+.met b{font-size:17px;display:block;overflow-wrap:anywhere}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.row{background:var(--card);border-radius:12px;padding:6px 12px 8px}
+.row .lb{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.row output{font-weight:700}
+input[type=range]{width:100%;height:36px;margin:2px 0 0;accent-color:var(--blue)}
+.grp{background:var(--card);border-radius:12px;padding:6px 6px 6px}
+.grp>span{display:block;font-size:14px;font-weight:600;padding:0 6px 4px;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.seg button{border:0;border-radius:9px;background:var(--board);min-height:46px;font-weight:600;font-size:14px;line-height:1.3;padding:3px 2px}
+.seg button small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.big{border:0;border-radius:12px;min-height:56px;background:var(--ink);color:var(--bg);display:grid;line-height:1.4;padding:6px;width:100%}
+.big b{font-size:17px}.big small{font-size:13px;opacity:.8}
+.big.on{background:#4aa3ff;color:#06213f}
+.big:disabled{opacity:.5;cursor:default}
+.lnks{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 10px}
+.lnk{border:0;background:none;color:var(--blue);min-height:44px;font-weight:600;text-decoration:underline;padding:0 4px}
+.term{background:var(--card);border-radius:12px;padding:10px 12px;margin:0 0 8px;display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:start;font-size:15px;line-height:1.6}
+.term b{display:block;font-size:16px}
+.term .x{width:44px;height:44px;border:0;border-radius:10px;background:var(--board);font-size:20px}
+.ico{width:64px;height:auto;display:block}
+.ico .p{fill:none;stroke:var(--wire);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.ico .wa{fill:#4aa3ff}.ico .bk{fill:var(--wire)}.ico .ar{fill:none;stroke:var(--bad);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ico .eg{fill:#f3e3c6;stroke:var(--wire);stroke-width:1.5}.ico .sl{fill:#2f8fa8}.ico .b1{fill:#e57373}.ico .b2{fill:#64b5f6}.ico .b3{fill:#81c784}
+.panel{display:grid;gap:12px;scroll-margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.steps button{min-height:54px;border:2px solid var(--line);background:var(--card);border-radius:12px;font-size:13px;line-height:1.3;padding:4px 1px}
+.steps button b{display:block;font-size:17px}
+.steps button[aria-current=step]{border-color:var(--blue);background:var(--blue);color:#fff}
+.steps button.dn:not([aria-current]){border-color:var(--ok)}
+.steps button:disabled{opacity:.4;cursor:default}
+.bas{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.bas li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px;border-radius:14px;background:var(--board)}
+.bas h3{margin:0;font-size:17px}
+.sym{font-family:system-ui,sans-serif;font-weight:700;color:var(--blue)}
+.bas p{margin:2px 0 0;font-size:15px;line-height:1.65}
+.see{margin-top:6px;min-height:44px;padding:4px 14px;border:2px solid var(--blue);border-radius:10px;background:var(--card);color:var(--blue);font-weight:600;font-size:14px}
+.hlr{fill:none;stroke:var(--bad);stroke-width:3;stroke-dasharray:6 4;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{font-size:clamp(20px,5vw,24px);line-height:1.45;margin:0 0 6px}
+h3{font-size:17px;line-height:1.5;margin:14px 0 2px}
+p{margin:6px 0}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-weight:600;padding:0;line-height:1.6}
+.opt{display:block;width:100%;text-align:start;min-height:48px;padding:9px 14px;margin:8px 0 0;border:2px solid var(--line);border-radius:12px;background:var(--bg);line-height:1.55}
+.opt[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.opt.yes{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);font-weight:600}
+.opt.no{border-color:var(--bad);opacity:.65;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.go{display:block;width:100%;margin-top:16px;min-height:52px;padding:10px 20px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:17px}
+:root[data-theme=dark] .go{color:#0d1420}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .go{color:#0d1420}}
+.go:disabled{opacity:.4;cursor:default}
+.need{font-size:14px;color:var(--mut);text-align:center;margin-top:6px}
+.tasks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.tasks li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:10px;border-radius:12px;background:var(--board)}
+.tasks li.now{box-shadow:inset 0 0 0 2px var(--blue)}
+.tk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--card);border:2px solid var(--line)}
+.tasks li.ok .tk{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.obs{display:block;margin-top:4px;color:var(--ok);font-size:15px}
+.law{font-size:clamp(28px,8vw,40px);font-weight:700;text-align:center;letter-spacing:.02em;margin:8px 0;font-family:system-ui,sans-serif}
+.live{background:var(--board);border-radius:12px;padding:10px 12px;font-size:15px}
+.live b{font-family:system-ui,sans-serif;font-size:17px;display:block;overflow-wrap:anywhere}
+.rule{border-inline-start:4px solid #4aa3ff;padding-inline-start:12px;margin-top:14px}
+.lifes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.lifes .see{margin:0;padding:4px 4px}
+.pred{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.pred li{background:var(--board);border-radius:12px;padding:8px 12px;font-size:15px}
+.pred .y{color:var(--ok);font-weight:700}.pred .n{color:var(--bad);font-weight:700}
+.en{font-size:14px;color:var(--mut);margin-top:14px}
+.qn{font-size:14px;color:var(--mut);margin:0}
+.bar{height:6px;border-radius:3px;background:var(--board);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--blue)}
+.hint{margin-top:12px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 40%,transparent)}
+.good{margin-top:12px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.try{margin-top:8px;min-height:46px;padding:8px 16px;border:2px solid var(--bad);border-radius:12px;background:var(--card);font-weight:700;width:100%}
+.score{font-size:44px;font-weight:700;text-align:center;margin:6px 0;font-family:system-ui,sans-serif}
+.note{background:var(--card);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.65;margin:6px 0 0}
+footer{max-width:1240px;margin:auto;padding:0 12px 40px}
+.rv{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 14px;font-size:14px}
+.rv[aria-pressed=true]{border-color:#c98a00;background:#fff3c4;color:#3a2a00}
+#rev{margin-top:12px;font-size:15px;line-height:1.6}
+#rev ul{padding-inline-start:20px}
+#rev table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+#rev th,#rev td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decoration:underline dotted 2px}
+.foot{font-size:13px;color:var(--mut);margin-top:10px}
+@media (max-width:600px){#rev table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+/* drawing */
+.flr{fill:var(--grnd)}.wall2{fill:var(--sky)}
+.tank{fill:none;stroke:#7c8d9e;stroke-width:3}
+.liq{transition:fill .3s}
+.tbl{fill:#8d6e4f}.tleg{stroke:#6d5038;stroke-width:6;stroke-linecap:round}
+.rul{fill:var(--card);stroke:var(--line);stroke-width:1}.tick{stroke:var(--wire);stroke-width:1.2}
+.rod{stroke:#8a939c;stroke-width:3;stroke-linecap:round}
+.tube{fill:none;stroke:#e57373;stroke-width:3;stroke-linecap:round}
+.fun{fill:#c62828;stroke:#7f1d1d;stroke-width:1}.mem{stroke:#222;stroke-width:3;stroke-linecap:round}
+.meter{fill:#fafafa;stroke:#333;stroke-width:2}.arc{fill:none;stroke:#888;stroke-width:1.5}.needle{stroke:#c62828;stroke-width:2.2;stroke-linecap:round}
+#sim .dk{fill:#222}
+.plug{fill:#3a3a3a}
+.jet{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:7 6;opacity:.9}
+.pud{opacity:.55}
+.tap{fill:#9aa5b1;stroke:#5c6773;stroke-width:1}
+.parr{fill:none;stroke:#c62828;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cyl{fill:#e9edf2;stroke:#5c6773;stroke-width:2.5}
+.oil{fill:#e0a030}
+.pst{fill:#7d8b99;stroke:#4a5560;stroke-width:1.5}
+.prod{stroke:#7d8b99;stroke-width:5;stroke-linecap:round}
+.plat{fill:#4a5560}
+.farr{fill:none;stroke:#c62828;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.warr{fill:none;stroke:#1e63d6;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hand{fill:#e0b48a;stroke:#9c7350;stroke-width:1.5}
+.veh{fill:#c62828}.veh2{fill:#2f6db5}.veh3{fill:#ef8f00}.win{fill:#cfe6ff}.whl{fill:#222}.hub{fill:#aaa}
+.twr{stroke:#6d7a86;stroke-width:4;stroke-linecap:round}.twrb{stroke:#6d7a86;stroke-width:2}
+.tk2{fill:#b0bec5;stroke:#546e7a;stroke-width:2}
+.pipe{fill:none;stroke:#78909c;stroke-width:4;stroke-linejoin:round}
+.hs{fill:var(--card);stroke:#8a6d4b;stroke-width:2}.roof{fill:#b5543c}.flo{stroke:#8a6d4b;stroke-width:2}
+.sink{fill:#cfd8dc;stroke:#78909c;stroke-width:1.5}
+.dam{fill:#a7a49c;stroke:#77746c;stroke-width:2}
+.boat{fill:#8d6e4f}
+.dv{fill:#263238}.dvm{fill:#ffca28}.bub{fill:none;stroke:#fff;stroke-width:1.2;opacity:.8}
+@media (prefers-reduced-motion:reduce){.hlr{animation:none}}
+.home{display:inline-block;color:#fff;font-size:14px;opacity:.9;text-decoration:none;padding:2px 0}.home:hover,.home:focus-visible{opacity:1;text-decoration:underline}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="hd">
+  <div><a class="home" href="../">← ទំព័រដើម</a><h1 id="ttl">សម្ពាធវត្ថុរាវ</h1><p class="sub" id="sub">រូបវិទ្យា ថ្នាក់ទី៧ · មន្ទីរពិសោធន៍</p></div>
+  <div class="dig" role="group" aria-label="Digits"><button id="dk" type="button">១២៣</button><button id="dw" type="button">123</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="lab" id="lab" aria-label="Lab">
+    <div class="tabs" role="group" aria-label="View"><button type="button" data-v="jar" id="vj"></button><button type="button" data-v="press" id="vp"></button><button type="button" data-v="life" id="vl"></button></div>
+    <p class="cue" id="cue"></p>
+    <svg id="sim" viewBox="0 0 360 252" role="img" aria-label="Lab"></svg>
+    <p class="chip" id="st"></p>
+    <div class="met" id="met">
+      <button type="button" id="m0"><small></small><b></b></button>
+      <button type="button" id="m1"><small></small><b></b></button>
+      <button type="button" id="m2"><small></small><b></b></button>
+    </div>
+    <div class="term" id="term" hidden></div>
+
+    <div class="ctl" id="cj">
+      <div class="row"><div class="lb"><label for="jh" id="ljh"></label><output id="ojh"></output></div><input type="range" id="jh" min="0" max="1" step="0.1"></div>
+      <div class="grp"><span id="ljl"></span><div class="seg" id="jl"><button type="button" data-l="o"></button><button type="button" data-l="w"></button><button type="button" data-l="s"></button></div></div>
+      <div class="grp"><span id="ljd"></span><div class="seg" id="jd"><button type="button" data-d="d"></button><button type="button" data-d="s"></button><button type="button" data-d="u"></button></div></div>
+      <button type="button" class="big" id="jo"></button>
+      <div class="lnks"><button type="button" class="lnk" id="ja"></button><button type="button" class="lnk" id="jr"></button></div>
+    </div>
+
+    <div class="ctl" id="cp" hidden>
+      <div class="row"><div class="lb"><label for="pf" id="lpf"></label><output id="opf"></output></div><input type="range" id="pf" min="0" max="1000" step="50"></div>
+      <div class="grp"><span id="lp1"></span><div class="seg" id="p1"><button type="button" data-i="0"></button><button type="button" data-i="1"></button><button type="button" data-i="2"></button></div></div>
+      <div class="grp"><span id="lp2"></span><div class="seg" id="p2"><button type="button" data-i="0"></button><button type="button" data-i="1"></button><button type="button" data-i="2"></button></div></div>
+      <div class="grp"><span id="lpw"></span><div class="seg" id="pw"><button type="button" data-w="m"></button><button type="button" data-w="c"></button><button type="button" data-w="t"></button></div></div>
+      <button type="button" class="big" id="pp"></button>
+      <div class="lnks"><button type="button" class="lnk" id="pd"></button><button type="button" class="lnk" id="pr"></button></div>
+    </div>
+
+    <div class="ctl" id="cl" hidden>
+      <div class="grp"><div class="seg" id="ls"><button type="button" data-sc="tower"></button><button type="button" data-sc="dam"></button><button type="button" data-sc="diver"></button></div></div>
+      <div class="row"><div class="lb"><label for="lr" id="llr"></label><output id="olr"></output></div><input type="range" id="lr"></div>
+      <p class="note" id="ln"></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel" aria-live="polite">
+    <nav class="steps" id="steps" aria-label="Lesson steps"></nav>
+    <div class="card" id="step"></div>
+  </section>
+</main>
+
+<footer>
+  <button class="rv" id="rvb" type="button" aria-pressed="false">សម្រាប់គ្រូពិនិត្យ · For the reviewing teacher</button>
+  <div id="rev" hidden>
+    <p><b>Draft Khmer, not yet checked.</b> Every Khmer word on this page is a first draft. With this button on, the physics terms are highlighted on the page. Please check each against the grade 7 physics textbook students hold today.</p>
+    <ul>
+      <li><b>Formula for liquid pressure:</b> the page uses p = d × h, with d the specific weight in N/m³ (water 10 000 N/m³, from g = 10 N/kg). Does the grade 7 textbook write it this way, or as p = ρ × g × h, or only as words?</li>
+      <li><b>Liquids:</b> kerosene d = 8 000 N/m³, fresh water 10 000 N/m³, concentrated salt water 12 000 N/m³ (about 1.2 kg per litre, close to fully salted brine). The egg example in the basics step relies on this.</li>
+      <li><b>Air pressure left out:</b> the gauge shows only the pressure from the liquid (gauge pressure), not the air pressing on the surface. The diver scene mentions air pressure once (10 m of water adds about 100 000 Pa, close to the air's pressure). Check that this matches what grade 7 is taught.</li>
+      <li><b>Water jets:</b> the tank stands on a table as tall as the tank (1 m), and a tap keeps it full. With that height the lowest hole sprays farthest, which is the point of the lesson. If a teacher does the real experiment with the tank on the floor, the middle hole can spray farthest, so the tank should be raised. Jets are drawn without friction, and their speed does not depend on the liquid, which is physically correct.</li>
+      <li><b>Hydraulic press:</b> F₂ ÷ F₁ = S₂ ÷ S₁ and p = F ÷ S, areas in m², forces in N. Friction and piston weight are ignored. Each stroke moves the small piston 20 cm, so the load rises 20 × S₁ ÷ S₂ cm; one press of the push button makes 5 strokes, and the load stops at 20 cm. Vehicle weights are rounded: motorbike 1 000 N, car 10 000 N, small truck 40 000 N.</li>
+      <li><b>Words:</b> សម្ពាធ (pressure), ទម្ងន់មាឌ (specific weight), ជម្រៅ (depth), ក្រឡាផ្ទៃ (area), ពីស្តុង (piston), ម៉ាស៊ីនលើកធារាសាស្ត្រ (hydraulic lift), ច្បាប់ប៉ាស្កាល់ (Pascal's law), ឧបករណ៍វាស់សម្ពាធ (pressure gauge). The textbook may use other words, for example ម៉ាស៊ីនចុចធារាសាស្ត្រ for the hydraulic press.</li>
+      <li><b>Analogies in the basics step:</b> a pile of books for depth, a nail point and a knife edge for pressure, an egg in salt water for specific weight, and squeezing a water bag with holes for Pascal's law. Are these clear to grade 7 students?</li>
+      <li><b>Real-life scenes:</b> a water tower feeding taps at 1 m and 5 m in a two-storey house, a 45 m dam whose water rises in the rainy season, and a diver in fresh water down to 30 m. Pressure in these scenes is from the water only.</li>
+      <li><b>Numbers:</b> Khmer or Western digits (switch at the top), decimals written 0.5, thousands grouped with a space (10 000).</li>
+    </ul>
+    <table class="stack">
+      <thead><tr><th>Khmer on the page</th><th>English</th><th>Unit</th></tr></thead>
+      <tbody id="gl"></tbody>
+    </table>
+    <p class="foot">Progress is saved only on this phone. Reset it with "ធ្វើមេរៀនម្តងទៀត" at the end of the lesson.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='pressureLab.v1',KM='០១២៣៤៥៦៧៨៩';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const LIQ={o:{n:'ប្រេងកាត',d:8000,c:'#f0cf5a'},w:{n:'ទឹកសាប',d:10000,c:'#4aa3ff'},s:{n:'ទឹកអំបិលខាប់',d:12000,c:'#2b8aa6'}};
+const S1=[0.01,0.02,0.05],S2=[0.1,0.2,0.5],STROKE=20,PUMPS=5,LIFTMAX=20,AT=1500;
+const LOAD={m:{n:'ម៉ូតូ',w:1000},c:{n:'ឡាន',w:10000},t:{n:'ឡានដឹកទំនិញ',w:40000}};
+const HOLES=[0.2,0.5,0.8];
+const J0={h:0.2,dir:'d',liq:'w',holes:0,arrows:0},P0={F:100,s1:0,s2:0,load:'c',lift:0,msg:''},F0={sc:'tower',th:10,lv:30,dv:10};
+const J={...J0},P={...P0},F={...F0};let PA=null;
+const L0={step:0,pred:[null,null],tasks:[0,0,0,0,0],seen:{o:0,s:0},pushOK:0,rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,digits:'km',review:0,view:'jar'};
+let L=JSON.parse(JSON.stringify(L0));
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')Object.assign(L,v)}catch(e){}
+if(!['jar','press','life'].includes(L.view))L.view='jar';
+if(!Array.isArray(L.tasks)||L.tasks.length!==5)L.tasks=[0,0,0,0,0];
+if(!L.seen||typeof L.seen!=='object')L.seen={o:0,s:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
+
+const GLOSS=[['សម្ពាធ','pressure, p','ប៉ាស្កាល់, Pa (= N/m²)'],['កម្លាំង','force, F','ញូតុន, N'],['ក្រឡាផ្ទៃ','area, S','m²'],['វត្ថុរាវ','liquid',''],['ជម្រៅ','depth, h','m'],['ទម្ងន់មាឌ','specific weight, d','N/m³'],['ឧបករណ៍វាស់សម្ពាធ','pressure gauge',''],['ប្រេងកាត','kerosene','8 000 N/m³'],['ទឹកសាប','fresh water','10 000 N/m³'],['ទឹកអំបិលខាប់','concentrated salt water','12 000 N/m³'],['រន្ធ','hole',''],['ច្បាប់ប៉ាស្កាល់','Pascal\'s law',''],['ពីស្តុង','piston',''],['ម៉ាស៊ីនលើកធារាសាស្ត្រ','hydraulic lift',''],['ប៉មទឹក','water tower',''],['រ៉ូប៊ីណេ','tap',''],['ទំនប់','dam',''],['អ្នកមុជទឹក','diver','']];
+const TERMS=['ម៉ាស៊ីនលើកធារាសាស្ត្រ','ឧបករណ៍វាស់សម្ពាធ','ច្បាប់ប៉ាស្កាល់','ទឹកអំបិលខាប់','ទម្ងន់មាឌ','ក្រឡាផ្ទៃ','វត្ថុរាវ','ប្រេងកាត','ប៉ាស្កាល់','សម្ពាធ','ជម្រៅ','ពីស្តុង','កម្លាំង'];
+const RX=new RegExp(TERMS.join('|'),'g');
+const kd=s=>L.digits==='km'?String(s).replace(/[0-9]/g,d=>KM[d]):String(s);
+const T=s=>{s=kd(String(s).replace(/\d{5,}/g,m=>num(+m)));return L.review?s.replace(RX,'<mark>$&</mark>'):s};
+const num=x=>{if(!isFinite(x))return '—';x=Math.round(x*100)/100;const [a,b]=String(Math.abs(x)).split('.');const g=a.length>4?a.replace(/\B(?=(\d{3})+(?!\d))/g,' '):a;return (x<0?'−':'')+g+(b?'.'+b:'')};
+
+const PRED=[
+ {q:'ធុងទឹកមួយមានរន្ធ 3 នៅកម្ពស់ខុសគ្នា។ តើទឹកពីរន្ធណាបាញ់ខ្លាំង និងឆ្ងាយជាងគេ?',o:['រន្ធខាងលើ','រន្ធកណ្តាល','រន្ធខាងក្រោម'],a:2},
+ {q:'ស៊ីរ៉ាំងពីរ តូចមួយ ធំមួយ ភ្ជាប់គ្នាដោយបំពង់ពេញទឹក។ បើរុញស៊ីរ៉ាំងតូចតិចៗ តើកម្លាំងដែលរុញឡើងលើស៊ីរ៉ាំងធំទៅជាយ៉ាងណា?',o:['តូចជាង','ស្មើគ្នា','ធំជាង'],a:2}
+];
+const TASKS=[
+ {v:'jar',t:'រំកិលឧបករណ៍វាស់ចុះឲ្យជ្រៅដល់ 0.8 m ឬជ្រៅជាងនេះ។ មើលទ្រនិចវាស់សម្ពាធ p។',o:'កាន់តែជ្រៅ សម្ពាធកាន់តែធំ។ ជម្រៅកើន 2 ដង សម្ពាធក៏កើន 2 ដង។',ok:()=>L.view==='jar'&&J.h>=0.79},
+ {v:'jar',t:'ទុកជម្រៅដដែល ហើយបង្វែរមាត់ឧបករណ៍វាស់ឲ្យបែរទៅចំហៀង ឬឡើងលើ។',o:'នៅជម្រៅដូចគ្នា សម្ពាធស្មើគ្នាគ្រប់ទិស៖ ចុះក្រោម ចំហៀង និងឡើងលើ។',ok:()=>L.view==='jar'&&J.dir!=='d'&&J.h>0},
+ {v:'jar',t:'ប្តូរវត្ថុរាវទៅប្រេងកាត ហើយទៅទឹកអំបិលខាប់ នៅជម្រៅដដែល។ មើលសម្ពាធ p។',o:'វត្ថុរាវធ្ងន់ជាង (d ធំជាង) បង្កើតសម្ពាធធំជាង នៅជម្រៅដូចគ្នា។',ok:()=>L.seen.o&&L.seen.s},
+ {v:'jar',t:'បើករន្ធទាំង 3 នៅជញ្ជាំងធុង ហើយមើលទឹកបាញ់។',o:'ទឹកពីរន្ធខាងក្រោមបាញ់ខ្លាំង និងឆ្ងាយជាងគេ ព្រោះនៅទីនោះសម្ពាធធំជាងគេ។',ok:()=>L.view==='jar'&&J.holes},
+ {v:'press',t:'ក្នុងផ្ទាំង “ម៉ាស៊ីនលើក” លើកឡាន (10 000 N) ដោយរុញ F₁ មិនលើស 500 N។ ជ្រើសទំហំពីស្តុង ហើយចុច “រុញ”។',o:'ពីស្តុងតូចបង្កើតសម្ពាធ p = F₁ ÷ S₁។ សម្ពាធនេះបញ្ជូនទៅពីស្តុងធំ ដែលមានក្រឡាផ្ទៃធំជាង ដូច្នេះកម្លាំង F₂ ធំជាងច្រើនដង។',ok:()=>L.pushOK}
+];
+const QS=[
+ {q:'ហេតុអ្វីបានជាជញ្ជាំងទំនប់ក្រាស់នៅខាងក្រោម ជាងនៅខាងលើ?',o:['ព្រោះសម្ពាធទឹកធំបំផុតនៅបាត','ព្រោះទឹកនៅបាតត្រជាក់ជាង','ដើម្បីឲ្យមើលទៅស្អាត'],a:0,
+  h:'មើលទំនប់ក្នុងផ្ទាំង “ក្នុងជីវិត”៖ ព្រួញក្រហមបង្ហាញសម្ពាធទឹកលើជញ្ជាំង។ សាកប្តូរជម្រៅទឹក។',e:'សម្ពាធទឹក p = d × h ធំឡើងតាមជម្រៅ ដូច្នេះបាតទំនប់ត្រូវទប់សម្ពាធធំជាងគេ។',s:{view:'life',sc:'dam',lv:30}},
+ {q:'នៅជម្រៅ h = 0.5 m ក្នុងទឹកសាប (d = 10000 N/m³) តើសម្ពាធទឹក p ស្មើប៉ុន្មាន?',o:['5000 Pa','20000 Pa','500 Pa'],a:0,
+  h:'ប្រើ p = d × h ឬដាក់ឧបករណ៍វាស់ក្នុងទឹកសាប នៅជម្រៅ 0.5 m ហើយអានទ្រនិច។',e:'p = 10000 N/m³ × 0.5 m = 5000 Pa',s:{view:'jar',h:0.5,liq:'w'}},
+ {q:'នៅជម្រៅ 0.5 m ដូចគ្នា តើសម្ពាធក្នុងប្រេងកាត ធៀបនឹងក្នុងទឹកសាប ទៅជាយ៉ាងណា?',o:['តូចជាង','ធំជាង','ស្មើគ្នា'],a:0,
+  h:'ដាក់ឧបករណ៍វាស់នៅ 0.5 m ហើយប្តូររវាងទឹកសាប និងប្រេងកាត។ មើលសម្ពាធ p។',e:'ប្រេងកាតស្រាលជាង (d = 8000 N/m³) ដូច្នេះ p = 8000 × 0.5 = 4000 Pa តូចជាង 5000 Pa ក្នុងទឹកសាប។',s:{view:'jar',h:0.5,liq:'w'}},
+ {q:'ម៉ាស៊ីនលើកមួយមាន S₁ = 0.01 m² និង S₂ = 0.5 m²។ បើរុញពីស្តុងតូចដោយ F₁ = 100 N តើកម្លាំង F₂ លើពីស្តុងធំស្មើប៉ុន្មាន?',o:['5000 N','100 N','50 N'],a:0,
+  h:'ក្នុងផ្ទាំង “ម៉ាស៊ីនលើក” កំណត់ S₁ = 0.01 m², S₂ = 0.5 m² និង F₁ = 100 N ហើយអាន F₂។',e:'p = 100 N ÷ 0.01 m² = 10000 Pa។ F₂ = 10000 Pa × 0.5 m² = 5000 N គឺធំជាង F₁ 50 ដង។',s:{view:'press',F:100,s1:0,s2:2}},
+ {q:'ផ្ទះមួយទទួលទឹកពីអាងទឹកលើប៉មទឹក។ តើរ៉ូប៊ីណេណាហូរទឹកខ្លាំងជាង?',o:['រ៉ូប៊ីណេជាន់ផ្ទាល់ដី','រ៉ូប៊ីណេជាន់លើ','ខ្លាំងស្មើគ្នា'],a:0,
+  h:'មើលប៉មទឹកក្នុងផ្ទាំង “ក្នុងជីវិត”។ ប្រៀបធៀបទឹកពីរ៉ូប៊ីណេទាំងពីរ ហើយសាកបន្ទាបផ្ទៃទឹកក្នុងអាង។',e:'រ៉ូប៊ីណេជាន់ផ្ទាល់ដីនៅទាបជាង ដូច្នេះវាជ្រៅជាងពីផ្ទៃទឹកក្នុងអាង (h ធំជាង) ហើយសម្ពាធធំជាង។',s:{view:'life',sc:'tower',th:8}}
+];
+const STEPS=['មូលដ្ឋាន','ទាយ','សាកល្បង','ច្បាប់','សំណួរ'];
+const ICO={
+ F:'<svg class="ico" viewBox="0 0 64 48"><rect class="bk" x="30" y="16" width="26" height="24" rx="3"/><path class="ar" d="M4 28h20m-6-6 6 6-6 6"/><path class="p" d="M2 42h60"/></svg>',
+ p:'<svg class="ico" viewBox="0 0 64 48"><rect class="bk" x="18" y="4" width="28" height="7" rx="3"/><path class="bk" d="M30 11h4l-2 22z"/><path class="ar" d="M32 34v8"/><path class="p" d="M6 42h52"/><path class="ar" d="M54 4v14m-5-5 5 5 5-5" opacity=".6"/></svg>',
+ h:'<svg class="ico" viewBox="0 0 64 48"><rect class="b1" x="12" y="6" width="40" height="8" rx="2"/><rect class="b2" x="10" y="15" width="44" height="8" rx="2"/><rect class="b3" x="12" y="24" width="40" height="8" rx="2"/><rect class="b1" x="9" y="33" width="46" height="8" rx="2"/><path class="ar" d="M60 8v34m-4-5 4 5 4-5"/></svg>',
+ d:'<svg class="ico" viewBox="0 0 64 48"><path class="p" d="M6 10l3 34h16l3-34"/><rect class="wa" x="8" y="18" width="18" height="25" rx="1"/><ellipse class="eg" cx="17" cy="38" rx="5" ry="6"/><path class="p" d="M36 10l3 34h16l3-34"/><rect class="sl" x="38" y="18" width="18" height="25" rx="1"/><ellipse class="eg" cx="47" cy="22" rx="5" ry="6"/></svg>',
+ P:'<svg class="ico" viewBox="0 0 64 48"><ellipse class="wa" cx="32" cy="26" rx="16" ry="13"/><path class="ar" d="M32 2v8m-4-4 4 4 4-4"/><path class="p" d="M14 26H4M50 26h10M20 37l-7 7M44 37l7 7M32 40v6" style="stroke:#4aa3ff"/></svg>'
+};
+const BASICS=[
+ {k:'F',n:'កម្លាំង',sy:'F · ញូតុន (N)',t:'កម្លាំង គឺការរុញ ឬការទាញ។ ទម្ងន់ គឺកម្លាំងដែលផែនដីទាញវត្ថុចុះក្រោម។ វត្ថុម៉ាស 1 kg មានទម្ងន់ប្រហែល 10 N ហើយឡានម៉ាស 1000 kg មានទម្ងន់ប្រហែល 10000 N។'},
+ {k:'p',n:'សម្ពាធ',sy:'p · ប៉ាស្កាល់ (Pa)',t:'សម្ពាធ ប្រាប់ថាកម្លាំងសង្កត់ខ្លាំងប៉ុណ្ណាលើក្រឡាផ្ទៃនីមួយៗ៖ p = F ÷ S។ កម្លាំងដូចគ្នា សង្កត់លើក្រឡាផ្ទៃតូច បង្កើតសម្ពាធធំ ដូចចុងដែកគោល ឬមុខកាំបិតមុត។ 1 Pa គឺកម្លាំង 1 N លើក្រឡាផ្ទៃ 1 m²។'},
+ {k:'h',n:'ជម្រៅ',sy:'h · ម៉ែត្រ (m)',t:'ជម្រៅ គឺចម្ងាយពីផ្ទៃវត្ថុរាវចុះទៅក្រោម។ ស្រមៃមើលសៀវភៅដាក់គរលើគ្នា៖ សៀវភៅខាងក្រោមបំផុតទ្រទម្ងន់សៀវភៅទាំងអស់ពីលើវា។ ទឹកក៏ដូចគ្នា៖ កាន់តែជ្រៅ ទឹកនៅពីលើកាន់តែច្រើន ហើយសម្ពាធកាន់តែធំ។'},
+ {k:'d',n:'ទម្ងន់មាឌ',sy:'d · N/m³',t:'ទម្ងន់មាឌ គឺទម្ងន់នៃវត្ថុរាវ 1 m³។ ទឹកសាបមាន d = 10000 N/m³។ ប្រេងកាតស្រាលជាង (8000 N/m³) ហើយទឹកអំបិលខាប់ធ្ងន់ជាង (12000 N/m³)។ ហេតុនេះហើយ ពងមាន់លិចក្នុងទឹកសាប តែអណ្តែតក្នុងទឹកអំបិលខាប់។'},
+ {k:'P',n:'ការបញ្ជូនសម្ពាធ',sy:'ច្បាប់ប៉ាស្កាល់',t:'បើយើងសង្កត់លើវត្ថុរាវដែលនៅក្នុងភាជន៍បិទជិត សម្ពាធនោះបញ្ជូនទៅគ្រប់កន្លែងក្នុងវត្ថុរាវ ស្មើៗគ្នា។ ដូចពេលច្របាច់ថង់ទឹកដែលមានរន្ធច្រើន៖ ទឹកបាញ់ចេញពីគ្រប់រន្ធ។ ម៉ាស៊ីនលើកឡាននៅហាងជួសជុល ប្រើច្បាប់នេះ។'}
+];
+const HLV={p:'jar',h:'jar',d:'jar',F:'press',P:'press'};
+let HL='',HLt=0,TERM='',fresh=-1,segs=[];
+const flash=k=>{HL=k;clearTimeout(HLt);HLt=setTimeout(()=>{HL='';draw()},6000)};
+
+/* ---------- models ---------- */
+const jar=()=>{const d=LIQ[J.liq].d;return {d,h:J.h,p:d*J.h}};
+const press=()=>{const s1=S1[P.s1],s2=S2[P.s2],p=P.F/s1,F2=p*s2,W=LOAD[P.load].w;return {s1,s2,p,F2,W,can:P.F>0&&F2>=W}};
+const towerTaps=()=>[1,5].map(y=>Math.max(0,F.th-y));
+
+/* ---------- drawing ---------- */
+const DEFS='<defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4ff"/><stop offset="1" stop-color="#0d3c73"/></linearGradient><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e63d6"/></marker></defs>';
+function draw(){
+  const sv=$('#sim');
+  sv.innerHTML=DEFS+(L.view==='press'?drawPress():L.view==='life'?drawLife():drawJar());
+  sv.setAttribute('aria-label',{jar:'Water tank with pressure gauge',press:'Hydraulic car lift',life:'Pressure in real life'}[L.view]);
+  segs=[...sv.querySelectorAll('[data-sp]')].map(p=>({p,v:+p.dataset.sp,o:0}));
+}
+function arrowH(x1,y,x2){return `<path class="parr" d="M${x1.toFixed(1)} ${y}H${x2.toFixed(1)}" marker-end="url(#ah)"/>`}
+function drawJar(){
+  const m=jar(),c=LIQ[J.liq].c,top=36,bot=136,xl=50,xr=120,yp=top+100*J.h;
+  let h=`<rect class="wall2" x="0" y="0" width="360" height="236"/><rect class="flr" x="0" y="236" width="360" height="16"/>`;
+  h+=`<rect class="tbl" x="38" y="${bot}" width="94" height="8" rx="2"/><path class="tleg" d="M46 144V236M124 144V236"/>`;
+  h+=`<rect class="liq" x="${xl}" y="${top}" width="${xr-xl}" height="${bot-top}" fill="${c}" fill-opacity=".75"/>`;
+  h+=`<path class="tank" d="M${xl} ${top-8}V${bot}H${xr}V${top-8}"/>`;
+  // ruler
+  h+=`<rect class="rul" x="22" y="${top-4}" width="22" height="${bot-top+8}" rx="3"/>`;
+  for(let i=0;i<=10;i++){const y=top+10*i;h+=`<line class="tick" x1="${i%2?38:34}" x2="44" y1="${y}" y2="${y}"/>`;if(i%2===0)h+=`<text class="tiny" x="32" y="${y+3}" text-anchor="end">${kd(i/10)}</text>`}
+  h+=`<text class="tiny" x="33" y="${top-8}" text-anchor="middle">h (m)</text>`;
+  // tap refilling
+  if(J.holes){h+=`<rect class="tap" x="54" y="6" width="26" height="8" rx="2"/><rect class="tap" x="54" y="12" width="8" height="10" rx="1"/><path class="jet" stroke="${c}" d="M58 22V${top}" data-sp="40"/>`}
+  // holes and jets
+  HOLES.forEach(dp=>{const y=top+100*dp;
+    if(J.holes){const H=(236-y)/100,R=2*Math.sqrt(dp*H)*100,ex=xr+R;
+      h+=`<path class="jet" stroke="${c}" d="M${xr} ${y}Q${(xr+R/2).toFixed(1)} ${y} ${ex.toFixed(1)} 236" data-sp="${(60*Math.sqrt(dp)/0.9).toFixed(1)}"/><ellipse class="pud" fill="${c}" cx="${ex.toFixed(1)}" cy="238" rx="10" ry="3"/>`;
+    }else h+=`<rect class="plug" x="${xr-1}" y="${y-3}" width="6" height="6" rx="1.5"/>`;
+    h+=`<text class="tiny" x="${xr+6}" y="${y-5}">${J.holes?'':kd(dp+' m')}</text>`;
+  });
+  // pressure arrows
+  if(J.arrows){for(let i=1;i<=5;i++){const dp=i/5,y=top+100*dp,len=4+26*m.d*dp/12000;h+=arrowH(xr-2-len,y,xr-3)+arrowH(xl+2+len,y,xl+3)}
+    [65,85,105].forEach(x=>{const len=4+26*m.d/12000;h+=`<path class="parr" d="M${x} ${bot-2-len}V${bot-3}" marker-end="url(#ah)"/>`})}
+  // probe
+  const px=96;h+=`<line class="rod" x1="${px}" y1="14" x2="${px}" y2="${yp}"/>`;
+  const fun={d:`M${px-8} ${yp+8}L${px} ${yp}L${px+8} ${yp+8}Z`,u:`M${px-8} ${yp-8}L${px} ${yp}L${px+8} ${yp-8}Z`,s:`M${px+8} ${yp-8}L${px} ${yp}L${px+8} ${yp+8}Z`}[J.dir];
+  const mem={d:`M${px-8} ${yp+8}H${px+8}`,u:`M${px-8} ${yp-8}H${px+8}`,s:`M${px+8} ${yp-8}V${yp+8}`}[J.dir];
+  h+=`<path class="fun" d="${fun}"/><path class="mem" d="${mem}"/>`;
+  h+=`<path class="tube" d="M${px} 14C${px} 4 150 4 160 22"/>`;
+  // dial gauge
+  const a=(-60+120*Math.min(1,m.p/12000))*Math.PI/180,cx=180,cy=40;
+  h+=`<rect class="meter" x="${cx-28}" y="14" width="56" height="40" rx="8"/><path class="arc" d="M${cx-17} ${cy+6}A20 20 0 0 1 ${cx+17} ${cy+6}"/>`;
+  for(let i=0;i<=6;i++){const b=(-60+20*i)*Math.PI/180;h+=`<line stroke="#888" stroke-width="1" x1="${(cx+16*Math.sin(b)).toFixed(1)}" y1="${(cy+12-16*Math.cos(b)).toFixed(1)}" x2="${(cx+20*Math.sin(b)).toFixed(1)}" y2="${(cy+12-20*Math.cos(b)).toFixed(1)}"/>`}
+  h+=`<line class="needle" x1="${cx}" y1="${cy+12}" x2="${(cx+18*Math.sin(a)).toFixed(1)}" y2="${(cy+12-18*Math.cos(a)).toFixed(1)}"/><circle cx="${cx}" cy="${cy+12}" r="2.2" fill="#333"/><text class="tiny dk" x="${cx+24}" y="24" text-anchor="end">Pa</text>`;
+  h+=`<text class="rd" x="${cx}" y="70" text-anchor="middle">p = ${kd(num(m.p))} Pa</text>`;
+  if(HL==='p')h+=`<rect class="hlr" x="${cx-34}" y="8" width="68" height="68" rx="10"/>`;
+  if(HL==='h')h+=`<rect class="hlr" x="18" y="${top-8}" width="${px-6}" height="${bot-top+16}" rx="8"/>`;
+  if(HL==='d')h+=`<rect class="hlr" x="${xl-4}" y="${top-4}" width="${xr-xl+8}" height="${bot-top+8}" rx="6"/>`;
+  return h;
+}
+function vehicle(k,cx,y){ // y = platform top
+  if(k==='m')return `<circle class="whl" cx="${cx-20}" cy="${y-9}" r="9"/><circle class="whl" cx="${cx+20}" cy="${y-9}" r="9"/><circle class="hub" cx="${cx-20}" cy="${y-9}" r="3"/><circle class="hub" cx="${cx+20}" cy="${y-9}" r="3"/><path class="veh" d="M${cx-20} ${y-12}L${cx-6} ${y-26}H${cx+10}L${cx+20} ${y-12}Z"/><path class="farr" d="M${cx+8} ${y-26}l6 -10h6" style="stroke:#333"/><rect class="veh" x="${cx-14}" y="${y-31}" width="16" height="6" rx="3"/>`;
+  if(k==='c')return `<path class="veh2" d="M${cx-46} ${y-10}V${y-24}Q${cx-44} ${y-28} ${cx-34} ${y-28}L${cx-22} ${y-42}H${cx+16}L${cx+30} ${y-28}Q${cx+46} ${y-28} ${cx+46} ${y-20}V${y-10}Z"/><path class="win" d="M${cx-18} ${y-38}H${cx-2}V${y-29}H${cx-27}ZM${cx+2} ${y-38}H${cx+14}L${cx+23} ${y-29}H${cx+2}Z"/><circle class="whl" cx="${cx-27}" cy="${y-9}" r="9"/><circle class="whl" cx="${cx+27}" cy="${y-9}" r="9"/><circle class="hub" cx="${cx-27}" cy="${y-9}" r="3.5"/><circle class="hub" cx="${cx+27}" cy="${y-9}" r="3.5"/>`;
+  return `<rect class="veh3" x="${cx-50}" y="${y-50}" width="64" height="40" rx="3"/><path class="veh3" d="M${cx+16} ${y-10}V${y-38}H${cx+36}L${cx+50} ${y-24}V${y-10}Z"/><path class="win" d="M${cx+20} ${y-34}H${cx+34}L${cx+44} ${y-25}H${cx+20}Z"/><circle class="whl" cx="${cx-34}" cy="${y-9}" r="9"/><circle class="whl" cx="${cx+32}" cy="${y-9}" r="9"/><circle class="hub" cx="${cx-34}" cy="${y-9}" r="3.5"/><circle class="hub" cx="${cx+32}" cy="${y-9}" r="3.5"/>`;
+}
+function drawPress(){
+  const m=press(),w1=120*Math.sqrt(m.s1),w2=120*Math.sqrt(m.s2),c1=78,c2=252,bot=224;
+  let k=0,lift=P.lift;
+  if(PA){const a=Math.min(1,(performance.now()-PA.t0)/AT);k=Math.abs(Math.sin(PUMPS*Math.PI*a));lift=PA.from+(PA.to-PA.from)*a}
+  const off=28*k,yb=150-3*lift,ys=118+off;
+  let h=`<rect class="wall2" x="0" y="0" width="360" height="236"/><rect class="flr" x="0" y="236" width="360" height="16"/>`;
+  // oil in pipe and cylinders
+  h+=`<rect class="oil" x="${c1}" y="${bot-14}" width="${c2-c1}" height="12"/><path class="pipe" d="M${c1} ${bot-15}H${c2}M${c1} ${bot-1}H${c2}" style="stroke-width:2.5"/>`;
+  h+=`<rect class="cyl" x="${c1-w1/2-3}" y="96" width="${w1+6}" height="${bot-96}" rx="3"/><rect class="oil" x="${c1-w1/2}" y="${ys+6}" width="${w1}" height="${bot-ys-7}"/>`;
+  h+=`<rect class="cyl" x="${c2-w2/2-3}" y="128" width="${w2+6}" height="${bot-128}" rx="3"/><rect class="oil" x="${c2-w2/2}" y="${yb+6}" width="${w2}" height="${bot-yb-7}"/>`;
+  // pistons
+  h+=`<rect class="pst" x="${c1-w1/2}" y="${ys}" width="${w1}" height="6"/><line class="prod" x1="${c1}" y1="${ys}" x2="${c1}" y2="${ys-34}"/><rect class="pst" x="${c1-14}" y="${ys-40}" width="28" height="7" rx="3"/>`;
+  h+=`<rect class="pst" x="${c2-w2/2}" y="${yb}" width="${w2}" height="6"/><line class="prod" x1="${c2}" y1="${yb}" x2="${c2}" y2="${yb-22}"/><rect class="plat" x="${c2-56}" y="${yb-28}" width="112" height="6" rx="2"/>`;
+  h+=vehicle(P.load,c2,yb-28);
+  // forces
+  const fl=P.F/1000*44;if(P.F>0){h+=`<path class="farr" d="M${c1} ${ys-46-fl}V${ys-44}" marker-end="url(#ah)"/><path class="hand" d="M${c1-9} ${ys-50-fl}h18v-10q0-6-6-6h-6q-6 0-6 6z"/>`}
+  h+=`<text class="rd" x="${c1+18}" y="${Math.max(18,ys-50-fl/2)}">F₁ = ${kd(num(P.F))} N</text>`;
+  h+=`<text class="sm" x="${c2}" y="${Math.max(12,yb-84)}" text-anchor="middle">${kd('W = '+num(m.W)+' N')}</text>`;
+  h+=`<path class="farr" d="M${c2} ${yb+44}V${yb+12}" marker-end="url(#ah)"/><text class="rd" x="${c2+8}" y="${yb+34}">F₂ = ${kd(num(m.F2))} N</text>`;
+  // pressure labels
+  h+=`<text class="tiny" x="${c1+w1/2+6}" y="${bot-22}">p = ${kd(num(m.p))} Pa</text><text class="tiny" x="${c2}" y="${bot-20}" text-anchor="middle">p = ${kd(num(m.p))} Pa</text>`;
+  h+=`<text class="tiny" x="${c1}" y="246" text-anchor="middle">S₁ = ${kd(m.s1)} m²</text><text class="tiny" x="${c2}" y="246" text-anchor="middle">S₂ = ${kd(m.s2)} m²</text>`;
+  if(lift>0)h+=`<text class="tiny" x="${c2-58}" y="${yb+4}" text-anchor="end">↑ ${kd(num(lift))} cm</text>`;
+  if(HL==='F')h+=`<rect class="hlr" x="${c1-30}" y="${Math.max(4,ys-60-fl)}" width="60" height="${fl+64}" rx="10"/>`;
+  if(HL==='P'||HL==='p')h+=`<rect class="hlr" x="${c1-w1/2-10}" y="${HL==='P'?Math.max(4,yb-90):92}" width="${c2+w2/2+10-(c1-w1/2-10)}" height="${HL==='P'?bot+6-Math.max(4,yb-90):bot-86}" rx="10"/>`;
+  return h;
+}
+function drawLife(){
+  let h='';
+  if(F.sc==='tower'){
+    const s=13,g=236,ys=g-s*F.th,yb=ys+26,tp=towerTaps();
+    h+=`<rect class="wall2" x="0" y="0" width="360" height="236"/><rect class="flr" x="0" y="236" width="360" height="16"/>`;
+    h+=`<path class="twr" d="M50 ${yb}L42 ${g}M100 ${yb}L108 ${g}"/><path class="twrb" d="M46 ${(yb+g)/2}H104M44 ${g-10}H106"/>`;
+    h+=`<rect class="tk2" x="38" y="${ys-6}" width="74" height="32" rx="4"/><rect x="40" y="${ys}" width="70" height="24" fill="#4aa3ff" opacity=".85"/><text class="sm" x="75" y="${ys-10}" text-anchor="middle">${kd(F.th+' m')}</text>`;
+    h+=`<path class="pipe" d="M75 ${yb}V${g-4}H196V${g-13}M196 ${g-4}V${g-65}"/>`;
+    h+=`<polygon class="roof" points="186,${g-92} 266,${g-118} 346,${g-92}"/><rect class="hs" x="190" y="${g-92}" width="152" height="92"/><line class="flo" x1="190" x2="342" y1="${g-46}" y2="${g-46}"/>`;
+    [[1,0],[5,1]].forEach(([y,i])=>{const ty=g-s*y,hd=tp[i],L2=hd>0?10+11*Math.sqrt(hd):0;
+      h+=`<path class="pipe" d="M196 ${ty}H206"/><rect class="tap" x="204" y="${ty-4}" width="10" height="8" rx="2"/><rect class="sink" x="214" y="${ty+8}" width="50" height="5" rx="2"/>`;
+      if(hd>0)h+=`<path class="jet" stroke="#4aa3ff" d="M214 ${ty}Q${(214+L2*.6).toFixed(1)} ${ty} ${(214+L2).toFixed(1)} ${ty+8}" data-sp="${(10*Math.sqrt(hd)).toFixed(1)}" style="stroke-width:${(2+hd/5).toFixed(1)}"/>`;
+      h+=`<text class="tiny" x="270" y="${ty-14}">${hd>0?kd('h = '+num(hd)+' m'):T('គ្មានទឹក')}</text><text class="tiny" x="270" y="${ty-3}">${hd>0?kd('p = '+num(10000*hd)+' Pa'):''}</text>`;
+    });
+    h+=`<path d="M30 ${ys}H120" stroke="#1e63d6" stroke-dasharray="4 3" stroke-width="1.2"/>`;
+  }else if(F.sc==='dam'){
+    const s=5,g=236,ys=g-s*F.lv,wx=150;
+    h+=`<rect class="wall2" x="0" y="0" width="360" height="236"/><rect x="0" y="${ys}" width="${wx}" height="${g-ys}" fill="url(#deep)" opacity=".9"/>`;
+    h+=`<rect x="236" y="${g-14}" width="124" height="14" fill="#4aa3ff" opacity=".8"/><rect class="flr" x="0" y="236" width="360" height="16"/>`;
+    h+=`<polygon class="dam" points="${wx},${g-225} ${wx+22},${g-225} ${wx+86},${g} ${wx},${g}"/>`;
+    for(let d=10;d<=F.lv;d+=10){const y=ys+s*d,len=8+50*d/40;h+=arrowH(wx-4-len,y,wx-3)+`<text class="tiny" x="${wx-8-len}" y="${y-4}" text-anchor="start" style="fill:#fff">${kd(d+' m')}</text>`}
+    if(F.lv%10)h+=arrowH(wx-4-(8+50*F.lv/40),g-3,wx-3);
+    h+=`<text class="sm" x="8" y="${ys-6}">${T('ផ្ទៃទឹក')}</text><text class="tiny" x="${wx+30}" y="${g-160}">${T('ទំនប់ 45 m')}</text>`;
+  }else{
+    const g=236,top=30,s=(g-top)/30,y=top+s*F.dv;
+    h+=`<rect class="wall2" x="0" y="0" width="360" height="${top}"/><rect x="0" y="${top}" width="360" height="${g-top}" fill="url(#deep)"/><rect class="flr" x="0" y="236" width="360" height="16"/>`;
+    h+=`<path class="boat" d="M220 ${top-12}H300L290 ${top}H230Z"/><line class="twrb" x1="250" y1="${top-12}" x2="250" y2="${top-30}"/>`;
+    h+=`<rect x="6" y="${top}" width="24" height="${g-top}" fill="var(--card)" opacity=".85" rx="3"/>`;
+    for(let d=0;d<=30;d+=5){const yy=top+s*d;h+=`<line class="tick" x1="${d%10?24:20}" x2="30" y1="${yy}" y2="${yy}"/>`;if(d%10===0)h+=`<text class="tiny" x="18" y="${yy+3}" text-anchor="end">${kd(d)}</text>`}
+    h+=`<text class="tiny" x="4" y="${top-4}">h (m)</text><path d="M30 ${y}H140" stroke="#fff" stroke-dasharray="3 3" stroke-width="1" opacity=".7"/>`;
+    const x=170;h+=`<rect class="dv" x="${x-26}" y="${y-5}" width="38" height="10" rx="5"/><circle class="dv" cx="${x+18}" cy="${y-1}" r="7"/><rect class="dvm" x="${x+18}" y="${y-5}" width="7" height="6" rx="2"/><rect class="dvm" x="${x-20}" y="${y-11}" width="24" height="6" rx="3"/><path class="dv" d="M${x-26} ${y-4}l-18 -6v8l18 6z"/><path class="dv" d="M${x-26} ${y+2}l-18 4v7l18 -5z"/>`;
+    [0,1,2].forEach(i=>{const by=y-12-14*i;if(by>top+4)h+=`<circle class="bub" cx="${x+24+(i%2)*5}" cy="${by}" r="${2+i}"/>`});
+    h+=`<text class="rd" x="${x+40}" y="${y+4}" style="fill:#fff">p = ${kd(num(10000*F.dv))} Pa</text>`;
+  }
+  return h;
+}
+let last=0;
+function tick(t){
+  const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  if(!RM.matches)for(const s of segs){s.o-=s.v*dt;s.p.style.strokeDashoffset=s.o.toFixed(1)}
+  if(PA){if(performance.now()-PA.t0>=AT){P.lift=PA.to;PA=null;update()}else draw()}
+  requestAnimationFrame(tick);
+}
+
+/* ---------- controls ---------- */
+function meters(){
+  let M;
+  if(L.view==='jar'){const m=jar();M=[['h','ជម្រៅ h',num(m.h)+' m'],['d','ទម្ងន់មាឌ d',num(m.d)+' N/m³'],['p','សម្ពាធ p',num(m.p)+' Pa']]}
+  else if(L.view==='press'){const m=press();M=[['F','កម្លាំង F₁',num(P.F)+' N'],['p','សម្ពាធ p',num(m.p)+' Pa'],['P','កម្លាំង F₂',num(m.F2)+' N']]}
+  $('#met').hidden=!M;if(!M)return;
+  M.forEach(([k,n,v],i)=>{const b=$('#m'+i);b.dataset.term=k;b.querySelector('small').innerHTML=T(n);b.querySelector('b').textContent=kd(v);b.setAttribute('aria-expanded',TERM===k)});
+}
+const pr=(el,on)=>el.setAttribute('aria-pressed',!!on);
+function ctl(){
+  $('#ttl').innerHTML=T('សម្ពាធវត្ថុរាវ');$('#sub').innerHTML=T('រូបវិទ្យា ថ្នាក់ទី 7 · មន្ទីរពិសោធន៍');
+  pr($('#dk'),L.digits==='km');pr($('#dw'),L.digits!=='km');
+  [['vj','jar','ធុងទឹក'],['vp','press','ម៉ាស៊ីនលើក'],['vl','life','ក្នុងជីវិត']].forEach(([id,v,t])=>{$('#'+id).innerHTML=T(t);pr($('#'+id),L.view===v)});
+  $('#cj').hidden=L.view!=='jar';$('#cp').hidden=L.view!=='press';$('#cl').hidden=L.view!=='life';
+  meters();
+  const st=$('#st');st.className='chip';
+  if(L.view==='jar'){const m=jar();
+    $('#ljh').innerHTML=T('ជម្រៅឧបករណ៍វាស់ h');$('#ojh').textContent=kd(num(J.h)+' m');$('#jh').value=J.h;$('#jh').setAttribute('aria-valuetext',num(J.h)+' m');
+    $('#ljl').innerHTML=T('វត្ថុរាវក្នុងធុង');
+    document.querySelectorAll('#jl button').forEach(b=>{const q=LIQ[b.dataset.l];b.innerHTML=`${T(q.n)}<small>${kd(num(q.d))} N/m³</small>`;pr(b,J.liq===b.dataset.l)});
+    $('#ljd').innerHTML=T('មាត់ឧបករណ៍វាស់បែរ');
+    const DN={d:'↓ ចុះក្រោម',s:'→ ចំហៀង',u:'↑ ឡើងលើ'};document.querySelectorAll('#jd button').forEach(b=>{b.innerHTML=T(DN[b.dataset.d]);pr(b,J.dir===b.dataset.d)});
+    $('#jo').innerHTML=`<b>${T(J.holes?'បិទរន្ធវិញ':'បើករន្ធទាំង 3')}</b><small>${T(J.holes?'ឥឡូវ៖ រន្ធបើក · រ៉ូប៊ីណេចាក់ទឹកបន្ថែមឲ្យធុងពេញជានិច្ច':'ឥឡូវ៖ រន្ធបិទ')}</small>`;$('#jo').classList.toggle('on',!!J.holes);
+    $('#ja').innerHTML=T(J.arrows?'លាក់ព្រួញសម្ពាធ':'បង្ហាញព្រួញសម្ពាធ');$('#jr').innerHTML=T('ដាក់ធុងដូចដើមវិញ');
+    st.innerHTML=T(`${LIQ[J.liq].n} · ជម្រៅ ${num(J.h)} m · សម្ពាធ ${num(m.p)} Pa`);if(m.p>0)st.classList.add('on');
+  }else if(L.view==='press'){const m=press();
+    $('#lpf').innerHTML=T('កម្លាំងរុញ F₁');$('#opf').textContent=kd(num(P.F)+' N');$('#pf').value=P.F;$('#pf').setAttribute('aria-valuetext',P.F+' N');
+    $('#lp1').innerHTML=T('ពីស្តុងតូច S₁');$('#lp2').innerHTML=T('ពីស្តុងធំ S₂');$('#lpw').innerHTML=T('វត្ថុដែលត្រូវលើក');
+    document.querySelectorAll('#p1 button').forEach(b=>{b.textContent=kd(S1[b.dataset.i]+' m²');pr(b,P.s1==b.dataset.i)});
+    document.querySelectorAll('#p2 button').forEach(b=>{b.textContent=kd(S2[b.dataset.i]+' m²');pr(b,P.s2==b.dataset.i)});
+    document.querySelectorAll('#pw button').forEach(b=>{const o=LOAD[b.dataset.w];b.innerHTML=`${T(o.n)}<small>${kd(num(o.w))} N</small>`;pr(b,P.load===b.dataset.w)});
+    $('#pp').innerHTML=`<b>${T('រុញពីស្តុងតូច')}</b><small>${T('ចុចម្តង = រុញ 5 ដង · ពីស្តុងតូចចុះ 20 cm រាល់ដង')}</small>`;$('#pp').disabled=!!PA;
+    $('#pd').innerHTML=T('បន្ទាបចុះវិញ');$('#pr').innerHTML=T('ដាក់ម៉ាស៊ីនដូចដើមវិញ');
+    if(P.msg==='weak'){st.innerHTML=T(`F₂ = ${num(m.F2)} N តូចជាងទម្ងន់ ${num(m.W)} N · ខ្សោយពេក មិនឡើងទេ`);st.classList.add('bad')}
+    else if(P.msg==='top'){st.innerHTML=T('ឡើងដល់កំពស់អតិបរមាហើយ (20 cm)');st.classList.add('ok')}
+    else if(P.msg==='up'){const r=PUMPS*STROKE*m.s1/m.s2;st.innerHTML=T(`ពីស្តុងតូចចុះសរុប 100 cm · ${LOAD[P.load].n}ឡើង ${num(r)} cm · សរុប ${num(P.lift)} cm`);st.classList.add('ok')}
+    else{st.innerHTML=T(m.can?`F₂ = ${num(m.F2)} N ≥ ទម្ងន់ ${num(m.W)} N · ចុច “រុញ” ដើម្បីលើក`:`F₂ = ${num(m.F2)} N < ទម្ងន់ ${num(m.W)} N · មិនទាន់គ្រប់គ្រាន់`);st.classList.add(m.can?'on':'x')}
+  }else{
+    const SC={tower:'ប៉មទឹក',dam:'ទំនប់',diver:'មុជទឹក'};document.querySelectorAll('#ls button').forEach(b=>{b.innerHTML=T(SC[b.dataset.sc]);pr(b,F.sc===b.dataset.sc)});
+    const r=$('#lr');
+    if(F.sc==='tower'){const tp=towerTaps();Object.assign(r,{min:3,max:15,step:1});r.value=F.th;$('#llr').innerHTML=T('កម្ពស់ផ្ទៃទឹកក្នុងអាង');$('#olr').textContent=kd(F.th+' m');
+      st.innerHTML=T(`ជាន់ផ្ទាល់ដី៖ ${tp[0]>0?num(10000*tp[0])+' Pa':'គ្មានទឹក'} · ជាន់លើ៖ ${tp[1]>0?num(10000*tp[1])+' Pa':'គ្មានទឹក'}`);st.classList.add(tp[1]>0?'on':'bad');
+      $('#ln').innerHTML=T('រ៉ូប៊ីណេនីមួយៗនៅទាបជាងផ្ទៃទឹកក្នុងអាងប៉ុន្មាន គឺជម្រៅ h របស់វា។ h កាន់តែធំ សម្ពាធកាន់តែធំ ហើយទឹកហូរកាន់តែខ្លាំង។ បើផ្ទៃទឹកទាបជាងរ៉ូប៊ីណេ ទឹកមិនហូរទេ។ ហេតុនេះហើយ គេដាក់អាងទឹកនៅលើខ្ពស់ ឬលើដំបូលផ្ទះ។');}
+    else if(F.sc==='dam'){Object.assign(r,{min:10,max:40,step:5});r.value=F.lv;$('#llr').innerHTML=T('ជម្រៅទឹកនៅពីក្រោយទំនប់');$('#olr').textContent=kd(F.lv+' m');
+      st.innerHTML=T(`នៅបាតទំនប់៖ p = 10000 × ${F.lv} = ${num(10000*F.lv)} Pa`);st.classList.add('on');
+      $('#ln').innerHTML=T('ព្រួញក្រហមបង្ហាញសម្ពាធទឹកលើជញ្ជាំងទំនប់៖ កាន់តែជ្រៅ ព្រួញកាន់តែវែង។ ដូច្នេះគេសង់ទំនប់ឲ្យក្រាស់នៅបាត។ ពេលរដូវវស្សា ទឹកឡើងខ្ពស់ សម្ពាធនៅបាតក៏ធំឡើងដែរ។');}
+    else{Object.assign(r,{min:0,max:30,step:2});r.value=F.dv;$('#llr').innerHTML=T('ជម្រៅអ្នកមុជទឹក');$('#olr').textContent=kd(F.dv+' m');
+      st.innerHTML=T(`ជម្រៅ ${F.dv} m · សម្ពាធពីទឹក ${num(10000*F.dv)} Pa`);st.classList.add('on');
+      $('#ln').innerHTML=T('រាល់ 10 m ក្នុងទឹក សម្ពាធកើនប្រហែល 100000 Pa ស្មើនឹងសម្ពាធខ្យល់ទាំងអស់ពីលើយើង។ ហេតុនេះ មុជកាន់តែជ្រៅ ត្រចៀកកាន់តែឈឺ ហើយអ្នកមុជទឹកជ្រៅត្រូវមានឧបករណ៍ពិសេស។');}
+    r.setAttribute('aria-valuetext',r.value+' m');
+  }
+}
+
+/* ---------- lesson ---------- */
+const unlocked=i=>i<=1||(i===2&&L.pred.every(v=>v!==null))||(i===3&&L.tasks.every(Boolean))||(i===4&&L.tasks.every(Boolean)&&L.rule);
+const VN={jar:'ធុងទឹក',press:'ម៉ាស៊ីនលើក',life:'ក្នុងជីវិត'};
+function cue(){
+  let c='';const hint=L.step===4&&!L.done&&L.wr.length&&!L.ok;
+  if(hint)c=`<b>${T('ជំនួយ៖')}</b> ${T(QS[L.q].h)}`;
+  else if(L.step===2){
+    if(fresh>=0)c=`<span>✓ ${T(TASKS[fresh].o)}</span>`;
+    else{const k=L.tasks.findIndex(v=>!v);
+      if(k<0)c=T('ធ្វើបានទាំងអស់ហើយ! ចុច “មើលច្បាប់” ខាងក្រោម។');
+      else{c=`<b>${T('កិច្ចការ '+(k+1)+'/5៖')}</b> ${T(TASKS[k].t)}`;if(TASKS[k].v!==L.view)c+=`<button type="button" class="jump" data-jump="${TASKS[k].v}">${T('បើក “'+VN[TASKS[k].v]+'”')}</button>`}}
+  }
+  else if(L.view==='jar')c=T('រំកិលគ្រាប់រំកិលខាងក្រោម ដើម្បីដាក់ឧបករណ៍វាស់ឲ្យជ្រៅ ឬរាក់។ ចុចលើ h, d ឬ p ដើម្បីដឹងន័យ។');
+  else if(L.view==='press')c=T('ជ្រើសទំហំពីស្តុង និងកម្លាំងរុញ F₁ ហើយចុច “រុញ”។ ចុចលើ F₁, p ឬ F₂ ដើម្បីដឹងន័យ។');
+  else c=T({tower:'ប៉មទឹកផ្គត់ផ្គង់ទឹកឲ្យផ្ទះពីរជាន់។ រំកិលដើម្បីប្តូរកម្ពស់ផ្ទៃទឹកក្នុងអាង។',dam:'ទំនប់ទប់ទឹកបឹង។ រំកិលដើម្បីប្តូរជម្រៅទឹក។',diver:'អ្នកមុជទឹកក្នុងបឹងទឹកសាប។ រំកិលដើម្បីមុជឲ្យជ្រៅ ឬរាក់។'}[F.sc]);
+  $('#cue').innerHTML=c;$('#cue').classList.toggle('fresh',L.step===2&&fresh>=0&&!hint);
+}
+function panel(){
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<button type="button" data-s="${i}" ${i===L.step?'aria-current="step"':''} ${unlocked(i)?'':'disabled'} class="${i<L.step||(i===4&&L.done)?'dn':''}"><b>${kd(i+1)}</b>${T(s)}</button>`).join('');
+  let h='';
+  if(L.step===0){
+    h=`<h2>${T('មុននឹងចាប់ផ្តើម៖ ពាក្យសំខាន់ 5')}</h2><p>${T('យើងជួបសម្ពាធរាល់ថ្ងៃ៖ ពេលមុជទឹក ពេលបើករ៉ូប៊ីណេ ឬពេលជាងលើកឡាន។ អានពាក្យទាំង 5 នេះ ហើយចុច “មើលក្នុងមន្ទីរពិសោធន៍” ដើម្បីឃើញវានៅខាងលើ។')}</p><ul class="bas">`;
+    h+=BASICS.map(b=>`<li>${ICO[b.k]}<div><h3>${T(b.n)} <span class="sym">${kd(b.sy)}</span></h3><p>${T(b.t)}</p><button type="button" class="see" data-see="${b.k}">${T('មើលក្នុងមន្ទីរពិសោធន៍')}</button></div></li>`).join('')+'</ul>';
+    h+=`<p class="need">${T('ចុចលើប្រអប់លេខក្រោមរូបខាងលើ ដើម្បីអានពាក្យទាំងនេះម្តងទៀតពេលណាក៏បាន។')}</p><button type="button" class="go" data-go="1">${T('ខ្ញុំយល់ហើយ · ទៅទាយ')}</button>`;
+  }else if(L.step===1){
+    h=`<h2>${T('ទាយមុនសាកល្បង')}</h2><p>${T('មុននឹងសាកល្បង សូមទាយចម្លើយរបស់អ្នក។ ទាយខុសក៏មិនអីដែរ។')}</p>`;
+    h+=PRED.map((p,i)=>`<fieldset><legend>${T((i+1)+'. '+p.q)}</legend>${p.o.map((o,j)=>`<button type="button" class="opt" data-p="${i}" data-o="${j}" aria-pressed="${L.pred[i]===j}">${T(o)}</button>`).join('')}</fieldset>`).join('');
+    const ok=unlocked(2);
+    h+=`<button type="button" class="go" data-go="2" ${ok?'':'disabled'}>${T('ចាប់ផ្តើមសាកល្បង')}</button>${ok?'':`<p class="need">${T('សូមជ្រើសចម្លើយទាំងពីរសិន')}</p>`}`;
+  }else if(L.step===2){
+    const k=L.tasks.findIndex(v=>!v);
+    h=`<h2>${T('សាកល្បងក្នុងមន្ទីរពិសោធន៍')}</h2><p>${T('ធ្វើកិច្ចការទាំង 5 ខាងក្រោម។ កិច្ចការ 1 ដល់ 4 នៅផ្ទាំង “ធុងទឹក” ហើយកិច្ចការ 5 នៅផ្ទាំង “ម៉ាស៊ីនលើក”។')}</p><ol class="tasks">`;
+    h+=TASKS.map((t,i)=>`<li class="${L.tasks[i]?'ok':''} ${i===k?'now':''}"><span class="tk">${L.tasks[i]?'✓':kd(i+1)}</span><span>${T(t.t)}${L.tasks[i]?`<span class="obs">${T(t.o)}</span>`:''}</span></li>`).join('')+'</ol>';
+    const ok=unlocked(3);
+    h+=`<button type="button" class="go" data-go="3" ${ok?'':'disabled'}>${T('មើលច្បាប់')}</button>${ok?'':`<p class="need">${T('បញ្ចប់កិច្ចការទាំងអស់សិន')}</p>`}`;
+  }else if(L.step===3){
+    const m=jar(),q=press();
+    h=`<h2>${T('អ្វីដែលអ្នកបានរកឃើញ')}</h2>`;
+    h+=`<div class="rule"><h3>${T('1. សម្ពាធក្នុងវត្ថុរាវ')}</h3><p class="law">p = d × h</p><p>${T('សម្ពាធ p (Pa) ស្មើនឹងទម្ងន់មាឌ d (N/m³) គុណនឹងជម្រៅ h (m)។ កាន់តែជ្រៅ ឬវត្ថុរាវកាន់តែធ្ងន់ សម្ពាធកាន់តែធំ។ នៅជម្រៅដូចគ្នា សម្ពាធស្មើគ្នាគ្រប់ទិស។')}</p>`;
+    h+=`<div class="live">${T('ឧបករណ៍វាស់របស់អ្នកក្នុង'+LIQ[J.liq].n+'៖')}<b>${kd(`p = ${num(m.d)} N/m³ × ${num(m.h)} m = ${num(m.p)} Pa`)}</b></div>`;
+    h+=`<p>${T('មើលច្បាប់នេះក្នុងជីវិតពិត៖')}</p><div class="lifes"><button type="button" class="see" data-life="tower">${T('ប៉មទឹក')}</button><button type="button" class="see" data-life="dam">${T('ទំនប់')}</button><button type="button" class="see" data-life="diver">${T('មុជទឹក')}</button></div></div>`;
+    h+=`<div class="rule"><h3>${T('2. ការបញ្ជូនសម្ពាធ និងម៉ាស៊ីនលើកធារាសាស្ត្រ')}</h3><p class="law">F₂ ÷ F₁ = S₂ ÷ S₁</p><p>${T('ពីស្តុងតូចបង្កើតសម្ពាធ p = F₁ ÷ S₁។ តាមច្បាប់ប៉ាស្កាល់ សម្ពាធនេះបញ្ជូនទៅពីស្តុងធំស្មើៗគ្នា ដូច្នេះ F₂ = p × S₂។ ពីស្តុងធំមានក្រឡាផ្ទៃធំជាងប៉ុន្មានដង កម្លាំងក៏ធំជាងប៉ុណ្ណោះដង។')}</p>`;
+    h+=`<div class="live">${T('ម៉ាស៊ីនរបស់អ្នក៖')}<b>${kd(`p = ${num(P.F)} N ÷ ${q.s1} m² = ${num(q.p)} Pa`)}</b><b>${kd(`F₂ = ${num(q.p)} Pa × ${q.s2} m² = ${num(q.F2)} N`)}</b></div>`;
+    h+=`<p>${T('តែមិនមែនបានទាំងអស់ទេ៖ កម្លាំងធំឡើង តែចម្ងាយខ្លីចុះ។ ពីស្តុងតូចចុះ 20 cm ពីស្តុងធំឡើងតែ 20 × S₁ ÷ S₂ cm។ ហេតុនេះហើយ ជាងត្រូវរុញច្រើនដងទើបលើកឡានបានខ្ពស់។')}</p></div>`;
+    h+=`<h3>${T('ការទាយរបស់អ្នក')}</h3><ul class="pred">`+PRED.map((p,i)=>{const a=L.pred[i],y=a===p.a;return `<li>${T((i+1)+'. អ្នកទាយ៖ '+(a!==null?p.o[a]:'—'))} · ${y?`<span class="y">${T('ត្រូវ')}</span>`:`<span class="n">${T('ចម្លើយពិត៖')}</span> ${T(p.o[p.a])}`}</li>`}).join('')+'</ul>';
+    h+=`<p class="en">${T('ពាក្យជាភាសាអង់គ្លេស៖')} ${T('សម្ពាធ')} = pressure · ${T('ជម្រៅ')} = depth · ${T('ទម្ងន់មាឌ')} = specific weight · ${T('ពីស្តុង')} = piston · ${T('ច្បាប់ប៉ាស្កាល់')} = Pascal's law</p>`;
+    h+=`<button type="button" class="go" data-go="4">${T('ទៅសំណួរ')}</button>`;
+  }else if(L.done){
+    h=`<h2>${T('អស្ចារ្យ! អ្នកបានបញ្ចប់មេរៀននេះ។')}</h2><p class="score">${kd(L.score+'/'+QS.length)}</p><p style="text-align:center">${T('សំណួរដែលអ្នកឆ្លើយត្រូវលើកដំបូង')}</p><p>${T('មេរៀនបន្ទាប់៖ កម្លាំង ម៉ាស និងចលនា ថ្នាក់ទី 8 (នឹងមកដល់ឆាប់ៗ)')}</p><button type="button" class="go" data-again="1">${T('ធ្វើមេរៀនម្តងទៀត')}</button>`;
+  }else{
+    const Q=QS[L.q];
+    h=`<p class="qn">${T('សំណួរ '+(L.q+1)+'/'+QS.length)}</p><div class="bar"><i style="width:${(L.q/QS.length*100).toFixed(0)}%"></i></div><h2>${T(Q.q.replace(/\d{4,}/g,num))}</h2>`;
+    h+=Q.o.map((o,j)=>{const c=L.ok&&j===Q.a?'yes':L.wr.includes(j)?'no':'';return `<button type="button" class="opt ${c}" data-a="${j}" ${L.ok||L.wr.includes(j)?'disabled':''}>${T(o.replace(/\d{4,}/g,num))}</button>`}).join('');
+    if(L.ok)h+=`<div class="good"><b>${T('ត្រូវហើយ!')}</b> ${T(Q.e.replace(/\d{4,}/g,num))}<button type="button" class="go" data-next="1">${T(L.q+1<QS.length?'សំណួរបន្ទាប់':'មើលលទ្ធផល')}</button></div>`;
+    else if(L.wr.length)h+=`<div class="hint"><b>${T('មិនទាន់ត្រូវទេ។')}</b> ${T(Q.h)}${L.tried?`<p>${T('អ្នកបានសាកល្បងហើយ។ សូមជ្រើសចម្លើយម្តងទៀត។')}</p>`:''}<button type="button" class="try" data-try="1">${T('សាកក្នុងមន្ទីរពិសោធន៍')}</button></div>`;
+  }
+  $('#step').innerHTML=h;
+  cue();
+}
+function renderRev(){
+  pr($('#rvb'),L.review);$('#rev').hidden=!L.review;
+  if(L.review)$('#gl').innerHTML=GLOSS.map(r=>`<tr><td>${kd(r[0])}</td><td>${r[1]}</td><td>${kd(r[2])}</td></tr>`).join('');
+}
+function update(){
+  if(L.step===2&&!L.done){if(L.view==='jar'&&J.h>0&&J.liq!=='w')L.seen[J.liq]=1;
+    TASKS.forEach((k,i)=>{if(!L.tasks[i]&&k.ok()){L.tasks[i]=1;fresh=i}})}
+  draw();ctl();save();panel();renderRev();if(TERM)showTerm(TERM);
+}
+const ch=f=>{fresh=-1;f();update()};
+const scrollTo=el=>el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});
+const go=(i,el)=>{if(!unlocked(i))return;L.step=i;if(i===3)L.rule=1;fresh=-1;update();scrollTo(el||$('#panel'))};
+const setView=v=>{L.view=v;HL='';if(TERM&&HLV[TERM]&&HLV[TERM]!==v)showTerm('')};
+
+/* ---------- events ---------- */
+$('#dk').onclick=()=>{L.digits='km';update()};$('#dw').onclick=()=>{L.digits='en';update()};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)ch(()=>setView(b.dataset.v))});
+$('#jh').addEventListener('input',e=>ch(()=>J.h=Math.round(+e.target.value*10)/10));
+$('#jl').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)ch(()=>J.liq=b.dataset.l)});
+$('#jd').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)ch(()=>J.dir=b.dataset.d)});
+$('#jo').onclick=()=>ch(()=>J.holes=J.holes?0:1);
+$('#ja').onclick=()=>ch(()=>J.arrows=J.arrows?0:1);
+$('#jr').onclick=()=>ch(()=>Object.assign(J,J0));
+$('#pf').addEventListener('input',e=>ch(()=>{P.F=+e.target.value;P.msg=''}));
+$('#p1').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!PA)ch(()=>{P.s1=+b.dataset.i;P.lift=0;P.msg=''})});
+$('#p2').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!PA)ch(()=>{P.s2=+b.dataset.i;P.lift=0;P.msg=''})});
+$('#pw').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b&&!PA)ch(()=>{P.load=b.dataset.w;P.lift=0;P.msg=''})});
+$('#pp').onclick=()=>{if(PA)return;const m=press();fresh=-1;
+  if(!m.can){P.msg='weak';return update()}
+  if(P.lift>=LIFTMAX){P.msg='top';return update()}
+  const to=Math.min(LIFTMAX,Math.round((P.lift+PUMPS*STROKE*m.s1/m.s2)*100)/100);P.msg='up';
+  if(L.step===2&&P.load==='c'&&P.F<=500)L.pushOK=1;
+  if(RM.matches){P.lift=to;return update()}
+  PA={t0:performance.now(),from:P.lift,to};update()};
+$('#pd').onclick=()=>{if(!PA)ch(()=>{P.lift=0;P.msg=''})};
+$('#pr').onclick=()=>{if(!PA)ch(()=>Object.assign(P,P0))};
+$('#ls').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b)ch(()=>F.sc=b.dataset.sc)});
+$('#lr').addEventListener('input',e=>ch(()=>{const v=+e.target.value;if(F.sc==='tower')F.th=v;else if(F.sc==='dam')F.lv=v;else F.dv=v}));
+$('#cue').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)ch(()=>setView(b.dataset.jump))});
+$('#panel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.s!==undefined)return go(+d.s);
+  if(d.see){setView(HLV[d.see]);flash(d.see);showTerm(d.see);update();scrollTo($('#lab'));return}
+  if(d.life){setView('life');F.sc=d.life;update();scrollTo($('#lab'));return}
+  if(d.p!==undefined){L.pred[+d.p]=+d.o;return update()}
+  if(d.go!==undefined)return go(+d.go,+d.go===2?$('#lab'):null);
+  if(d.a!==undefined){const a=+d.a,Q=QS[L.q];if(a===Q.a){L.ok=1;if(!L.wr.length)L.score++}else{L.wr.push(a);L.tried=0}return update()}
+  if(d.try){const s=QS[L.q].s;setView(s.view);
+    if(s.view==='jar')Object.assign(J,J0,{h:s.h,liq:s.liq});
+    else if(s.view==='press'){Object.assign(P,P0,{F:s.F,s1:s.s1,s2:s.s2});PA=null}
+    else{F.sc=s.sc;if(s.lv)F.lv=s.lv;if(s.th)F.th=s.th}
+    L.tried=1;update();scrollTo($('#lab'));return}
+  if(d.next){L.q++;L.wr=[];L.ok=0;L.tried=0;if(L.q>=QS.length)L.done=1;update();scrollTo($('#panel'));return}
+  if(d.again){L=Object.assign(JSON.parse(JSON.stringify(L0)),{digits:L.digits,review:L.review});Object.assign(J,J0);Object.assign(P,P0);Object.assign(F,F0);PA=null;fresh=-1;update();scrollTo($('#panel'))}
+});
+function showTerm(k){TERM=k;const b=BASICS.find(x=>x.k===k);const t=$('#term');
+  if(!b){t.hidden=true;t.innerHTML='';}else{t.hidden=false;t.innerHTML=`${ICO[k]}<div><b>${T(b.n)} <span class="sym">${kd(b.sy)}</span></b>${T(b.t)}</div><button type="button" class="x" aria-label="Close">×</button>`}
+  document.querySelectorAll('.met button').forEach(x=>x.setAttribute('aria-expanded',x.dataset.term===TERM));}
+$('#met').addEventListener('click',e=>{const b=e.target.closest('[data-term]');if(!b)return;const k=b.dataset.term;if(TERM===k){showTerm('');HL=''}else{showTerm(k);flash(k)}draw()});
+$('#term').addEventListener('click',e=>{if(e.target.closest('.x')){showTerm('');HL='';draw()}});
+$('#rvb').onclick=()=>{L.review=L.review?0:1;update()};
+if(L.q>=QS.length&&!L.done)L.q=0;
+update();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
