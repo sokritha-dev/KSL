@@ -20,9 +20,6 @@ header{background:var(--band);color:#fff;padding:12px 16px}
 .hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
 h1{font-size:clamp(22px,5.5vw,34px);line-height:1.35;margin:0;font-weight:700}
 .sub{font-size:14px;opacity:.9;margin:0}
-.dig{margin-inline-start:auto;display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:10px;padding:3px}
-.dig button{border:0;background:none;color:#fff;min-height:40px;min-width:52px;border-radius:8px;font-size:15px}
-.dig button[aria-pressed=true]{background:#fff;color:var(--band);font-weight:700}
 .wrap{max-width:1240px;margin:auto;padding:12px 12px 28px;display:grid;gap:14px}
 @media (min-width:880px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;padding:20px 16px 40px}.lab{position:sticky;top:12px}}
 @media (orientation:landscape) and (min-width:620px) and (max-width:879px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
@@ -172,7 +169,6 @@ mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decor
 <body>
 <header><div class="hd">
   <div><a class="home" href="../">← ទំព័រដើម</a><h1 id="ttl">សម្ពាធវត្ថុរាវ</h1><p class="sub" id="sub">រូបវិទ្យា ថ្នាក់ទី៧ · មន្ទីរពិសោធន៍</p></div>
-  <div class="dig" role="group" aria-label="Digits"><button id="dk" type="button">១២៣</button><button id="dw" type="button">123</button></div>
 </div></header>
 
 <main class="wrap">
@@ -231,7 +227,7 @@ mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decor
       <li><b>Words:</b> សម្ពាធ (pressure), ទម្ងន់មាឌ (specific weight), ជម្រៅ (depth), ក្រឡាផ្ទៃ (area), ពីស្តុង (piston), ម៉ាស៊ីនលើកធារាសាស្ត្រ (hydraulic lift), ច្បាប់ប៉ាស្កាល់ (Pascal's law), ឧបករណ៍វាស់សម្ពាធ (pressure gauge). The textbook may use other words, for example ម៉ាស៊ីនចុចធារាសាស្ត្រ for the hydraulic press.</li>
       <li><b>Analogies in the basics step:</b> a pile of books for depth, a nail point and a knife edge for pressure, an egg in salt water for specific weight, and squeezing a water bag with holes for Pascal's law. Are these clear to grade 7 students?</li>
       <li><b>Real-life scenes:</b> a water tower feeding taps at 1 m and 5 m in a two-storey house, a 45 m dam whose water rises in the rainy season, and a diver in fresh water down to 30 m. Pressure in these scenes is from the water only.</li>
-      <li><b>Numbers:</b> Khmer or Western digits (switch at the top), decimals written 0.5, thousands grouped with a space (10 000).</li>
+      <li><b>Numbers:</b> Khmer digits throughout, decimals written 0.5, thousands grouped with a space (10 000).</li>
     </ul>
     <table class="stack">
       <thead><tr><th>Khmer on the page</th><th>English</th><th>Unit</th></tr></thead>
@@ -252,7 +248,7 @@ const LOAD={m:{n:'ម៉ូតូ',w:1000},c:{n:'ឡាន',w:10000},t:{n:'ឡ�
 const HOLES=[0.2,0.5,0.8];
 const J0={h:0.2,dir:'d',liq:'w',holes:0,arrows:0},P0={F:100,s1:0,s2:0,load:'c',lift:0,msg:''},F0={sc:'tower',th:10,lv:30,dv:10};
 const J={...J0},P={...P0},F={...F0};let PA=null;
-const L0={step:0,pred:[null,null],tasks:[0,0,0,0,0],seen:{o:0,s:0},pushOK:0,rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,digits:'km',review:0,view:'jar'};
+const L0={step:0,pred:[null,null],tasks:[0,0,0,0,0],seen:{o:0,s:0},pushOK:0,rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,review:0,view:'jar'};
 let L=JSON.parse(JSON.stringify(L0));
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')Object.assign(L,v)}catch(e){}
 if(!['jar','press','life'].includes(L.view))L.view='jar';
@@ -263,7 +259,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
 const GLOSS=[['សម្ពាធ','pressure, p','ប៉ាស្កាល់, Pa (= N/m²)'],['កម្លាំង','force, F','ញូតុន, N'],['ក្រឡាផ្ទៃ','area, S','m²'],['វត្ថុរាវ','liquid',''],['ជម្រៅ','depth, h','m'],['ទម្ងន់មាឌ','specific weight, d','N/m³'],['ឧបករណ៍វាស់សម្ពាធ','pressure gauge',''],['ប្រេងកាត','kerosene','8 000 N/m³'],['ទឹកសាប','fresh water','10 000 N/m³'],['ទឹកអំបិលខាប់','concentrated salt water','12 000 N/m³'],['រន្ធ','hole',''],['ច្បាប់ប៉ាស្កាល់','Pascal\'s law',''],['ពីស្តុង','piston',''],['ម៉ាស៊ីនលើកធារាសាស្ត្រ','hydraulic lift',''],['ប៉មទឹក','water tower',''],['រ៉ូប៊ីណេ','tap',''],['ទំនប់','dam',''],['អ្នកមុជទឹក','diver','']];
 const TERMS=['ម៉ាស៊ីនលើកធារាសាស្ត្រ','ឧបករណ៍វាស់សម្ពាធ','ច្បាប់ប៉ាស្កាល់','ទឹកអំបិលខាប់','ទម្ងន់មាឌ','ក្រឡាផ្ទៃ','វត្ថុរាវ','ប្រេងកាត','ប៉ាស្កាល់','សម្ពាធ','ជម្រៅ','ពីស្តុង','កម្លាំង'];
 const RX=new RegExp(TERMS.join('|'),'g');
-const kd=s=>L.digits==='km'?String(s).replace(/[0-9]/g,d=>KM[d]):String(s);
+const kd=s=>String(s).replace(/[0-9]/g,d=>KM[d]);
 const T=s=>{s=kd(String(s).replace(/\d{5,}/g,m=>num(+m)));return L.review?s.replace(RX,'<mark>$&</mark>'):s};
 const num=x=>{if(!isFinite(x))return '—';x=Math.round(x*100)/100;const [a,b]=String(Math.abs(x)).split('.');const g=a.length>4?a.replace(/\B(?=(\d{3})+(?!\d))/g,' '):a;return (x<0?'−':'')+g+(b?'.'+b:'')};
 
@@ -449,7 +445,6 @@ function meters(){
 const pr=(el,on)=>el.setAttribute('aria-pressed',!!on);
 function ctl(){
   $('#ttl').innerHTML=T('សម្ពាធវត្ថុរាវ');$('#sub').innerHTML=T('រូបវិទ្យា ថ្នាក់ទី 7 · មន្ទីរពិសោធន៍');
-  pr($('#dk'),L.digits==='km');pr($('#dw'),L.digits!=='km');
   [['vj','jar','ធុងទឹក'],['vp','press','ម៉ាស៊ីនលើក'],['vl','life','ក្នុងជីវិត']].forEach(([id,v,t])=>{$('#'+id).innerHTML=T(t);pr($('#'+id),L.view===v)});
   $('#cj').hidden=L.view!=='jar';$('#cp').hidden=L.view!=='press';$('#cl').hidden=L.view!=='life';
   meters();
@@ -565,7 +560,6 @@ const go=(i,el)=>{if(!unlocked(i))return;L.step=i;if(i===3)L.rule=1;fresh=-1;upd
 const setView=v=>{L.view=v;HL='';if(TERM&&HLV[TERM]&&HLV[TERM]!==v)showTerm('')};
 
 /* ---------- events ---------- */
-$('#dk').onclick=()=>{L.digits='km';update()};$('#dw').onclick=()=>{L.digits='en';update()};
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)ch(()=>setView(b.dataset.v))});
 $('#jh').addEventListener('input',e=>ch(()=>J.h=Math.round(+e.target.value*10)/10));
 $('#jl').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)ch(()=>J.liq=b.dataset.l)});
@@ -603,7 +597,7 @@ $('#panel').addEventListener('click',e=>{
     else{F.sc=s.sc;if(s.lv)F.lv=s.lv;if(s.th)F.th=s.th}
     L.tried=1;update();scrollTo($('#lab'));return}
   if(d.next){L.q++;L.wr=[];L.ok=0;L.tried=0;if(L.q>=QS.length)L.done=1;update();scrollTo($('#panel'));return}
-  if(d.again){L=Object.assign(JSON.parse(JSON.stringify(L0)),{digits:L.digits,review:L.review});Object.assign(J,J0);Object.assign(P,P0);Object.assign(F,F0);PA=null;fresh=-1;update();scrollTo($('#panel'))}
+  if(d.again){L=Object.assign(JSON.parse(JSON.stringify(L0)),{review:L.review});Object.assign(J,J0);Object.assign(P,P0);Object.assign(F,F0);PA=null;fresh=-1;update();scrollTo($('#panel'))}
 });
 function showTerm(k){TERM=k;const b=BASICS.find(x=>x.k===k);const t=$('#term');
   if(!b){t.hidden=true;t.innerHTML='';}else{t.hidden=false;t.innerHTML=`${ICO[k]}<div><b>${T(b.n)} <span class="sym">${kd(b.sy)}</span></b>${T(b.t)}</div><button type="button" class="x" aria-label="Close">×</button>`}

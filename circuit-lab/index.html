@@ -20,9 +20,6 @@ header{background:var(--band);color:#fff;padding:12px 16px}
 .hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
 h1{font-size:clamp(22px,5.5vw,34px);line-height:1.35;margin:0;font-weight:700}
 .sub{font-size:14px;opacity:.9;margin:0}
-.dig{margin-inline-start:auto;display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:10px;padding:3px}
-.dig button{border:0;background:none;color:#fff;min-height:40px;min-width:52px;border-radius:8px;font-size:15px}
-.dig button[aria-pressed=true]{background:#fff;color:var(--band);font-weight:700}
 .wrap{max-width:1240px;margin:auto;padding:12px 12px 28px;display:grid;gap:14px}
 @media (min-width:880px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;padding:20px 16px 40px}.lab{position:sticky;top:12px}}
 @media (orientation:landscape) and (min-width:620px) and (max-width:879px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
@@ -167,7 +164,6 @@ mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decor
 <body>
 <header><div class="hd">
   <div><a class="home" href="../">← ទំព័រដើម</a><h1 id="ttl">សៀគ្វីអគ្គិសនីសាមញ្ញ</h1><p class="sub" id="sub">រូបវិទ្យា ថ្នាក់ទី៧ · មន្ទីរពិសោធន៍</p></div>
-  <div class="dig" role="group" aria-label="Digits"><button id="dk" type="button">១២៣</button><button id="dw" type="button">123</button></div>
 </div></header>
 
 <main class="wrap">
@@ -215,7 +211,7 @@ mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decor
       <li><b>Series and parallel:</b> the page uses ស៊េរី and ប៉ារ៉ាឡែល. The textbook may use other words.</li>
       <li><b>Current direction:</b> the yellow dots move from + to − (conventional current). Check this matches the textbook's diagrams.</li>
       <li><b>Symbols and formula:</b> U for voltage, I for current, R for resistance, K for the switch, and I = U ÷ R. Is the formula taught in grade 7, or only the idea that more cells give more current?</li>
-      <li><b>Numbers:</b> Khmer or Western digits (switch at the top), and whether decimals are written 1.5 or 1,5.</li>
+      <li><b>Numbers:</b> Khmer digits throughout, and whether decimals are written 1.5 or 1,5.</li>
       <li><b>Model:</b> each cell is 1.5 V, each bulb 3 Ω, and the battery and wires are ideal. Brightness grows with the power in each bulb and stops growing at 4 cells, so nothing burns out.</li>
       <li><b>Water analogy:</b> the first step compares current to water flowing in a pipe, voltage to a pump's push and resistance to a narrow pipe. Check that this matches how teachers explain it, and that the definitions fit grade 7.</li>
       <li><b>Real look and symbols:</b> the lab opens on a "real" view (wood board, AA cells, a lever switch, a dial ammeter, screw bulbs) and has a "circuit drawing" tab with symbols: long thin plate = +, short thick plate = −, a circle with × for a lamp, a circle with A for the ammeter. Check that the symbols match the textbook.</li>
@@ -236,7 +232,7 @@ const $=s=>document.querySelector(s);
 const RB=3,UC=1.5,KEY='circuitLab.v2',KM='០១២៣៤៥៦៧៨៩';
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const S={cells:1,bulbs:1,mode:'s',closed:false,out:[false,false,false]};
-const L0={step:0,pred:[null,null],tasks:[0,0,0,0],rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,digits:'km',review:0,view:'real'};
+const L0={step:0,pred:[null,null],tasks:[0,0,0,0],rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,review:0,view:'real'};
 let L=JSON.parse(JSON.stringify(L0));
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')Object.assign(L,v)}catch(e){}
 if(!['real','sym','house'].includes(L.view))L.view='real';
@@ -245,7 +241,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
 const GLOSS=[['ចរន្តអគ្គិសនី (ចរន្ត)','electric current, I','អំពែ, A'],['តង់ស្យុង','voltage, U','វ៉ុល, V'],['រេស៊ីស្តង់','resistance, R','អូម, Ω'],['ថ្មពិល','battery cell','1.5 V'],['អំពូល','bulb',''],['កុងតាក់ K','switch',''],['សៀគ្វីបិទ / សៀគ្វីបើក','closed circuit / open circuit',''],['ការតស៊េរី','series connection',''],['ការតប៉ារ៉ាឡែល','parallel connection',''],['អំពែម៉ែត្រ','ammeter',''],['ខ្សែផាស','live wire (red)',''],['ខ្សែណឺត','neutral wire (blue)',''],['ព្រីភ្លើង','socket',''],['កង្ហារ','fan','']];
 const TERMS=['ខ្សែផាស','ខ្សែណឺត','ព្រីភ្លើង','សៀគ្វីបិទ','សៀគ្វីបើក','អំពែម៉ែត្រ','រេស៊ីស្តង់','តង់ស្យុង','ប៉ារ៉ាឡែល','ស៊េរី','កុងតាក់','ថ្មពិល','ចរន្ត','អំពូល'];
 const RX=new RegExp(TERMS.join('|'),'g');
-const kd=s=>L.digits==='km'?String(s).replace(/[0-9]/g,d=>KM[d]):String(s);
+const kd=s=>String(s).replace(/[0-9]/g,d=>KM[d]);
 const T=s=>{s=kd(s);return L.review?s.replace(RX,'<mark>$&</mark>'):s};
 const fmt=x=>isFinite(x)?String(Math.round(x*100)/100):'—';
 
@@ -404,7 +400,6 @@ function ctl(m){
   $('#vU').textContent=kd(fmt(m.U)+' V');$('#vI').textContent=kd(fmt(m.I)+' A');$('#vR').textContent=kd(fmt(m.R)+(isFinite(m.R)?' Ω':''));
   $('#st').innerHTML=T(m.on?'សៀគ្វីបិទ · ចរន្តហូរ':(S.closed?'សៀគ្វីដាច់ · ចរន្តមិនហូរ':'សៀគ្វីបើក · ចរន្តមិនហូរ'));
   $('#st').classList.toggle('on',m.on);
-  $('#dk').setAttribute('aria-pressed',L.digits==='km');$('#dw').setAttribute('aria-pressed',L.digits!=='km');
   $('#sub').innerHTML=T('រូបវិទ្យា ថ្នាក់ទី 7 · មន្ទីរពិសោធន៍');
   $('#ttl').innerHTML=T('សៀគ្វីអគ្គិសនីសាមញ្ញ');
   const H=L.view==='house';$('#bui').hidden=H;$('#hui').hidden=!H;
@@ -490,7 +485,6 @@ $('#rs').onclick=()=>sim(()=>Object.assign(S,{cells:1,bulbs:1,mode:'s',closed:fa
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;L.view=b.dataset.v;HL='';update()});
 $('#hp').onclick=()=>{HS.mode='p';update()};$('#hsr').onclick=()=>{HS.mode='s';update()};
 const toLab=()=>{if(L.view==='house')L.view='real'};
-$('#dk').onclick=()=>{L.digits='km';update()};$('#dw').onclick=()=>{L.digits='en';update()};
 const act=t=>{const a=t.closest('[data-act]');if(!a)return;const q=a.dataset.act,k=+a.dataset.k;if(q==='hs'||q==='hl'||q==='fan'){if(q==='hs')HS.sw[k]^=1;else if(q==='hl')HS.out[k]^=1;else HS.fan^=1;return update()}if(q==='sw')sim(()=>S.closed=!S.closed);else{const k=+a.dataset.k;sim(()=>S.out[k]=!S.out[k])}};
 $('#sim').addEventListener('click',e=>act(e.target));
 $('#sim').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const k=e.target.closest('[data-act]');act(e.target);const sel=k&&(k.dataset.k===undefined?`[data-act=${k.dataset.act}]`:`[data-act=${k.dataset.act}][data-k="${k.dataset.k}"]`);sel&&$('#sim').querySelector(sel)?.focus()}});
@@ -504,7 +498,7 @@ $('#panel').addEventListener('click',e=>{
   if(d.a!==undefined){const a=+d.a,Q=QS[L.q];if(a===Q.a){L.ok=1;if(!L.wr.length)L.score++}else{L.wr.push(a);L.tried=0}return update()}
   if(d.try){toLab();Object.assign(S,QS[L.q].s,{out:[false,false,false]});L.tried=1;update();$('#lab').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});return}
   if(d.next){L.q++;L.wr=[];L.ok=0;L.tried=0;if(L.q>=QS.length)L.done=1;update();$('#panel').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});return}
-  if(d.again){L=Object.assign(JSON.parse(JSON.stringify(L0)),{digits:L.digits,review:L.review});Object.assign(S,{cells:1,bulbs:1,mode:'s',closed:false,out:[false,false,false]});fresh=-1;update();$('#panel').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}
+  if(d.again){L=Object.assign(JSON.parse(JSON.stringify(L0)),{review:L.review});Object.assign(S,{cells:1,bulbs:1,mode:'s',closed:false,out:[false,false,false]});fresh=-1;update();$('#panel').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}
 });
 function showTerm(k){TERM=k;const b=BASICS.find(x=>x.k===k);const t=$('#term');
   if(!b){t.hidden=true;t.innerHTML='';}else{t.hidden=false;t.innerHTML=`${ICO[k]}<div><b>${T(b.n)} <span class="sym">${kd(b.sy)}</span></b>${T(b.t)}</div><button type="button" class="x" aria-label="Close">×</button>`}
