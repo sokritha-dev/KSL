@@ -13,7 +13,8 @@ function hasGL() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
   catch (e) { return false; }
 }
-if (box && svg && hasGL()) { try { init(); } catch (e) { console.warn('3D village off:', e); box.classList.remove('gl'); } }
+const dbg = m => { if (window.KSLDBG) window.KSLDBG(m); };
+if (box && svg && hasGL()) { try { init(); dbg('GL ok'); } catch (e) { console.warn('3D village off:', e); dbg('INIT ' + e.message); box.classList.remove('gl'); document.querySelector('.gl3d')?.remove(); } } else dbg('no WebGL');
 
 function init() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
