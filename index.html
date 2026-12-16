@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>មន្ទីរពិសោធន៍វិទ្យាសាស្ត្រខ្មែរ · Khmer Science Lab</title>
 <meta name="description" content="មួយថ្ងៃនៅភូមិជនបទ៖ ចុចលើសកម្មភាពក្នុងរូប ដើម្បីចូលពិសោធន៍រូបវិទ្យាអន្តរកម្ម ជាភាសាខ្មែរ">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
@@ -102,6 +104,14 @@ background:rgba(255,255,255,.95);color:#14202b;border:2px solid #fff;font:700 14
 .scene-box.act-house .glow{opacity:.9}
 .scene-box.act-house .bulb{fill:#fff2a8}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene-box.act-water .jet{stroke-dasharray:none}}
+/* 3D village (village3d.js); the drawing stays underneath as the fallback */
+.gl3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.gl3d:active{cursor:grabbing}
+.scene-box.gl svg{visibility:hidden}
+.turn{display:none;position:absolute;left:10px;top:10px;z-index:2;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;pointer-events:none;transition:opacity .5s}
+.scene-box.gl .turn{display:block}
+.scene-box.gl.moved .turn{opacity:0}
+.scene-box.gl .hs{z-index:1}
 /* plain list of labs */
 main.list{max-width:1100px;margin:auto;padding:8px 16px 32px}
 main.list h2{font-size:20px;margin:8px 0 12px}
@@ -261,6 +271,7 @@ footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var
 <rect class="dusk" width="400" height="500" pointer-events="none"/>
 <g class="lit" pointer-events="none"><circle cx="247" cy="300" r="24" fill="url(#g-glow)"/><circle cx="323" cy="300" r="24" fill="url(#g-glow)"/><circle cx="304" cy="346" r="18" fill="url(#g-glow)"/><rect x="236" y="289" width="22" height="22" fill="#ffe27a"/><rect x="312" y="289" width="22" height="22" fill="#ffe27a"/><path d="M243.5 289v22M250.5 289v22M319.5 289v22M326.5 289v22" stroke="var(--wood)" stroke-width="1.4"/><circle cx="304" cy="344" r="3.6" fill="#fff2a8"/></g>
 </svg>
+<span class="turn" aria-hidden="true">អូសដើម្បីបង្វិលភូមិ · ចុចលើវត្ថុ ឬស្លាក</span>
 <a class="hs" href="pressure-lab/" data-i="0" style="--x:25%;--y:41.7%" aria-label="១ ធុងទឹក · សម្ពាធវត្ថុរាវ"><span class="n">១</span>ធុងទឹក</a>
 <a class="hs soon" href="#lab-force" data-i="1" style="--x:21%;--y:86.5%" aria-label="២ រទេះគោ · កម្លាំង និងចលនា · មកដល់ឆាប់ៗ"><span class="n">២</span>រទេះគោ</a>
 <a class="hs soon" href="#lab-lens" data-i="2" style="--x:79.5%;--y:84.3%" aria-label="៣ ដំណក់ទឹក · ចំណាំងបែរ និងកញ្ចក់ · មកដល់ឆាប់ៗ"><span class="n">៣</span>ដំណក់ទឹក</a>
@@ -339,7 +350,8 @@ footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var
     if(d.href){var a=document.createElement('a');a.className='go-btn';a.href=d.href;a.textContent='ចូលពិសោធន៍ →';go.appendChild(a)}
     else{var s=document.createElement('span');s.className='soon-tag';s.textContent='មកដល់ឆាប់ៗ';go.appendChild(s)}
     $('next').textContent=i<S.length-1?'បន្ទាប់ →':'ចាប់ផ្តើមម្តងទៀត';
-    box.className='scene-box act-'+d.act;
+    box.classList.remove('act-water','act-cart','act-drop','act-house');box.classList.add('act-'+d.act);
+    document.dispatchEvent(new CustomEvent('ksl-act',{detail:d.act}));
     hs.forEach(function(h,j){h.setAttribute('aria-current',j===i?'true':'false')});
     intro.hidden=true;card.hidden=false;document.body.classList.add('open');
     try{history.replaceState(null,'','#'+d.id)}catch(e){}
@@ -351,7 +363,7 @@ footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var
     }
   }
   function close(){
-    cur=-1;box.className='scene-box';card.hidden=true;intro.hidden=false;document.body.classList.remove('open');
+    cur=-1;box.classList.remove('act-water','act-cart','act-drop','act-house');document.dispatchEvent(new CustomEvent('ksl-act',{detail:null}));card.hidden=true;intro.hidden=false;document.body.classList.remove('open');
     hs.forEach(function(h){h.setAttribute('aria-current','false')});
     try{history.replaceState(null,'',location.pathname)}catch(e){}
     if(opener)opener.focus({preventScroll:true});
@@ -365,5 +377,6 @@ footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var
   S.forEach(function(d,i){if(d.id===m)open(i,false)});
 })();
 </script>
+<script type="module" src="village3d.js"></script>
 </body>
 </html>

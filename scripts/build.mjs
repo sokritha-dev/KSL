@@ -3,7 +3,7 @@
 import { cpSync, rmSync, mkdirSync } from 'node:fs';
 
 const out = 'public';
-const items = ['index.html', 'circuit-lab', 'pressure-lab'];
+const items = ['index.html', 'village3d.js', 'circuit-lab', 'pressure-lab'];
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
