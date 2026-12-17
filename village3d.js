@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { garageModel, vehicleModel } from './kit3d.js';
 
 const box = document.getElementById('box');
 const svg = document.getElementById('scene');
@@ -125,7 +126,7 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
   }));
   const plots = [];
   for (let c = 0; c < 4; c++) for (let r = 0; r < 3; r++) plots.push({ x: -13.5 + c * 8.6, z: -20 + r * 5.4, w: 8.2, d: 5, flooded: (c === 0 && r === 2) || (c === 3 && r === 0) });
-  plots.push({ x: -14.5, z: -1.5, w: 7, d: 5, flooded: false }, { x: 14.5, z: 10.5, w: 7, d: 5, flooded: true });
+  plots.push({ x: -23, z: -1.5, w: 7, d: 5, flooded: false }, { x: 14.5, z: 10.5, w: 7, d: 5, flooded: true });
   const tuftPos = [];
   plots.forEach(p => {
     const w = mesh(new THREE.PlaneGeometry(p.w - 0.5, p.d - 0.5), mats.paddyWater, p.x, 0.06, p.z, scene, false);
@@ -154,7 +155,7 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
     return g;
   }));
   const palms = [];
-  [[-17, -1, 9], [-12, -23, 8], [-3, -24.5, 9.5], [9, -23, 8.5], [17, -14, 9], [16.5, 3, 8], [-18, 9, 7.5], [12.5, -7, 7], [-9, -9, 6.5], [2, -10, 7.5],
+  [[-17, -4.5, 9], [-12, -23, 8], [-3, -24.5, 9.5], [9, -23, 8.5], [17, -14, 9], [16.5, 3, 8], [-18, 9, 7.5], [12.5, -7, 7], [-9, -9, 6.5], [2, -10, 7.5],
    [-24, -26, 7], [22, -27, 7.5], [27, -8, 8], [-27, 4, 8]].forEach(([x, z, h], i) => {
     const g = group(x, 0, z);
     mesh(new THREE.CylinderGeometry(0.16, 0.27, h, 6), mats.trunk, 0, h / 2, 0, g);
@@ -217,7 +218,7 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
   mesh(new THREE.TubeGeometry(wire1, 16, 0.025, 4), mats.wire, 0, 0, 0, scene, false);
   const wire2 = new THREE.QuadraticBezierCurve3(new THREE.Vector3(13.3, 7.4, 1.5), new THREE.Vector3(18, 6.2, -6), new THREE.Vector3(22, 7.6, -14));
   mesh(new THREE.TubeGeometry(wire2, 16, 0.025, 4), mats.wire, 0, 0, 0, scene, false);
-  [[3, 0.9, 1.4], [10.8, 0.7, -3.6], [-2.5, 0.8, -2]].forEach(([x, s, z]) => mesh(new THREE.IcosahedronGeometry(s, 0), mats.leaf, x, s * 0.7, z));
+  [[3, 0.9, 1.4], [10.8, 0.7, -3.6], [-9.6, 0.8, 2.6]].forEach(([x, s, z]) => mesh(new THREE.IcosahedronGeometry(s, 0), mats.leaf, x, s * 0.7, z));
 
   // ---------- ox cart ----------
   const cart = group(-7, 0, 5.6);
@@ -281,11 +282,19 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
     return g;
   });
 
+  // ---------- repair garage with a car on its hydraulic lift ----------
+  const garageG = group(-0.9, 0, -1.6);
+  garageG.scale.setScalar(0.8);
+  const garage = garageModel(garageG);
+  garage.ride.add(vehicleModel('c'));
+  let liftH = 0.35;
+
   // ---------- story spots ----------
   const spots = [
     { act: 'water', anchor: new THREE.Vector3(-6, 8.4, 0.5), focus: new THREE.Vector3(-5.4, 3.8, 0.8), dist: 21, pick: tower },
     { act: 'cart', anchor: new THREE.Vector3(0, 3.4, 0), focus: new THREE.Vector3(-4.4, 1.2, 5.6), dist: 19, pick: cart, follow: cart },
     { act: 'drop', anchor: new THREE.Vector3(4.25, 1.9, 10), focus: new THREE.Vector3(4.6, 0.4, 10.2), dist: 9, pick: dropG },
+    { act: 'garage', anchor: new THREE.Vector3(-0.9, 3.9, -1.2), focus: new THREE.Vector3(-0.7, 1.2, -1.0), dist: 10.5, pick: garageG, dir: new THREE.Vector3(0.18, 0.2, 1).normalize() },
     { act: 'house', anchor: new THREE.Vector3(6.5, 8.3, -1.2), focus: new THREE.Vector3(6.5, 4.2, -1.2), dist: 25, pick: house }
   ];
   const pickables = spots.map((s, i) => { s.pick.traverse(o => { o.userData.spot = i; }); return s.pick; });
@@ -299,7 +308,7 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
   };
   const cur = { sky: new THREE.Color(looks.day.sky), hemi: 1.2, sun: 2.4, sunCol: new THREE.Color(looks.day.sunCol), sunPos: new THREE.Vector3(...looks.day.sunPos), win: 0, bulb: 0, light: 0 };
   let act = null;
-  ['water', 'cart', 'drop', 'house'].forEach(a => { if (box.classList.contains('act-' + a)) act = a; });
+  ['water', 'cart', 'drop', 'garage', 'house'].forEach(a => { if (box.classList.contains('act-' + a)) act = a; });
   function lookTarget() { return act === 'house' ? (darkQ.matches ? looks.night : looks.dusk) : (darkQ.matches ? looks.night : looks.day); }
   function applyLook(k) {
     const t = lookTarget(), c2 = new THREE.Color();
@@ -316,8 +325,8 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
   function flyTo(i) {
     const s = i == null ? null : spots[i];
     const target = s ? s.focus.clone() : HOME.target.clone();
-    const dir = camera.position.clone().sub(controls.target).normalize();
-    if (dir.y < 0.45) { dir.y = 0.45; dir.normalize(); }
+    const dir = s && s.dir ? s.dir.clone() : camera.position.clone().sub(controls.target).normalize();
+    if (!(s && s.dir) && dir.y < 0.45) { dir.y = 0.45; dir.normalize(); }
     const offset = s ? dir.multiplyScalar(s.dist) : HOME.pos.clone().sub(HOME.target);
     fly = { target, pos: target.clone().add(offset), offset, follow: !!(s && s.follow) };
   }
@@ -328,7 +337,7 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
     flyTo(i < 0 ? null : i);
     kick();
   });
-  if (act) { const i = spots.findIndex(s => s.act === act); const s = spots[i]; controls.target.copy(s.focus); camera.position.copy(s.focus.clone().add(HOME.pos.clone().sub(HOME.target).normalize().multiplyScalar(s.dist))); }
+  if (act) { const i = spots.findIndex(s => s.act === act); const s = spots[i]; controls.target.copy(s.focus); camera.position.copy(s.focus.clone().add((s.dir || HOME.pos.clone().sub(HOME.target).normalize()).clone().multiplyScalar(s.dist))); }
 
   // ---------- tap an object to open its story ----------
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -394,6 +403,10 @@ transformed.z += cos(uTime * 1.1 + ph) * 0.06 * max(position.y, 0.0);`);
     wheels.forEach(w => { w.rotation.z = wheelAng; });
     const walking = Math.abs(cartX - before) > 0.0005;
     oxLegs.forEach(o => { o.leg.rotation.z = walking ? Math.sin(t * 7 + o.ph) * 0.35 : o.leg.rotation.z * 0.8; });
+    // garage story: a few pushes on the hand pump lift the car
+    const up = act === 'garage' ? (still ? 1.1 : 0.75 + Math.sin(t * 0.7) * 0.45) : 0.35;
+    liftH += (up - liftH) * Math.min(1, dt * 2);
+    garage.setLift(liftH, act === 'garage' && !still ? Math.abs(Math.sin(t * 4)) : 0);
     // drop story: the drop grows like a magnifier
     const ds = act === 'drop' ? 2.1 + (still ? 0 : Math.sin(t * 2) * 0.12) : 1;
     dropG.scale.setScalar(dropG.scale.x + (ds - dropG.scale.x) * Math.min(1, dt * 4));

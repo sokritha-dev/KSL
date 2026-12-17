@@ -104,6 +104,10 @@ background:rgba(255,255,255,.95);color:#14202b;border:2px solid #fff;font:700 14
 .scene-box.act-house .win{fill:#ffe27a}
 .scene-box.act-house .glow{opacity:.9}
 .scene-box.act-house .bulb{fill:#fff2a8}
+.lift,.ram{transform-box:fill-box;transition:transform .8s ease}
+.ram{transform-origin:50% 100%}
+.scene-box.act-garage .lift{transform:translateY(-12px)}
+.scene-box.act-garage .ram{transform:scaleY(2.1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene-box.act-water .jet{stroke-dasharray:none}}
 /* 3D village (village3d.js); the drawing stays underneath as the fallback */
 .gl3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
@@ -192,6 +196,22 @@ footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var
 <g stroke="var(--wood)" stroke-linecap="round" fill="none"><path d="M386 364V232" stroke-width="4"/><path d="M376 240H396" stroke-width="3"/></g>
 <path d="M378 240Q364 264 347 285M394 240Q399 246 402 244" stroke="#3b3b3b" stroke-width="1.2" fill="none"/>
 
+<!-- roadside repair garage with a car on its lift -->
+<g id="garage">
+  <path d="M22 372H146V364H22Z" fill="#a9a9a2"/>
+  <path d="M26 312V366M142 312V366" stroke="#55606b" stroke-width="4"/>
+  <rect x="28" y="314" width="112" height="50" fill="var(--wood2)" opacity=".85"/>
+  <path d="M28 326H140M28 338H140M28 350H140" stroke="var(--wood)" stroke-width="1" opacity=".5"/>
+  <path d="M16 314L84 300L152 314Z" fill="#8fa3b0"/><path d="M16 314H152" stroke="#6e8290" stroke-width="3"/>
+  <rect x="58" y="292" width="52" height="11" rx="2" fill="#d9822b"/><path d="M72 298h24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <g class="lift"><rect x="44" y="349" width="70" height="4" fill="#f2b632"/>
+    <path d="M50 349v-10q2-6 10-7h12l8-8h20l8 8q8 1 8 7v10z" fill="#f4f1e8"/><path d="M75 331l6-6h17l6 6z" fill="#9fd0f0"/>
+    <circle cx="60" cy="349" r="6" fill="#222"/><circle cx="100" cy="349" r="6" fill="#222"/></g>
+  <rect class="ram" x="76" y="353" width="6" height="11" fill="#c0c7cf"/>
+  <rect x="124" y="344" width="7" height="20" rx="1.5" fill="#8fa3b0"/><path d="M127.5 344v-10M121 334h13" stroke="#222" stroke-width="2"/>
+  <path d="M127 364H82" stroke="#d9a520" stroke-width="2"/>
+</g>
+
 <!-- water tower, pipe, tap and jar -->
 <g stroke="var(--wood)" stroke-linecap="round" fill="none"><path d="M170 362L176 262M206 362L200 262" stroke-width="4"/><path d="M172 334L204 300M204 334L172 300" stroke-width="2.2"/></g>
 <rect x="164" y="226" width="48" height="38" rx="7" fill="var(--tank)"/>
@@ -273,10 +293,11 @@ footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var
 <g class="lit" pointer-events="none"><circle cx="247" cy="300" r="24" fill="url(#g-glow)"/><circle cx="323" cy="300" r="24" fill="url(#g-glow)"/><circle cx="304" cy="346" r="18" fill="url(#g-glow)"/><rect x="236" y="289" width="22" height="22" fill="#ffe27a"/><rect x="312" y="289" width="22" height="22" fill="#ffe27a"/><path d="M243.5 289v22M250.5 289v22M319.5 289v22M326.5 289v22" stroke="var(--wood)" stroke-width="1.4"/><circle cx="304" cy="344" r="3.6" fill="#fff2a8"/></g>
 </svg>
 <span class="turn" aria-hidden="true">អូសដើម្បីបង្វិលភូមិ · ចុចលើវត្ថុ ឬស្លាក</span>
-<a class="hs" href="pressure-lab/" data-i="0" style="--x:25%;--y:41.7%" aria-label="១ ធុងទឹក · សម្ពាធវត្ថុរាវ"><span class="n">១</span>ធុងទឹក</a>
+<a class="hs" href="pressure-lab/#tank" data-i="0" style="--x:25%;--y:41.7%" aria-label="១ ធុងទឹក · សម្ពាធវត្ថុរាវ"><span class="n">១</span>ធុងទឹក</a>
 <a class="hs soon" href="#lab-force" data-i="1" style="--x:21%;--y:86.5%" aria-label="២ រទេះគោ · កម្លាំង និងចលនា · មកដល់ឆាប់ៗ"><span class="n">២</span>រទេះគោ</a>
 <a class="hs soon" href="#lab-lens" data-i="2" style="--x:79.5%;--y:84.3%" aria-label="៣ ដំណក់ទឹក · ចំណាំងបែរ និងកញ្ចក់ · មកដល់ឆាប់ៗ"><span class="n">៣</span>ដំណក់ទឹក</a>
-<a class="hs" href="circuit-lab/" data-i="3" style="--x:71.25%;--y:34.8%" aria-label="៤ ភ្លើងផ្ទះ · សៀគ្វីអគ្គិសនីសាមញ្ញ"><span class="n">៤</span>ភ្លើងផ្ទះ</a>
+<a class="hs" href="pressure-lab/#lift" data-i="3" style="--x:19%;--y:61%" aria-label="៤ ហាងជួសជុល · ម៉ាស៊ីនលើកឡាន"><span class="n">៤</span>ហាងជួសជុល</a>
+<a class="hs" href="circuit-lab/" data-i="4" style="--x:71.25%;--y:34.8%" aria-label="៥ ភ្លើងផ្ទះ · សៀគ្វីអគ្គិសនីសាមញ្ញ"><span class="n">៥</span>ភ្លើងផ្ទះ</a>
 </div>
 <p class="hint"><span>ចុចលើស្លាកលេខ ១ ដល់ ៤ ដើម្បីដើរតាមរឿង</span><button class="start" id="start" type="button">ចាប់ផ្តើមរឿង</button></p>
 </div>
@@ -303,7 +324,7 @@ footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var
   <div class="grid">
     <a class="card" href="pressure-lab/" id="lab-pressure">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4c4 6 8 10.5 8 15a8 8 0 0 1-16 0c0-4.5 4-9 8-15z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg></span>
-      <span><h3>សម្ពាធវត្ថុរាវ</h3><p>រូបវិទ្យា ថ្នាក់ទី៧ · ធុងទឹក ម៉ាស៊ីនលើកឡាន និងជីវិតប្រចាំថ្ងៃ</p><p class="v">នៅក្នុងភូមិ៖ ធុងទឹកលើជើងខ្ពស់</p><span class="go">ចូលពិសោធន៍ →</span></span>
+      <span><h3>សម្ពាធវត្ថុរាវ</h3><p>រូបវិទ្យា ថ្នាក់ទី៧ · ធុងទឹក ម៉ាស៊ីនលើកឡាន និងជីវិតប្រចាំថ្ងៃ</p><p class="v">នៅក្នុងភូមិ៖ ធុងទឹកលើជើងខ្ពស់ និងហាងជួសជុលឡាន</p><span class="go">ចូលពិសោធន៍ →</span></span>
     </a>
     <div class="card soon" id="lab-force">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14M15 16l6 6-6 6"/><rect x="5" y="6" width="10" height="10" rx="2"/></svg></span>
@@ -324,16 +345,19 @@ footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var
 <script>
 (function(){
   var S=[
-    {id:'water',act:'water',k:'ព្រឹក · ១ / ៤',t:'ធុងទឹកលើជើងខ្ពស់',
+    {id:'water',act:'water',k:'ព្រឹក · ១ / ៥',t:'ធុងទឹកលើជើងខ្ពស់',
      s:'ពេលព្រឹក ក្មេងៗបើកក្បាលរ៉ូប៊ីណេ ដាក់ទឹកឲ្យពេញពាង។ ធុងទឹកនៅលើជើងខ្ពស់ ធ្វើឲ្យទឹកហូរចេញខ្លាំង។ បើធុងទាបជាងនេះ ទឹកនឹងហូរខ្សោយជាង។ ហេតុអ្វី?',
-     lab:'សម្ពាធវត្ថុរាវ',g:'ថ្នាក់ទី៧',href:'pressure-lab/'},
-    {id:'cart',act:'cart',k:'ថ្ងៃត្រង់ · ២ / ៤',t:'រទេះគោដឹកស្រូវ',
+     lab:'សម្ពាធវត្ថុរាវ',g:'ថ្នាក់ទី៧',href:'pressure-lab/#tank'},
+    {id:'cart',act:'cart',k:'ថ្ងៃត្រង់ · ២ / ៥',t:'រទេះគោដឹកស្រូវ',
      s:'ថ្ងៃត្រង់ កសិករបររទេះគោដឹកស្រូវពីស្រែមកផ្ទះ។ ពេលរទេះផ្ទុកធ្ងន់ គោត្រូវទាញខ្លាំងជាងមុន ទើបរទេះចាប់ផ្តើមរំកិល។ ហេតុអ្វី?',
      lab:'កម្លាំង និងចលនា',g:'ថ្នាក់ទី៨',href:''},
-    {id:'drop',act:'drop',k:'រសៀល · ៣ / ៤',t:'ដំណក់ទឹកលើស្លឹកឈូក',
+    {id:'drop',act:'drop',k:'រសៀល · ៣ / ៥',t:'ដំណក់ទឹកលើស្លឹកឈូក',
      s:'ក្រោយភ្លៀងពេលរសៀល មានដំណក់ទឹកតូចៗនៅលើស្លឹកឈូក។ មើលតាមដំណក់ទឹក សរសៃស្លឹកមើលទៅធំជាងមុន។ ហេតុអ្វី?',
      lab:'ចំណាំងបែរ និងកញ្ចក់',g:'ថ្នាក់ទី៩',href:''},
-    {id:'house',act:'house',k:'ល្ងាច · ៤ / ៤',t:'ភ្លើងក្នុងផ្ទះ',
+    {id:'garage',act:'garage',k:'រសៀលល្ងាច · ៤ / ៥',t:'ហាងជួសជុលឡាននៅមាត់ផ្លូវ',
+     s:'រសៀលល្ងាច ជាងជួសជុលលើកឡានមួយឡើងខ្ពស់ ដើម្បីមើលក្រោមឡាន។ គាត់គ្រាន់តែរុញដៃចុះតិចៗលើស្នប់តូចមួយ ប៉ុន្តែឡានធ្ងន់ជាងគាត់ជាង ១០ ដង។ ហេតុអ្វី?',
+     lab:'សម្ពាធវត្ថុរាវ · ម៉ាស៊ីនលើក',g:'ថ្នាក់ទី៧',href:'pressure-lab/#lift'},
+    {id:'house',act:'house',k:'ល្ងាច · ៥ / ៥',t:'ភ្លើងក្នុងផ្ទះ',
      s:'ពេលល្ងាច គ្រួសារបើកភ្លើងក្នុងផ្ទះ។ អំពូលនីមួយៗមានកុងតាក់រៀងខ្លួន ហើយបើអំពូលមួយខូច អំពូលផ្សេងទៀតនៅតែភ្លឺ។ ហេតុអ្វី?',
      lab:'សៀគ្វីអគ្គិសនីសាមញ្ញ',g:'ថ្នាក់ទី៧',href:'circuit-lab/'}
   ];
@@ -351,7 +375,7 @@ footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var
     if(d.href){var a=document.createElement('a');a.className='go-btn';a.href=d.href;a.textContent='ចូលពិសោធន៍ →';go.appendChild(a)}
     else{var s=document.createElement('span');s.className='soon-tag';s.textContent='មកដល់ឆាប់ៗ';go.appendChild(s)}
     $('next').textContent=i<S.length-1?'បន្ទាប់ →':'ចាប់ផ្តើមម្តងទៀត';
-    box.classList.remove('act-water','act-cart','act-drop','act-house');box.classList.add('act-'+d.act);
+    box.classList.remove('act-water','act-cart','act-drop','act-garage','act-house');box.classList.add('act-'+d.act);
     document.dispatchEvent(new CustomEvent('ksl-act',{detail:d.act}));
     hs.forEach(function(h,j){h.setAttribute('aria-current',j===i?'true':'false')});
     intro.hidden=true;card.hidden=false;document.body.classList.add('open');
@@ -364,7 +388,7 @@ footer{max-width:1100px;margin:auto;padding:0 16px 32px;font-size:13px;color:var
     }
   }
   function close(){
-    cur=-1;box.classList.remove('act-water','act-cart','act-drop','act-house');document.dispatchEvent(new CustomEvent('ksl-act',{detail:null}));card.hidden=true;intro.hidden=false;document.body.classList.remove('open');
+    cur=-1;box.classList.remove('act-water','act-cart','act-drop','act-garage','act-house');document.dispatchEvent(new CustomEvent('ksl-act',{detail:null}));card.hidden=true;intro.hidden=false;document.body.classList.remove('open');
     hs.forEach(function(h){h.setAttribute('aria-current','false')});
     try{history.replaceState(null,'',location.pathname)}catch(e){}
     if(opener)opener.focus({preventScroll:true});

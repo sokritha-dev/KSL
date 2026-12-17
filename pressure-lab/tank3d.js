@@ -3,7 +3,7 @@
 // liquid, gauge mouth direction, the three holes, pressure arrows).
 // Physics as in the 2D view: p = d × h; a jet from a hole at depth h leaves at
 // v = √(2gh) and lands 2√(h × H) away, H = height of the hole above the ground.
-import { THREE, hasGL, makeStage, backdrop, arrowGeo, connect, ready, kd } from '../kit3d.js';
+import { THREE, hasGL, makeStage, backdrop, arrowGeo, connect, ready, kd, garageModel, vehicleModel } from '../kit3d.js';
 
 const host = document.getElementById('s3d');
 const lab = document.getElementById('lab');
@@ -16,11 +16,14 @@ function init() {
   const LIQ = { o: 0xf0cf5a, w: 0x4aa3ff, s: 0x2b8aa6 };
   const HOLES = [0.2, 0.5, 0.8];
   const G = 10; // m/s², as in the lessons (1 kg weighs 10 N)
+  const GX = 40; // the repair garage stands further down the road
   const LEG = 4, R = 0.8, TH = 1.15, Y0 = LEG + 0.08, YS = Y0 + 1.0; // tank bottom, water surface
   const VIEWS = {
     tank: { pos: new THREE.Vector3(1.9, 5.85, 4.9), target: new THREE.Vector3(-0.1, 4.6, 0.3) },
-    jets: { pos: new THREE.Vector3(-4.8, 6.4, 10.4), target: new THREE.Vector3(1.2, 3.0, 1.3) }
+    jets: { pos: new THREE.Vector3(-4.8, 6.4, 10.4), target: new THREE.Vector3(1.2, 3.0, 1.3) },
+    lift: { pos: new THREE.Vector3(GX + 3.2, 3.4, 9.6), target: new THREE.Vector3(GX + 1.0, 1.35, 0.3) }
   };
+  const SHADE = { tank: new THREE.Vector3(0, 0, 1.5), lift: new THREE.Vector3(GX, 0, 0) };
   const st = makeStage(host, {
     home: VIEWS.tank, look: 'day', shadowBox: 9, shadowCenter: new THREE.Vector3(0, 0, 1.5),
     limits: { minDistance: 3.2, maxDistance: 22, maxPolarAngle: 1.5 }
@@ -33,6 +36,8 @@ function init() {
     bushes: [[2.6, -1.6, 0.8], [-2.8, 2.6, 0.7], [4.4, 7.6, 0.9]],
     road: [0, 10]
   });
+  backdrop(st, { hills: [], clouds: [], paddies: [[GX - 6, -9, 7, 5, 1], [GX + 2, -9, 7, 5, 0], [GX + 10, -8, 6, 5, 0]],
+    palms: [[GX - 6, -4.5, 8], [GX + 6, -4, 7.5], [GX - 9, 2, 7], [GX + 9.5, 3, 8], [GX + 3, -12, 8.5]], bushes: [[GX - 4.6, 2.8, 0.8], [GX + 4.8, 3.2, 0.7]], road: [GX, 6.2] });
   // the family's stilt house in the distance
   const far = group(9.5, 0, -6);
   [-1.8, 0, 1.8].forEach(x => [-1.1, 1.1].forEach(z => mesh(new THREE.CylinderGeometry(0.1, 0.12, 1.8, 6), mats.wood, x, 0.9, z, far)));
@@ -168,12 +173,56 @@ function init() {
     [-0.4, 0, 0.4].forEach(x => { const len = 0.07 + 0.38 * d / 12000; const a = mesh(arrowGeo(len, 0.016), arrowMat, x, Y0 + 0.02 + len, 0.1, arrows, false); a.rotation.z = Math.PI; });
   }
 
+  // ---------- the village repair garage: hydraulic car lift (the lab's “ម៉ាស៊ីនលើក” view) ----------
+  const garageG = group(GX, 0, -0.4);
+  const gar = garageModel(garageG);
+  const cars = { m: vehicleModel('m'), c: vehicleModel('c'), t: vehicleModel('t') };
+  Object.values(cars).forEach(v => { v.visible = false; gar.ride.add(v); });
+  const fMat = new THREE.MeshStandardMaterial({ color: 0xd32f2f, emissive: 0x5a0000, roughness: 0.5 });
+  const f1A = mesh(arrowGeo(0.5, 0.03), fMat, 0, 0, 0, gar.pump, false); f1A.rotation.z = Math.PI;
+  const f2A = mesh(arrowGeo(0.5, 0.045), fMat, 0, 0, 0, gar.big, false);
+  const handleMat = gar.plunger.children[2].material;
+  const F1L = label('p'); F1L.obj = gar.plunger; F1L.at.set(0.3, 0.75, 0);
+  const pPL = label('rng c'); pPL.obj = garageG; pPL.at.copy(gar.pipe.getPointAt(0.3)).add(new THREE.Vector3(0, 0.2, 0));
+  const F2L = label('p r'); F2L.obj = gar.big;
+  const WL = label('bi c'); WL.obj = gar.lift;
+  const upL = label('h'); upL.obj = gar.lift; upL.at.set(-1.2, 0.1, 1.0);
+  let carKey = '', f1Len = -1, f2Len = -1;
+  function applyLift(s) {
+    const P = s.P, m = s.pm;
+    gar.setPump(Math.sqrt(m.s1 / Math.PI)); gar.setBig(Math.sqrt(m.s2 / Math.PI));
+    if (carKey !== P.load) { carKey = P.load; Object.entries(cars).forEach(([k, v]) => { v.visible = k === P.load; }); }
+    const h = 0.8 + P.lift / 100; // the lift rises up to 20 cm, true to scale
+    gar.setLift(h, s.pk || 0);
+    const l1 = 0.15 + 0.55 * Math.min(1, P.F / 1000);
+    if (l1 !== f1Len) { f1Len = l1; f1A.geometry.dispose(); f1A.geometry = arrowGeo(l1, 0.03); }
+    f1A.visible = P.F > 0; f1A.position.set(0, gar.plunger.position.y + 0.8 + l1, 0);
+    const l2 = 0.12 + 0.3 * Math.min(1, Math.log10(1 + m.F2 / 1000) / Math.log10(51));
+    if (l2 !== f2Len) { f2Len = l2; f2A.geometry.dispose(); f2A.geometry = arrowGeo(l2, 0.045); }
+    f2A.position.set(Math.sqrt(m.s2 / Math.PI) + 0.12, Math.max(0.02, h - l2 - 0.02), 0);
+    F1L.text('F₁ = ' + kd(group3(P.F)) + ' N');
+    pPL.text('p = ' + kd(group3(m.p)) + ' Pa');
+    F2L.at.set(-Math.sqrt(m.s2 / Math.PI) - 0.1, h * 0.45, 0.3); F2L.text('F₂ = ' + kd(group3(m.F2)) + ' N');
+    WL.at.set(0, 0.2 + (P.load === 't' ? 2.35 : P.load === 'c' ? 1.75 : 1.2), 0); WL.text('W = ' + kd(group3(m.W)) + ' N');
+    upL.show(P.lift > 0).text('↑ ' + kd(fmt(P.lift)) + ' cm');
+  }
+
   // ---------- state from the lab page ----------
   let S = null, fly = null, userMoved = false;
   st.controls.addEventListener('start', () => { fly = null; userMoved = true; });
   function flyTo(name) { if (userMoved) return; fly = VIEWS[name]; st.kick(); }
+  let view = '';
+  function snap(name) { const v = VIEWS[name]; st.camera.position.copy(v.pos); st.controls.target.copy(v.target); st.controls.update(); fly = null; userMoved = false; }
   function apply(s) {
     const prev = S; S = s;
+    if (s.view !== view) {
+      view = s.view;
+      const lift = view === 'press';
+      st.sun.target.position.copy(lift ? SHADE.lift : SHADE.tank);
+      if (lift) snap('lift'); else snap(s.J.holes ? 'jets' : 'tank');
+      host.setAttribute('aria-label', lift ? 'The village repair garage with its hydraulic car lift, in 3D' : 'The village water tank in 3D');
+    }
+    if (s.P) applyLift(s);
     const J = s.J, d = s.d;
     liqMat.color.setHex(LIQ[J.liq]); jetMat.color.setHex(LIQ[J.liq]);
     // probe at depth h, its mouth turned down, sideways or up
@@ -190,7 +239,7 @@ function init() {
     inflow.visible = ripple.visible = !!J.holes;
     arrows.visible = !!J.arrows;
     if (J.arrows && (!prev || prev.J.arrows !== J.arrows || prev.d !== d)) buildArrows(d);
-    if (!prev || prev.J.holes !== J.holes) flyTo(J.holes ? 'jets' : 'tank');
+    if (prev && prev.J.holes !== J.holes && view === 'jar') flyTo(J.holes ? 'jets' : 'tank');
     st.kick();
   }
 
@@ -219,6 +268,8 @@ function init() {
     rimMat.emissive.setHex(S.HL === 'p' ? 0xffb300 : 0); rimMat.emissiveIntensity = pulse * 3;
     rulerMat.emissive.setHex(S.HL === 'h' ? 0xffb300 : 0); rulerMat.emissiveIntensity = pulse;
     liqMat.emissive.setHex(S.HL === 'd' ? 0x3a6dff : 0); liqMat.emissiveIntensity = pulse;
+    gar.oilMat.emissive.setHex(S.HL === 'P' || (S.HL === 'p' && view === 'press') ? 0xffb300 : 0); gar.oilMat.emissiveIntensity = pulse * 2;
+    handleMat.emissive && handleMat.emissive.setHex(S.HL === 'F' ? 0xffb300 : 0); handleMat.emissiveIntensity = pulse * 3;
     if (fly) {
       const k = still ? 1 : Math.min(1, dt * 2.2);
       st.controls.target.lerp(fly.target, k); st.camera.position.lerp(fly.pos, k);
@@ -227,7 +278,7 @@ function init() {
   });
 
   connect(apply);
-  const back = () => { userMoved = false; flyTo(S && S.J.holes ? 'jets' : 'tank'); };
+  const back = () => { userMoved = false; flyTo(view === 'press' ? 'lift' : S && S.J.holes ? 'jets' : 'tank'); };
   document.getElementById('s3r')?.addEventListener('click', back);
   document.getElementById('jr')?.addEventListener('click', () => setTimeout(back));
 }

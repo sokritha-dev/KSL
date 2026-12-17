@@ -282,6 +282,8 @@ const L0={step:0,pred:[null,null],tasks:[0,0,0,0,0],seen:{o:0,s:0},pushOK:0,rule
 let L=JSON.parse(JSON.stringify(L0));
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')Object.assign(L,v)}catch(e){}
 if(!['jar','press','life'].includes(L.view))L.view='jar';
+// links from the village: #tank opens the water tank, #lift the garage's car lift
+if(location.hash==='#lift')L.view='press';else if(location.hash==='#tank')L.view='jar';
 if(!Array.isArray(L.tasks)||L.tasks.length!==5)L.tasks=[0,0,0,0,0];
 if(!L.seen||typeof L.seen!=='object')L.seen={o:0,s:0};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
@@ -350,7 +352,8 @@ function draw(){
   pub();
 }
 // the 3D tank (tank3d.js) follows the same state as the 2D drawing
-const pub=()=>{const s={view:L.view,J:{...J},d:LIQ[J.liq].d,HL};window.__labState=s;document.dispatchEvent(new CustomEvent('lab-state',{detail:s}))};
+const pub=()=>{let lift=P.lift,pk=0;if(PA){const a=Math.min(1,(performance.now()-PA.t0)/AT);pk=Math.abs(Math.sin(PUMPS*Math.PI*a));lift=PA.from+(PA.to-PA.from)*a}
+  const s={view:L.view,J:{...J},d:LIQ[J.liq].d,P:{...P,lift},pk,pm:press(),HL};window.__labState=s;document.dispatchEvent(new CustomEvent('lab-state',{detail:s}))};
 function arrowH(x1,y,x2){return `<path class="parr" d="M${x1.toFixed(1)} ${y}H${x2.toFixed(1)}" marker-end="url(#ah)"/>`}
 function drawJar(){
   const m=jar(),c=LIQ[J.liq].c,top=36,bot=136,xl=50,xr=120,yp=top+100*J.h;
@@ -479,11 +482,13 @@ const pr=(el,on)=>el.setAttribute('aria-pressed',!!on);
 function ctl(){
   $('#ttl').innerHTML=T('សម្ពាធវត្ថុរាវ');$('#sub').innerHTML=T('រូបវិទ្យា ថ្នាក់ទី 7 · មន្ទីរពិសោធន៍');
   [['vj','jar','ធុងទឹក'],['vp','press','ម៉ាស៊ីនលើក'],['vl','life','ក្នុងជីវិត']].forEach(([id,v,t])=>{$('#'+id).innerHTML=T(t);pr($('#'+id),L.view===v)});
-  $('#sk').innerHTML=T('ព្រឹក · 1 / 4');
-  $('#stx').innerHTML=T('ព្រឹកនេះ ក្មេងៗឡើងមើលធុងទឹកលើជើងខ្ពស់នៅក្នុងភូមិ។ តោះដាក់ឧបករណ៍វាស់សម្ពាធចូលក្នុងធុង ហើយបើករន្ធ 3 ដើម្បីដឹងថា ហេតុអ្វីទឹកហូរខ្លាំងពេលធុងនៅខ្ពស់។');
+  const G=L.view==='press';
+  $('#sk').innerHTML=T(G?'រសៀលល្ងាច · 4 / 5':'ព្រឹក · 1 / 5');
+  $('#stx').innerHTML=T(G?'នៅហាងជួសជុលមាត់ផ្លូវ ជាងលើកឡានឡើងដោយរុញស្នប់តូចមួយចុះតិចៗ។ សាកមើលថា ហេតុអ្វីកម្លាំងដៃតិចអាចលើកឡានធ្ងន់បាន ហើយគេប្រើទំហំពីស្តុងប៉ុណ្ណា។':'ព្រឹកនេះ ក្មេងៗឡើងមើលធុងទឹកលើជើងខ្ពស់នៅក្នុងភូមិ។ តោះដាក់ឧបករណ៍វាស់សម្ពាធចូលក្នុងធុង ហើយបើករន្ធ 3 ដើម្បីដឹងថា ហេតុអ្វីទឹកហូរខ្លាំងពេលធុងនៅខ្ពស់។');
+  $('#sback').href=G?'../#garage':'../#water';
   $('#sback').innerHTML=T('← ត្រឡប់ទៅភូមិ');
-  const a3=L.view==='jar';$('#lab').classList.toggle('v3a',a3);$('#lab').classList.toggle('v3',a3&&!L.d2);
-  $('#dd').innerHTML=T(L.d2?'មើលធុងទឹកជា':'មើលជាគំនូស')+(L.d2?' 3D':' 2D');$('#drag').innerHTML=L.d2?'':T('អូសរូបដើម្បីបង្វិល · ច្បិចដើម្បីពង្រីក');
+  const a3=L.view==='jar'||L.view==='press';$('#lab').classList.toggle('v3a',a3);$('#lab').classList.toggle('v3',a3&&!L.d2);
+  $('#dd').innerHTML=T(L.d2?'មើលជា':'មើលជាគំនូស')+(L.d2?' 3D':' 2D');$('#drag').innerHTML=L.d2?'':T('អូសរូបដើម្បីបង្វិល · ច្បិចដើម្បីពង្រីក');
   $('#cj').hidden=L.view!=='jar';$('#cp').hidden=L.view!=='press';$('#cl').hidden=L.view!=='life';
   meters();
   const st=$('#st');st.className='chip';

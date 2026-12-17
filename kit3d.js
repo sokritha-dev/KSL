@@ -183,7 +183,7 @@ export function makeStage(host, opt = {}) {
   function setLook(name) { look = LOOKS[name] || LOOKS.day; kick(); }
   function reset() { moved = false; homeAt(camera.position); controls.target.copy(home.target); controls.update(); kick(); }
 
-  const stage = { homeAt, fit, scene, camera, controls, renderer, canvas, host, mats, mesh, group, label, pick, kick, resize, setLook, reset, still, small, onFrame: f => frames.push(f), step };
+  const stage = { homeAt, fit, sun, scene, camera, controls, renderer, canvas, host, mats, mesh, group, label, pick, kick, resize, setLook, reset, still, small, onFrame: f => frames.push(f), step };
   window.__ksl3d = stage; // handy when checking the scene from the console
   resize();
   return stage;
@@ -297,3 +297,112 @@ export const act = detail => document.dispatchEvent(new CustomEvent('lab-act', {
 export const ready = () => document.dispatchEvent(new CustomEvent('lab3d-ready'));
 export const KM = '០១២៣៤៥៦៧៨៩';
 export const kd = s => String(s).replace(/[0-9]/g, d => KM[d]);
+
+// ---------- the village repair garage with its hydraulic car lift ----------
+// Used by the home page (as a story spot) and by the pressure lab (car lift view).
+// Local frame: floor centre at the origin, open front facing +z.
+// The big lift cylinder is under the platform at x = 0; the hand pump stands at the front right.
+export function garageModel(parent, o = {}) {
+  const M = (color, x = {}) => new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.85, ...x });
+  const mat = {
+    slab: M(0x9a9a94), tin: M(0x8fa3b0, { metalness: 0.3, roughness: 0.5 }), tinDark: M(0x6e8290, { metalness: 0.3 }),
+    post: M(0x55606b, { metalness: 0.4, roughness: 0.5 }), plank: M(0xa46c3c), plankDark: M(0x6e4a2c),
+    steel: M(0xc0c7cf, { metalness: 0.6, roughness: 0.35 }), yellow: M(0xf2b632, { roughness: 0.6 }), oil: M(0xd9a520, { roughness: 0.3, transparent: true, opacity: 0.85 }),
+    red: M(0xd24b3e), black: M(0x222222), tire: M(0x2a2a2a), drum: M(0x2f6fd1), sign: M(0xd9822b)
+  };
+  const mesh = (geo, m, x, y, z, p, sh = true) => { const k = new THREE.Mesh(geo, m); k.position.set(x, y, z); if (sh) { k.castShadow = true; k.receiveShadow = true; } p.add(k); return k; };
+  const grp = (x, y, z, p) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
+  const W = 6.6, D = 4.6, H = 3.5;
+  const root = grp(0, 0, 0, parent);
+  mesh(new THREE.BoxGeometry(W + 0.4, 0.12, D + 0.6), mat.slab, 0, 0.06, 0.2, root).receiveShadow = true;
+  [[-W / 2, -D / 2], [W / 2, -D / 2], [-W / 2, D / 2], [W / 2, D / 2]].forEach(([x, z]) => mesh(new THREE.BoxGeometry(0.14, H, 0.14), mat.post, x, H / 2 + 0.12, z, root));
+  const roof = mesh(new THREE.BoxGeometry(W + 0.8, 0.07, D + 1.0), mat.tin, 0, H + 0.2, 0.2, root);
+  roof.rotation.x = 0.09;
+  for (let x = -W / 2 - 0.3; x <= W / 2 + 0.31; x += 0.45) { const r = mesh(new THREE.BoxGeometry(0.06, 0.05, D + 1.0), mat.tinDark, x, H + 0.25, 0.2, root, false); r.rotation.x = 0.09; }
+  mesh(new THREE.BoxGeometry(W, H, 0.08), mat.plank, 0, H / 2 + 0.12, -D / 2, root);
+  for (let y = 0.6; y < H; y += 0.55) mesh(new THREE.BoxGeometry(W, 0.03, 0.03), mat.plankDark, 0, y, -D / 2 + 0.05, root, false);
+  mesh(new THREE.BoxGeometry(0.08, H, D), mat.plank, -W / 2, H / 2 + 0.12, 0, root);
+  // sign over the front: a wrench on orange
+  const sign = grp(0, H + 0.75, D / 2 + 0.45, root);
+  mesh(new THREE.BoxGeometry(2.4, 0.6, 0.06), mat.sign, 0, 0, 0, sign);
+  const wr = grp(0, 0, 0.05, sign); wr.rotation.z = 0.5;
+  mesh(new THREE.BoxGeometry(0.9, 0.09, 0.02), mat.steel, 0, 0, 0, wr, false);
+  mesh(new THREE.TorusGeometry(0.12, 0.04, 5, 10, 4.6), mat.steel, 0.52, 0, 0, wr, false);
+  mesh(new THREE.TorusGeometry(0.1, 0.035, 5, 10), mat.steel, -0.5, 0, 0, wr, false);
+  // tyres, an oil drum and a tool board on the back wall
+  [0, 0.25, 0.5].forEach(y => mesh(new THREE.TorusGeometry(0.36, 0.13, 6, 14), mat.tire, -W / 2 + 0.6, 0.25 + y, -D / 2 + 0.7, root).rotation.x = Math.PI / 2);
+  mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.9, 12), mat.drum, W / 2 - 0.55, 0.57, -D / 2 + 0.55, root);
+  mesh(new THREE.BoxGeometry(1.6, 0.9, 0.04), mat.plankDark, 1.3, 1.9, -D / 2 + 0.06, root);
+  [[0.8, 2.1], [1.15, 1.8], [1.5, 2.05], [1.85, 1.75]].forEach(([x, y]) => mesh(new THREE.BoxGeometry(0.05, 0.4, 0.04), mat.steel, x, y, -D / 2 + 0.1, root, false));
+
+  // ---- the lift: big cylinder in a pit, platform on its piston ----
+  const PY = 0.12; // floor top
+  const big = grp(0, PY, -0.1, root);
+  const collar = mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.06, 20), mat.post, 0, 0.03, 0, big);
+  const ram = mesh(new THREE.CylinderGeometry(1, 1, 1, 20), mat.steel, 0, 0, 0, big); // radius and height set by setBig / setLift
+  const lift = grp(0, 0, 0, big); // platform + vehicle ride on this
+  const PL = o.platLen || 4.6;
+  const plat = mesh(new THREE.BoxGeometry(PL, 0.12, 1.9), mat.yellow, 0, 0.06, 0, lift);
+  [-0.7, 0.7].forEach(z => mesh(new THREE.BoxGeometry(PL, 0.08, 0.36), mat.post, 0, 0.16, z, lift));
+  const ride = grp(0, 0.2, 0, lift);
+  // ---- hand pump at the front right, with a T-handle plunger ----
+  const pump = grp(W / 2 - 1.0, PY, D / 2 - 0.55, root);
+  const pCyl = mesh(new THREE.CylinderGeometry(1, 1, 0.9, 16), new THREE.MeshStandardMaterial({ color: 0x8fa3b0, metalness: 0.3, roughness: 0.4, transparent: true, opacity: 0.55, depthWrite: false }), 0, 0.45, 0, pump, false);
+  const pOil = mesh(new THREE.CylinderGeometry(1, 1, 1, 16), mat.oil, 0, 0, 0, pump, false);
+  const plunger = grp(0, 0, 0, pump);
+  const pHead = mesh(new THREE.CylinderGeometry(1, 1, 0.05, 16), mat.red, 0, 0, 0, plunger, false);
+  mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.7, 8), mat.steel, 0, 0.35, 0, plunger, false);
+  mesh(new THREE.BoxGeometry(0.5, 0.06, 0.06), mat.black, 0, 0.72, 0, plunger);
+  // oil pipe along the floor from the pump to the lift cylinder
+  const pipe = new THREE.CatmullRomCurve3([new THREE.Vector3(W / 2 - 1.0, PY + 0.05, D / 2 - 0.55), new THREE.Vector3(W / 2 - 1.0, PY + 0.05, 0.9), new THREE.Vector3(0.6, PY + 0.05, 0.9), new THREE.Vector3(0.35, PY + 0.05, -0.1)]);
+  const oilMat = mat.oil.clone(); oilMat.emissive = new THREE.Color(0); 
+  const pipeMesh = mesh(new THREE.TubeGeometry(pipe, 24, 0.05, 6), oilMat, 0, 0, 0, root, false);
+  let r1 = 0.08, r2 = 0.3;
+  function setPump(r) { r1 = r; pCyl.scale.set(r + 0.02, 1, r + 0.02); pOil.scale.set(r, 1, r); pHead.scale.set(r, 1, r); }
+  function setBig(r) { r2 = r; collar.scale.set((r + 0.12) / 0.5, 1, (r + 0.12) / 0.5); ram.scale.x = ram.scale.z = r; }
+  // h: height of the platform's underside above the floor (m); k: plunger push 0..1 (0.2 m stroke)
+  function setLift(h, k = 0) {
+    lift.position.y = h; ram.scale.y = h; ram.position.y = h / 2;
+    const top = 0.9 - 0.06 - 0.2 * k;
+    plunger.position.y = top; pOil.scale.y = top; pOil.position.y = top / 2;
+  }
+  setPump(0.08); setBig(0.3); setLift(0.55);
+  return { root, lift, ride, plat, pump, plunger, big, pipe, pipeMesh, oilMat, setPump, setBig, setLift, W, D, H, PY, mat };
+}
+
+// Low-poly vehicles for the lift, sitting on y = 0 and facing +x: 'm' motorbike, 'c' car, 't' truck.
+export function vehicleModel(kind) {
+  const M = (color, x = {}) => new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.6, ...x });
+  const g = new THREE.Group();
+  const add = (geo, m, x, y, z) => { const k = new THREE.Mesh(geo, m); k.position.set(x, y, z); k.castShadow = true; k.receiveShadow = true; g.add(k); return k; };
+  const tire = M(0x222222), hub = M(0xc0c7cf, { metalness: 0.5 }), glass = M(0x9fd0f0, { roughness: 0.1, metalness: 0.2 });
+  const wheel = (x, z, r, w) => { const t = add(new THREE.CylinderGeometry(r, r, w, 14), tire, x, r, z); t.rotation.x = Math.PI / 2; const h = add(new THREE.CylinderGeometry(r * 0.45, r * 0.45, w + 0.02, 10), hub, x, r, z); h.rotation.x = Math.PI / 2; };
+  if (kind === 'm') {
+    const body = M(0xd24b3e);
+    wheel(-0.65, 0, 0.3, 0.1); wheel(0.65, 0, 0.3, 0.1);
+    add(new THREE.BoxGeometry(1.0, 0.25, 0.3), body, 0, 0.6, 0);
+    add(new THREE.BoxGeometry(0.6, 0.1, 0.28), M(0x222222), -0.2, 0.78, 0);
+    const fork = add(new THREE.BoxGeometry(0.06, 0.65, 0.06), hub, 0.6, 0.6, 0); fork.rotation.z = -0.35;
+    add(new THREE.BoxGeometry(0.06, 0.06, 0.6), M(0x222222), 0.72, 0.95, 0);
+    g.userData.len = 1.9;
+  } else if (kind === 't') {
+    const body = M(0x2f6fd1), box = M(0xe2b94b);
+    [-1.7, -0.6, 1.7].forEach(x => [-0.85, 0.85].forEach(z => wheel(x, z, 0.45, 0.32)));
+    add(new THREE.BoxGeometry(5.0, 0.3, 1.9), M(0x333333), -0.1, 0.65, 0);
+    add(new THREE.BoxGeometry(3.4, 1.9, 2.1), box, -0.85, 1.75, 0);
+    add(new THREE.BoxGeometry(1.4, 1.6, 2.0), body, 1.75, 1.6, 0);
+    add(new THREE.BoxGeometry(0.06, 0.7, 1.7), glass, 2.46, 1.95, 0);
+    g.scale.setScalar(0.78); // a small village lorry, so it fits under the garage roof
+    g.userData.len = 4.1;
+  } else {
+    const body = M(0xf4f1e8);
+    [-1.25, 1.25].forEach(x => [-0.78, 0.78].forEach(z => wheel(x, z, 0.33, 0.24)));
+    add(new THREE.BoxGeometry(4.1, 0.6, 1.72), body, 0, 0.72, 0);
+    const cab = add(new THREE.BoxGeometry(2.1, 0.55, 1.6), body, -0.25, 1.28, 0);
+    add(new THREE.BoxGeometry(0.06, 0.45, 1.5), glass, 0.82, 1.28, 0).rotation.z = -0.5;
+    add(new THREE.BoxGeometry(1.9, 0.4, 1.62), glass, -0.3, 1.3, 0);
+    add(new THREE.BoxGeometry(0.1, 0.12, 1.4), M(0xd24b3e), -2.06, 0.85, 0);
+    g.userData.len = 4.1;
+  }
+  return g;
+}
