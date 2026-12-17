@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hydraulic car lift lab, grade 7 (Khmer)</title>
+<meta name="claude:search" content="An interactive grade 7 physics lab in Khmer about the hydraulic car lift and Pascal's law, set in a village repair garage. Students push a small piston, change the piston sizes and the load (motorbike, car, small truck), and see the pressure p = F ÷ S passed on to the big piston, then look at car brakes and a bottle jack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14202b;--mut:#566372;--band:#1748c9;--blue:#1748c9;--board:#eef3fd;--line:#d3dbea;--wire:#2b3440;--card:#fff;--yel:#ffb300;--glass:#ffd23f;--ok:#137a3f;--bad:#b3261e;--sky:#dcebfb;--grnd:#c9b48f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1420;--ink:#e8eef6;--mut:#9fb0c3;--band:#18389a;--blue:#7aa2ff;--board:#152034;--line:#2a3a55;--wire:#aab7c8;--card:#111b2b;--ok:#5fd38d;--bad:#ff8a80;--sky:#17253b;--grnd:#5a4c36}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1420;--ink:#e8eef6;--mut:#9fb0c3;--band:#18389a;--blue:#7aa2ff;--board:#152034;--line:#2a3a55;--wire:#aab7c8;--card:#111b2b;--ok:#5fd38d;--bad:#ff8a80;--sky:#17253b;--grnd:#5a4c36}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'Noto Sans Khmer','Khmer OS',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header{background:var(--band);color:#fff;padding:12px 16px}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+h1{font-size:clamp(22px,5.5vw,34px);line-height:1.35;margin:0;font-weight:700}
+.sub{font-size:14px;opacity:.9;margin:0}
+.wrap{max-width:1240px;margin:auto;padding:12px 12px 28px;display:grid;gap:14px}
+@media (min-width:880px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;padding:20px 16px 40px}.lab{position:sticky;top:12px}}
+@media (orientation:landscape) and (min-width:620px) and (max-width:879px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.lab{background:var(--board);border-radius:18px;padding:10px 10px 12px;scroll-margin-top:8px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border-radius:12px;padding:4px;margin:0 0 6px}
+.tabs button{border:0;border-radius:9px;background:none;min-height:44px;font-size:14px;font-weight:600;line-height:1.3;padding:2px}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.cue{margin:2px 4px 6px;font-size:14px;line-height:1.6;min-height:22px;color:var(--mut)}
+.cue b{color:var(--ink)}
+.cue.fresh{color:var(--ok)}
+.cue .jump{display:inline-block;margin-inline-start:6px;border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:9px;min-height:36px;padding:0 10px;font-size:13px;font-weight:700}
+#sim{width:100%;height:auto;display:block;max-height:56vh;touch-action:manipulation}
+#sim text{font-family:inherit;fill:var(--ink)}
+#sim .sm{font-size:11px;fill:var(--mut)}#sim .tiny{font-size:9px;fill:var(--mut)}#sim .rd{font-size:12px;font-weight:700}#sim .wt{fill:#fff;font-size:10px;font-weight:700}
+.chip{margin:6px 0 8px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;text-align:center;background:var(--card);color:var(--mut);line-height:1.5}
+.chip.on{background:#cfe6ff;color:#0b3a73}.chip.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}.chip.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}
+.met button{background:var(--card);border:2px solid transparent;border-radius:12px;padding:6px 8px;line-height:1.35;text-align:start;min-height:56px}
+.met button[aria-expanded=true]{border-color:var(--blue)}
+.met small{display:block;font-size:13px;color:var(--mut)}
+.met small::after{content:" ⓘ";font-size:12px}
+.met b{font-size:17px;display:block;overflow-wrap:anywhere}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.row{background:var(--card);border-radius:12px;padding:6px 12px 8px}
+.row .lb{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.row output{font-weight:700}
+input[type=range]{width:100%;height:36px;margin:2px 0 0;accent-color:var(--blue)}
+.grp{background:var(--card);border-radius:12px;padding:6px 6px 6px}
+.grp>span{display:block;font-size:14px;font-weight:600;padding:0 6px 4px;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.seg button{border:0;border-radius:9px;background:var(--board);min-height:46px;font-weight:600;font-size:14px;line-height:1.3;padding:3px 2px}
+.seg button small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.big{border:0;border-radius:12px;min-height:56px;background:var(--ink);color:var(--bg);display:grid;line-height:1.4;padding:6px;width:100%}
+.big b{font-size:17px}.big small{font-size:13px;opacity:.8}
+.big.on{background:#4aa3ff;color:#06213f}
+.big:disabled{opacity:.5;cursor:default}
+.lnks{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 10px}
+.lnk{border:0;background:none;color:var(--blue);min-height:44px;font-weight:600;text-decoration:underline;padding:0 4px}
+.term{background:var(--card);border-radius:12px;padding:10px 12px;margin:0 0 8px;display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:start;font-size:15px;line-height:1.6}
+.term b{display:block;font-size:16px}
+.term .x{width:44px;height:44px;border:0;border-radius:10px;background:var(--board);font-size:20px}
+.ico{width:64px;height:auto;display:block}
+.ico .p{fill:none;stroke:var(--wire);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.ico .wa{fill:#4aa3ff}.ico .bk{fill:var(--wire)}.ico .ar{fill:none;stroke:var(--bad);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ico .eg{fill:#f3e3c6;stroke:var(--wire);stroke-width:1.5}.ico .sl{fill:#2f8fa8}.ico .b1{fill:#e57373}.ico .b2{fill:#64b5f6}.ico .b3{fill:#81c784}
+.panel{display:grid;gap:12px;scroll-margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.steps button{min-height:54px;border:2px solid var(--line);background:var(--card);border-radius:12px;font-size:13px;line-height:1.3;padding:4px 1px}
+.steps button b{display:block;font-size:17px}
+.steps button[aria-current=step]{border-color:var(--blue);background:var(--blue);color:#fff}
+.steps button.dn:not([aria-current]){border-color:var(--ok)}
+.steps button:disabled{opacity:.4;cursor:default}
+.bas{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.bas li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px;border-radius:14px;background:var(--board)}
+.bas h3{margin:0;font-size:17px}
+.sym{font-family:system-ui,sans-serif;font-weight:700;color:var(--blue)}
+.bas p{margin:2px 0 0;font-size:15px;line-height:1.65}
+.see{margin-top:6px;min-height:44px;padding:4px 14px;border:2px solid var(--blue);border-radius:10px;background:var(--card);color:var(--blue);font-weight:600;font-size:14px}
+.hlr{fill:none;stroke:var(--bad);stroke-width:3;stroke-dasharray:6 4;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{font-size:clamp(20px,5vw,24px);line-height:1.45;margin:0 0 6px}
+h3{font-size:17px;line-height:1.5;margin:14px 0 2px}
+p{margin:6px 0}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-weight:600;padding:0;line-height:1.6}
+.opt{display:block;width:100%;text-align:start;min-height:48px;padding:9px 14px;margin:8px 0 0;border:2px solid var(--line);border-radius:12px;background:var(--bg);line-height:1.55}
+.opt[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.opt.yes{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);font-weight:600}
+.opt.no{border-color:var(--bad);opacity:.65;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.go{display:block;width:100%;margin-top:16px;min-height:52px;padding:10px 20px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:17px}
+:root[data-theme=dark] .go{color:#0d1420}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .go{color:#0d1420}}
+.go:disabled{opacity:.4;cursor:default}
+.need{font-size:14px;color:var(--mut);text-align:center;margin-top:6px}
+.tasks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.tasks li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:10px;border-radius:12px;background:var(--board)}
+.tasks li.now{box-shadow:inset 0 0 0 2px var(--blue)}
+.tk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--card);border:2px solid var(--line)}
+.tasks li.ok .tk{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.obs{display:block;margin-top:4px;color:var(--ok);font-size:15px}
+.law{font-size:clamp(28px,8vw,40px);font-weight:700;text-align:center;letter-spacing:.02em;margin:8px 0;font-family:system-ui,sans-serif}
+.live{background:var(--board);border-radius:12px;padding:10px 12px;font-size:15px}
+.live b{font-family:system-ui,sans-serif;font-size:17px;display:block;overflow-wrap:anywhere}
+.rule{border-inline-start:4px solid #4aa3ff;padding-inline-start:12px;margin-top:14px}
+.lifes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.lifes .see{margin:0;padding:4px 4px}
+.pred{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.pred li{background:var(--board);border-radius:12px;padding:8px 12px;font-size:15px}
+.pred .y{color:var(--ok);font-weight:700}.pred .n{color:var(--bad);font-weight:700}
+.en{font-size:14px;color:var(--mut);margin-top:14px}
+.qn{font-size:14px;color:var(--mut);margin:0}
+.bar{height:6px;border-radius:3px;background:var(--board);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--blue)}
+.hint{margin-top:12px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 40%,transparent)}
+.good{margin-top:12px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.try{margin-top:8px;min-height:46px;padding:8px 16px;border:2px solid var(--bad);border-radius:12px;background:var(--card);font-weight:700;width:100%}
+.score{font-size:44px;font-weight:700;text-align:center;margin:6px 0;font-family:system-ui,sans-serif}
+.note{background:var(--card);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.65;margin:6px 0 0}
+footer{max-width:1240px;margin:auto;padding:0 12px 40px}
+.rv{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 14px;font-size:14px}
+.rv[aria-pressed=true]{border-color:#c98a00;background:#fff3c4;color:#3a2a00}
+#rev{margin-top:12px;font-size:15px;line-height:1.6}
+#rev ul{padding-inline-start:20px}
+#rev table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+#rev th,#rev td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decoration:underline dotted 2px}
+.foot{font-size:13px;color:var(--mut);margin-top:10px}
+@media (max-width:600px){#rev table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+/* drawing */
+.flr{fill:var(--grnd)}.wall2{fill:var(--sky)}
+.tank{fill:none;stroke:#7c8d9e;stroke-width:3}
+.liq{transition:fill .3s}
+.tbl{fill:#8d6e4f}.tleg{stroke:#6d5038;stroke-width:6;stroke-linecap:round}
+.rul{fill:var(--card);stroke:var(--line);stroke-width:1}.tick{stroke:var(--wire);stroke-width:1.2}
+.rod{stroke:#8a939c;stroke-width:3;stroke-linecap:round}
+.tube{fill:none;stroke:#e57373;stroke-width:3;stroke-linecap:round}
+.fun{fill:#c62828;stroke:#7f1d1d;stroke-width:1}.mem{stroke:#222;stroke-width:3;stroke-linecap:round}
+.meter{fill:#fafafa;stroke:#333;stroke-width:2}.arc{fill:none;stroke:#888;stroke-width:1.5}.needle{stroke:#c62828;stroke-width:2.2;stroke-linecap:round}
+#sim .dk{fill:#222}
+.plug{fill:#3a3a3a}
+.jet{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:7 6;opacity:.9}
+.pud{opacity:.55}
+.tap{fill:#9aa5b1;stroke:#5c6773;stroke-width:1}
+.parr{fill:none;stroke:#c62828;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cyl{fill:#e9edf2;stroke:#5c6773;stroke-width:2.5}
+.oil{fill:#e0a030}
+.pst{fill:#7d8b99;stroke:#4a5560;stroke-width:1.5}
+.prod{stroke:#7d8b99;stroke-width:5;stroke-linecap:round}
+.plat{fill:#4a5560}
+.farr{fill:none;stroke:#c62828;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.warr{fill:none;stroke:#1e63d6;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hand{fill:#e0b48a;stroke:#9c7350;stroke-width:1.5}
+.veh{fill:#c62828}.veh2{fill:#2f6db5}.veh3{fill:#ef8f00}.win{fill:#cfe6ff}.whl{fill:#222}.hub{fill:#aaa}
+.twr{stroke:#6d7a86;stroke-width:4;stroke-linecap:round}.twrb{stroke:#6d7a86;stroke-width:2}
+.tk2{fill:#b0bec5;stroke:#546e7a;stroke-width:2}
+.pipe{fill:none;stroke:#78909c;stroke-width:4;stroke-linejoin:round}
+.hs{fill:var(--card);stroke:#8a6d4b;stroke-width:2}.roof{fill:#b5543c}.flo{stroke:#8a6d4b;stroke-width:2}
+.sink{fill:#cfd8dc;stroke:#78909c;stroke-width:1.5}
+.dam{fill:#a7a49c;stroke:#77746c;stroke-width:2}
+.boat{fill:#8d6e4f}
+.dv{fill:#263238}.dvm{fill:#ffca28}.bub{fill:none;stroke:#fff;stroke-width:1.2;opacity:.8}
+@media (prefers-reduced-motion:reduce){.hlr{animation:none}}
+.home{display:inline-block;color:#fff;font-size:14px;opacity:.9;text-decoration:none;padding:2px 0}.home:hover,.home:focus-visible{opacity:1;text-decoration:underline}
+/* 3D village view of the experiment (kit3d.js); the SVG stays as the 2D view and the no-WebGL fallback */
+.story{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:12px;padding:8px 10px;margin:0 0 8px;font-size:14px;line-height:1.65}
+.story .sk{flex:none;font-size:12px;font-weight:700;color:#fff;background:#d9822b;border-radius:999px;padding:1px 9px;margin-top:2px}
+.story p{margin:0}.story a{color:var(--blue);font-weight:600;white-space:nowrap}
+.s3d{display:none;position:relative;width:100%;aspect-ratio:360/252;max-height:60vh;border-radius:12px;overflow:hidden;background:#9fd4f5;user-select:none;-webkit-user-select:none}
+@media (max-width:600px){.s3d{aspect-ratio:1/.92}}
+.lab.gl.v3 .s3d{display:block}.lab.gl.v3 #sim{display:none}
+.s3d .c3d{width:100%;height:100%;display:block;cursor:grab}
+.l3d{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb3{position:absolute;left:0;top:0;width:0;height:0}
+.lb3>b{position:absolute;left:6px;top:-10px;white-space:nowrap;font-size:12px;font-weight:700;line-height:1.4;padding:0 6px;border-radius:7px;background:rgba(255,255,255,.9);color:#14202b;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.lb3.c>b{left:0;transform:translateX(-50%)}.lb3.r>b{left:auto;right:6px}
+.lb3.rul>b{font-size:11px;font-weight:600;background:rgba(255,255,255,.78);padding:0 4px;box-shadow:none}
+.lb3.p>b{font-size:13px;background:#fff;border:2px solid #c62828}
+.lb3.h>b{background:#e04a7a;color:#fff}
+.lb3.rng>b{background:rgba(23,72,201,.88);color:#fff;font-size:11px}
+.lb3.room>b{background:rgba(20,32,43,.72);color:#fff;font-weight:600;font-size:11px}
+.lb3.amp>b{background:#fff;border:2px solid #333}
+.lb3.bat>b{background:#1d6b2f;color:#fff}
+.lb3.bi>b{background:rgba(255,236,150,.95);color:#5a3b00;font-size:11px}
+.s3r{position:absolute;right:6px;top:6px;z-index:2;width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.85);color:#14202b;font-size:20px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.vrow{display:none;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 0;font-size:12px;color:var(--mut)}
+.lab.gl.v3a .vrow{display:flex}
+.vrow .lnk{min-height:40px;font-size:13px}
+.tabs.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sim .oil2{fill:none;stroke:#d9a520;stroke-width:4;stroke-linecap:round}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="hd">
+  <div><a class="home" href="../">← ទំព័រដើម</a><h1 id="ttl">ម៉ាស៊ីនលើកធារាសាស្ត្រ</h1><p class="sub" id="sub">រូបវិទ្យា ថ្នាក់ទី៧ · មន្ទីរពិសោធន៍</p></div>
+</div></header>
+
+<main class="wrap">
+  <section class="lab" id="lab" aria-label="Lab">
+    <div class="story"><span class="sk" id="sk"></span><p><span id="stx"></span> <a href="../#garage" id="sback"></a></p></div>
+    <div class="tabs t2" role="group" aria-label="View"><button type="button" data-v="press" id="vp"></button><button type="button" data-v="life" id="vl"></button></div>
+    <p class="cue" id="cue"></p>
+    <svg id="sim" viewBox="0 0 360 252" role="img" aria-label="Lab"></svg>
+    <div class="s3d" id="s3d" role="img" aria-label="The village repair garage with its hydraulic car lift, in 3D"><button type="button" class="s3r" id="s3r" aria-label="Reset view">⟲</button></div>
+    <div class="vrow"><span id="drag"></span><button type="button" class="lnk" id="dd"></button></div>
+    <p class="chip" id="st"></p>
+    <div class="met" id="met">
+      <button type="button" id="m0"><small></small><b></b></button>
+      <button type="button" id="m1"><small></small><b></b></button>
+      <button type="button" id="m2"><small></small><b></b></button>
+    </div>
+    <div class="term" id="term" hidden></div>
+
+    <div class="ctl" id="cp">
+      <div class="row"><div class="lb"><label for="pf" id="lpf"></label><output id="opf"></output></div><input type="range" id="pf" min="0" max="1000" step="50"></div>
+      <div class="grp"><span id="lp1"></span><div class="seg" id="p1"><button type="button" data-i="0"></button><button type="button" data-i="1"></button><button type="button" data-i="2"></button></div></div>
+      <div class="grp"><span id="lp2"></span><div class="seg" id="p2"><button type="button" data-i="0"></button><button type="button" data-i="1"></button><button type="button" data-i="2"></button></div></div>
+      <div class="grp"><span id="lpw"></span><div class="seg" id="pw"><button type="button" data-w="m"></button><button type="button" data-w="c"></button><button type="button" data-w="t"></button></div></div>
+      <button type="button" class="big" id="pp"></button>
+      <div class="lnks"><button type="button" class="lnk" id="pd"></button><button type="button" class="lnk" id="pr"></button></div>
+    </div>
+
+    <div class="ctl" id="cl" hidden>
+      <div class="grp"><div class="seg" id="ls"><button type="button" data-sc="brake"></button><button type="button" data-sc="jack"></button></div></div>
+      <div class="row"><div class="lb"><label for="lr" id="llr"></label><output id="olr"></output></div><input type="range" id="lr"></div>
+      <p class="note" id="ln"></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel" aria-live="polite">
+    <nav class="steps" id="steps" aria-label="Lesson steps"></nav>
+    <div class="card" id="step"></div>
+  </section>
+</main>
+
+<footer>
+  <button class="rv" id="rvb" type="button" aria-pressed="false">សម្រាប់គ្រូពិនិត្យ · For the reviewing teacher</button>
+  <div id="rev" hidden>
+    <p><b>Draft Khmer, not yet checked.</b> Every Khmer word on this page is a first draft. With this button on, the physics terms are highlighted on the page. Please check each against the grade 7 physics textbook students hold today.</p>
+    <ul>
+      <li><b>Hydraulic press:</b> F₂ ÷ F₁ = S₂ ÷ S₁ and p = F ÷ S, areas in m², forces in N. Friction and piston weight are ignored. Each stroke moves the small piston 20 cm, so the load rises 20 × S₁ ÷ S₂ cm; one press of the push button makes 5 strokes, and the load stops at 20 cm. Vehicle weights are rounded: motorbike 1 000 N, car 10 000 N, small truck 40 000 N.</li>
+      <li><b>Real-life scenes:</b> car brakes with the foot pushing a 4 cm² piston and a 20 cm² piston at each wheel (the pedal lever and the brake booster are left out), and a bottle jack with a 2 cm² and a 40 cm² piston lifting a 3 000 N corner of a car (the handle's lever is left out).</li>
+      <li><b>Words:</b> សម្ពាធ (pressure), ក្រឡាផ្ទៃ (area), ពីស្តុង (piston), ម៉ាស៊ីនលើកធារាសាស្ត្រ (hydraulic lift), ច្បាប់ប៉ាស្កាល់ (Pascal's law), ហ្វ្រាំង (brake), ជែក (jack). Please check these against the textbook.</li>
+      <li><b>Analogies in the basics step:</b> a nail point and a knife edge for pressure, the palm of a hand for 0.01 m², and squeezing a water bag with holes for Pascal's law.</li>
+      <li><b>Numbers:</b> Khmer digits throughout, decimals written 0.5, thousands grouped with a space (10 000).</li>
+    </ul>
+    <table class="stack">
+      <thead><tr><th>Khmer on the page</th><th>English</th><th>Unit</th></tr></thead>
+      <tbody id="gl"></tbody>
+    </table>
+    <p class="foot">Progress is saved only on this phone. Reset it with "ធ្វើមេរៀនម្តងទៀត" at the end of the lesson.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='liftLab.v1',KM='០១២៣៤៥៦៧៨៩';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const S1=[0.01,0.02,0.05],S2=[0.1,0.2,0.5],STROKE=20,PUMPS=5,LIFTMAX=20,AT=1500;
+const LOAD={m:{n:'ម៉ូតូ',w:1000},c:{n:'ឡាន',w:10000},t:{n:'ឡានដឹកទំនិញ',w:40000}};
+// real-life scenes: car brakes (pedal piston 4 cm², each wheel piston 20 cm²) and a bottle jack (2 cm² and 40 cm²)
+const BR={s1:0.0004,s2:0.002},JK={s1:0.0002,s2:0.004,W:3000};
+const P0={F:100,s1:0,s2:0,load:'c',lift:0,msg:''},F0={sc:'brake',bf:200,jf:100};
+const P={...P0},F={...F0};let PA=null;
+const L0={step:0,pred:[null,null],tasks:[0,0,0,0],did:{m:0,weak:0,car:0,wide:0},rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,review:0,view:'press',d2:0};
+let L=JSON.parse(JSON.stringify(L0));
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')Object.assign(L,v)}catch(e){}
+if(!['press','life'].includes(L.view))L.view='press';
+if(!Array.isArray(L.tasks)||L.tasks.length!==4)L.tasks=[0,0,0,0];
+if(!L.did||typeof L.did!=='object')L.did={m:0,weak:0,car:0,wide:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
+
+const GLOSS=[['សម្ពាធ','pressure, p','ប៉ាស្កាល់, Pa (= N/m²)'],['កម្លាំង','force, F','ញូតុន, N'],['ក្រឡាផ្ទៃ','area, S','m²'],['ពីស្តុង','piston',''],['ច្បាប់ប៉ាស្កាល់','Pascal\'s law',''],['ម៉ាស៊ីនលើកធារាសាស្ត្រ','hydraulic lift',''],['ស្នប់','pump',''],['ប្រេង','oil',''],['ហ្វ្រាំង','brake',''],['ជែក','jack',''],['ទម្ងន់','weight, W','N']];
+const TERMS=['ម៉ាស៊ីនលើកធារាសាស្ត្រ','ច្បាប់ប៉ាស្កាល់','ក្រឡាផ្ទៃ','ប៉ាស្កាល់','សម្ពាធ','ពីស្តុង','កម្លាំង','ហ្វ្រាំង'];
+const RX=new RegExp(TERMS.join('|'),'g');
+const kd=s=>String(s).replace(/[0-9]/g,d=>KM[d]);
+const T=s=>{s=kd(String(s).replace(/\d{5,}/g,m=>num(+m)));return L.review?s.replace(RX,'<mark>$&</mark>'):s};
+const num=x=>{if(!isFinite(x))return '—';x=Math.round(x*100)/100;const [a,b]=String(Math.abs(x)).split('.');const g=a.length>4?a.replace(/\B(?=(\d{3})+(?!\d))/g,' '):a;return (x<0?'−':'')+g+(b?'.'+b:'')};
+
+const PRED=[
+ {q:'ស៊ីរ៉ាំងពីរ តូចមួយ ធំមួយ ភ្ជាប់គ្នាដោយបំពង់ពេញទឹក។ បើរុញស៊ីរ៉ាំងតូចតិចៗ តើកម្លាំងដែលរុញឡើងលើស៊ីរ៉ាំងធំទៅជាយ៉ាងណា?',o:['តូចជាង','ស្មើគ្នា','ធំជាង'],a:2},
+ {q:'ជាងរុញពីស្តុងតូចចុះ 20 cm។ តើពីស្តុងធំដែលទ្រឡាន ឡើងប៉ុន្មាន?',o:['20 cm ដូចគ្នា','តិចជាង 20 cm','ច្រើនជាង 20 cm'],a:1}
+];
+const TASKS=[
+ {t:'លើកម៉ូតូ (1000 N)៖ ជ្រើស “ម៉ូតូ” ហើយចុច “រុញ”។ មើល p និង F₂។',o:'F₁ តូច បង្កើតសម្ពាធ p = F₁ ÷ S₁។ សម្ពាធដូចគ្នានៅពីស្តុងធំ ធ្វើឲ្យ F₂ = p × S₂ ធំជាង F₁ ច្រើនដង។',ok:()=>L.did.m},
+ {t:'សាកលើកឡានដឹកទំនិញ (40000 N) ដោយ S₂ = 0.1 m²។ តើវាឡើងទេ?',o:'បើ F₂ តូចជាងទម្ងន់ W វត្ថុមិនឡើងទេ។ ត្រូវការ F₁ ធំជាង ឬពីស្តុងធំ S₂ ធំជាង។',ok:()=>L.did.weak},
+ {t:'លើកឡាន (10000 N) ដោយរុញ F₁ មិនលើស 500 N។ ជ្រើសទំហំពីស្តុងឲ្យត្រូវ។',o:'ពីស្តុងធំកាន់តែធំ F₂ កាន់តែធំ ដូច្នេះកម្លាំងដៃតិចអាចលើកឡានធ្ងន់បាន។',ok:()=>L.did.car},
+ {t:'ប្តូរពីស្តុងតូចទៅ S₁ = 0.05 m² ហើយលើកវត្ថុមួយម្តងទៀត។ មើលវាឡើងប៉ុន្មាន cm។',o:'ពីស្តុងតូចធំជាង រុញម្តងរំកិលប្រេងច្រើនជាង ដូច្នេះវត្ថុឡើងខ្ពស់ជាង តែត្រូវរុញខ្លាំងជាង។ បានកម្លាំង តែខាតចម្ងាយ។',ok:()=>L.did.wide}
+];
+const QS=[
+ {q:'ម៉ាស៊ីនលើកមួយមាន S₁ = 0.01 m² និង S₂ = 0.5 m²។ បើរុញពីស្តុងតូចដោយ F₁ = 100 N តើកម្លាំង F₂ លើពីស្តុងធំស្មើប៉ុន្មាន?',o:['5000 N','100 N','50 N'],a:0,
+  h:'កំណត់ S₁ = 0.01 m², S₂ = 0.5 m² និង F₁ = 100 N ហើយអាន F₂។',e:'p = 100 N ÷ 0.01 m² = 10000 Pa។ F₂ = 10000 Pa × 0.5 m² = 5000 N គឺធំជាង F₁ 50 ដង។',s:{view:'press',F:100,s1:0,s2:2}},
+ {q:'ពីស្តុងតូចមាន S₁ = 0.02 m² ហើយគេរុញវាដោយ F₁ = 200 N។ តើសម្ពាធ p ក្នុងប្រេងស្មើប៉ុន្មាន?',o:['10000 Pa','4 Pa','400 Pa'],a:0,
+  h:'ប្រើ p = F₁ ÷ S₁ ឬកំណត់ F₁ = 200 N និង S₁ = 0.02 m² ហើយអាន p។',e:'p = 200 N ÷ 0.02 m² = 10000 Pa',s:{view:'press',F:200,s1:1,s2:0}},
+ {q:'ជាងចង់លើកឡានដដែល ដោយប្រើកម្លាំងដៃតិចជាងមុន។ តើគួរប្រើពីស្តុងធំ S₂ បែបណា?',o:['ធំជាងមុន','តូចជាងមុន','ទំហំណាក៏បាន'],a:0,
+  h:'ទុក F₁ ដដែល ហើយប្តូរ S₂ ពី 0.1 ទៅ 0.5 m²។ មើល F₂។',e:'F₂ = p × S₂។ S₂ ធំជាង F₂ ធំជាង ដូច្នេះ F₁ តិចជាងក៏លើកឡានបាន។',s:{view:'press',F:200,s1:0,s2:0}},
+ {q:'S₁ = 0.01 m² និង S₂ = 0.5 m²។ ពីស្តុងតូចចុះ 20 cm។ តើពីស្តុងធំឡើងប៉ុន្មាន?',o:['0.4 cm','20 cm','1000 cm'],a:0,
+  h:'ប្រេងដែលចេញពីពីស្តុងតូច ចូលទៅពីស្តុងធំ។ សាកលើកវត្ថុមួយ ហើយមើលថាវាឡើងប៉ុន្មាន cm ក្នុងមួយដងរុញ។',e:'20 cm × 0.01 ÷ 0.5 = 0.4 cm។ កម្លាំងធំឡើង 50 ដង តែចម្ងាយតូចចុះ 50 ដង។',s:{view:'press',F:500,s1:0,s2:2}},
+ {q:'ហេតុអ្វីបានជាជាន់ហ្វ្រាំងបន្តិច អាចបញ្ឈប់ឡានធ្ងន់បាន?',o:['ប្រេងហ្វ្រាំងបញ្ជូនសម្ពាធទៅពីស្តុងធំៗនៅកង់','ប្រេងធ្វើឲ្យកង់ធ្ងន់ជាងមុន','ព្រោះជើងមនុស្សខ្លាំងជាងឡាន'],a:0,
+  h:'មើលហ្វ្រាំងឡានក្នុងផ្ទាំង “ក្នុងជីវិត”។ ប្រៀបធៀបកម្លាំងជើង និងកម្លាំងនៅកង់នីមួយៗ។',e:'ជើងរុញពីស្តុងតូច។ សម្ពាធនោះបញ្ជូនតាមប្រេងទៅពីស្តុងធំជាងនៅកង់ទាំង 4 ដូច្នេះកម្លាំងនៅកង់ធំជាងកម្លាំងជើងច្រើនដង។',s:{view:'life',sc:'brake'}}
+];
+const STEPS=['មូលដ្ឋាន','ទាយ','សាកល្បង','ច្បាប់','សំណួរ'];
+const ICO={
+ F:'<svg class="ico" viewBox="0 0 64 48"><rect class="bk" x="30" y="16" width="26" height="24" rx="3"/><path class="ar" d="M4 28h20m-6-6 6 6-6 6"/><path class="p" d="M2 42h60"/></svg>',
+ p:'<svg class="ico" viewBox="0 0 64 48"><rect class="bk" x="18" y="4" width="28" height="7" rx="3"/><path class="bk" d="M30 11h4l-2 22z"/><path class="ar" d="M32 34v8"/><path class="p" d="M6 42h52"/><path class="ar" d="M54 4v14m-5-5 5 5 5-5" opacity=".6"/></svg>',
+ P:'<svg class="ico" viewBox="0 0 64 48"><ellipse class="wa" cx="32" cy="26" rx="16" ry="13"/><path class="ar" d="M32 2v8m-4-4 4 4 4-4"/><path class="p" d="M14 26H4M50 26h10M20 37l-7 7M44 37l7 7M32 40v6" style="stroke:#4aa3ff"/></svg>',
+ S:'<svg class="ico" viewBox="0 0 64 48"><ellipse class="wa" cx="20" cy="30" rx="8" ry="4"/><ellipse class="wa" cx="44" cy="30" rx="16" ry="8"/><path class="ar" d="M20 8v14m-4-4 4 4 4-4M44 6v12m-4-4 4 4 4-4"/></svg>'
+};
+const BASICS=[
+ {k:'F',n:'កម្លាំង',sy:'F · ញូតុន (N)',t:'កម្លាំង គឺការរុញ ឬការទាញ។ ទម្ងន់ W គឺកម្លាំងដែលផែនដីទាញវត្ថុចុះក្រោម។ វត្ថុម៉ាស 1 kg មានទម្ងន់ប្រហែល 10 N ហើយឡានម៉ាស 1000 kg មានទម្ងន់ប្រហែល 10000 N។'},
+ {k:'S',n:'ក្រឡាផ្ទៃ',sy:'S · m²',t:'ក្រឡាផ្ទៃ គឺទំហំនៃផ្ទៃដែលកម្លាំងសង្កត់លើ។ មុខពីស្តុងធំ មានក្រឡាផ្ទៃធំ។ 1 m² គឺការេជ្រុង 1 m។ ពីស្តុងតូចក្នុងមន្ទីរពិសោធន៍មាន 0.01 m² ប្រហែលបាតដៃមួយ។'},
+ {k:'p',n:'សម្ពាធ',sy:'p · ប៉ាស្កាល់ (Pa)',t:'សម្ពាធ ប្រាប់ថាកម្លាំងសង្កត់ខ្លាំងប៉ុណ្ណាលើក្រឡាផ្ទៃនីមួយៗ៖ p = F ÷ S។ កម្លាំងដូចគ្នា សង្កត់លើក្រឡាផ្ទៃតូច បង្កើតសម្ពាធធំ ដូចចុងដែកគោល ឬមុខកាំបិតមុត។ 1 Pa គឺកម្លាំង 1 N លើក្រឡាផ្ទៃ 1 m²។'},
+ {k:'P',n:'ការបញ្ជូនសម្ពាធ',sy:'ច្បាប់ប៉ាស្កាល់',t:'បើយើងសង្កត់លើវត្ថុរាវដែលនៅក្នុងភាជន៍បិទជិត សម្ពាធនោះបញ្ជូនទៅគ្រប់កន្លែងក្នុងវត្ថុរាវ ស្មើៗគ្នា។ ដូចពេលច្របាច់ថង់ទឹកដែលមានរន្ធច្រើន៖ ទឹកបាញ់ចេញពីគ្រប់រន្ធ។ ម៉ាស៊ីនលើកឡាននៅហាងជួសជុល ប្រើច្បាប់នេះ។'}
+];
+let HL='',HLt=0,TERM='',fresh=-1,segs=[],GL=0;
+const flash=k=>{HL=k;clearTimeout(HLt);HLt=setTimeout(()=>{HL='';draw()},6000)};
+
+/* ---------- models ---------- */
+const press=()=>{const s1=S1[P.s1],s2=S2[P.s2],p=P.F/s1,F2=p*s2,W=LOAD[P.load].w;return {s1,s2,p,F2,W,can:P.F>0&&F2>=W}};
+const brake=()=>{const p=F.bf/BR.s1;return {p,F2:p*BR.s2}};
+const jack=()=>{const p=F.jf/JK.s1,F2=p*JK.s2;return {p,F2,can:F2>=JK.W}};
+
+/* ---------- drawing ---------- */
+const DEFS='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker></defs>';
+function draw(){
+  const sv=$('#sim');
+  sv.innerHTML=DEFS+(L.view==='life'?drawLife():drawPress());
+  sv.setAttribute('aria-label',L.view==='life'?'Hydraulics in real life':'Hydraulic car lift');
+  segs=[...sv.querySelectorAll('[data-sp]')].map(p=>({p,v:+p.dataset.sp,o:0}));
+  pub();
+}
+// the 3D garage (lift3d.js) follows the same state as the 2D drawing
+const pub=()=>{let lift=P.lift,pk=0;if(PA){const a=Math.min(1,(performance.now()-PA.t0)/AT);pk=Math.abs(Math.sin(PUMPS*Math.PI*a));lift=PA.from+(PA.to-PA.from)*a}
+  const s={view:L.view,P:{...P,lift},pk,pm:press(),HL};window.__labState=s;document.dispatchEvent(new CustomEvent('lab-state',{detail:s}))};
+function vehicle(k,cx,y){ // y = platform top
+  if(k==='m')return `<circle class="whl" cx="${cx-20}" cy="${y-9}" r="9"/><circle class="whl" cx="${cx+20}" cy="${y-9}" r="9"/><circle class="hub" cx="${cx-20}" cy="${y-9}" r="3"/><circle class="hub" cx="${cx+20}" cy="${y-9}" r="3"/><path class="veh" d="M${cx-20} ${y-12}L${cx-6} ${y-26}H${cx+10}L${cx+20} ${y-12}Z"/><path class="farr" d="M${cx+8} ${y-26}l6 -10h6" style="stroke:#333"/><rect class="veh" x="${cx-14}" y="${y-31}" width="16" height="6" rx="3"/>`;
+  if(k==='c')return `<path class="veh2" d="M${cx-46} ${y-10}V${y-24}Q${cx-44} ${y-28} ${cx-34} ${y-28}L${cx-22} ${y-42}H${cx+16}L${cx+30} ${y-28}Q${cx+46} ${y-28} ${cx+46} ${y-20}V${y-10}Z"/><path class="win" d="M${cx-18} ${y-38}H${cx-2}V${y-29}H${cx-27}ZM${cx+2} ${y-38}H${cx+14}L${cx+23} ${y-29}H${cx+2}Z"/><circle class="whl" cx="${cx-27}" cy="${y-9}" r="9"/><circle class="whl" cx="${cx+27}" cy="${y-9}" r="9"/><circle class="hub" cx="${cx-27}" cy="${y-9}" r="3.5"/><circle class="hub" cx="${cx+27}" cy="${y-9}" r="3.5"/>`;
+  return `<rect class="veh3" x="${cx-50}" y="${y-50}" width="64" height="40" rx="3"/><path class="veh3" d="M${cx+16} ${y-10}V${y-38}H${cx+36}L${cx+50} ${y-24}V${y-10}Z"/><path class="win" d="M${cx+20} ${y-34}H${cx+34}L${cx+44} ${y-25}H${cx+20}Z"/><circle class="whl" cx="${cx-34}" cy="${y-9}" r="9"/><circle class="whl" cx="${cx+32}" cy="${y-9}" r="9"/><circle class="hub" cx="${cx-34}" cy="${y-9}" r="3.5"/><circle class="hub" cx="${cx+32}" cy="${y-9}" r="3.5"/>`;
+}
+function drawPress(){
+  const m=press(),w1=120*Math.sqrt(m.s1),w2=120*Math.sqrt(m.s2),c1=78,c2=252,bot=224;
+  let k=0,lift=P.lift;
+  if(PA){const a=Math.min(1,(performance.now()-PA.t0)/AT);k=Math.abs(Math.sin(PUMPS*Math.PI*a));lift=PA.from+(PA.to-PA.from)*a}
+  const off=28*k,yb=150-3*lift,ys=118+off;
+  let h=`<rect class="wall2" x="0" y="0" width="360" height="236"/><rect class="flr" x="0" y="236" width="360" height="16"/>`;
+  // oil in pipe and cylinders
+  h+=`<rect class="oil" x="${c1}" y="${bot-14}" width="${c2-c1}" height="12"/><path class="pipe" d="M${c1} ${bot-15}H${c2}M${c1} ${bot-1}H${c2}" style="stroke-width:2.5"/>`;
+  h+=`<rect class="cyl" x="${c1-w1/2-3}" y="96" width="${w1+6}" height="${bot-96}" rx="3"/><rect class="oil" x="${c1-w1/2}" y="${ys+6}" width="${w1}" height="${bot-ys-7}"/>`;
+  h+=`<rect class="cyl" x="${c2-w2/2-3}" y="128" width="${w2+6}" height="${bot-128}" rx="3"/><rect class="oil" x="${c2-w2/2}" y="${yb+6}" width="${w2}" height="${bot-yb-7}"/>`;
+  // pistons
+  h+=`<rect class="pst" x="${c1-w1/2}" y="${ys}" width="${w1}" height="6"/><line class="prod" x1="${c1}" y1="${ys}" x2="${c1}" y2="${ys-34}"/><rect class="pst" x="${c1-14}" y="${ys-40}" width="28" height="7" rx="3"/>`;
+  h+=`<rect class="pst" x="${c2-w2/2}" y="${yb}" width="${w2}" height="6"/><line class="prod" x1="${c2}" y1="${yb}" x2="${c2}" y2="${yb-22}"/><rect class="plat" x="${c2-56}" y="${yb-28}" width="112" height="6" rx="2"/>`;
+  h+=vehicle(P.load,c2,yb-28);
+  // forces
+  const fl=P.F/1000*44;if(P.F>0){h+=`<path class="farr" d="M${c1} ${ys-46-fl}V${ys-44}" marker-end="url(#ah)"/><path class="hand" d="M${c1-9} ${ys-50-fl}h18v-10q0-6-6-6h-6q-6 0-6 6z"/>`}
+  h+=`<text class="rd" x="${c1+18}" y="${Math.max(18,ys-50-fl/2)}">F₁ = ${kd(num(P.F))} N</text>`;
+  h+=`<text class="sm" x="${c2}" y="${Math.max(12,yb-84)}" text-anchor="middle">${kd('W = '+num(m.W)+' N')}</text>`;
+  h+=`<path class="farr" d="M${c2} ${yb+44}V${yb+12}" marker-end="url(#ah)"/><text class="rd" x="${c2+8}" y="${yb+34}">F₂ = ${kd(num(m.F2))} N</text>`;
+  // pressure labels
+  h+=`<text class="tiny" x="${c1+w1/2+6}" y="${bot-22}">p = ${kd(num(m.p))} Pa</text><text class="tiny" x="${c2}" y="${bot-20}" text-anchor="middle">p = ${kd(num(m.p))} Pa</text>`;
+  h+=`<text class="tiny" x="${c1}" y="246" text-anchor="middle">S₁ = ${kd(m.s1)} m²</text><text class="tiny" x="${c2}" y="246" text-anchor="middle">S₂ = ${kd(m.s2)} m²</text>`;
+  if(lift>0)h+=`<text class="tiny" x="${c2-58}" y="${yb+4}" text-anchor="end">↑ ${kd(num(lift))} cm</text>`;
+  if(HL==='F')h+=`<rect class="hlr" x="${c1-30}" y="${Math.max(4,ys-60-fl)}" width="60" height="${fl+64}" rx="10"/>`;
+  if(HL==='P'||HL==='p')h+=`<rect class="hlr" x="${c1-w1/2-10}" y="${HL==='P'?Math.max(4,yb-90):92}" width="${c2+w2/2+10-(c1-w1/2-10)}" height="${HL==='P'?bot+6-Math.max(4,yb-90):bot-86}" rx="10"/>`;
+  return h;
+}
+function drawLife(){
+  let h=`<rect class="wall2" x="0" y="0" width="360" height="236"/><rect class="flr" x="0" y="236" width="360" height="16"/>`;
+  if(F.sc==='brake'){
+    const m=brake(),fl=12+40*F.bf/500,wl=12+40*Math.min(1,m.F2/2500);
+    // car seen from above: pedal and small piston at the front left, a pipe to a big piston at each wheel
+    h+=`<rect x="70" y="40" width="220" height="150" rx="34" fill="#e8e4d8" stroke="#8a8578" stroke-width="2"/><rect x="120" y="62" width="110" height="106" rx="14" fill="#9fd0f0" opacity=".6"/>`;
+    const W4=[[92,44],[268,44],[92,186],[268,186]];
+    W4.forEach(([x,y])=>{h+=`<rect x="${x-18}" y="${y-10}" width="36" height="20" rx="5" fill="#2a2a2a"/>`});
+    h+=`<path class="oil2" d="M150 115H180M180 115V56H110M180 56H250M180 115V174H110M180 174H250"/>`;
+    W4.forEach(([x,y])=>{const py=y<100?y+12:y-12;h+=`<rect x="${x-12}" y="${py-6}" width="24" height="12" rx="3" fill="#f2b632" stroke="#8a6a10"/><path class="farr" d="M${x} ${py+(y<100?8:-8)}V${py+(y<100?8+wl/3:-8-wl/3)}" marker-end="url(#ah)"/>`});
+    h+=`<rect x="134" y="106" width="16" height="18" rx="3" fill="#f2b632" stroke="#8a6a10"/><path class="farr" d="M${132-fl} 115H131" marker-end="url(#ah)"/>`;
+    h+=`<text class="rd" x="10" y="232">${T('ជើងជាន់ 1 ពីស្តុងតូច')} · F₁ = ${kd(num(F.bf))} N</text>`;
+    h+=`<text class="sm" x="180" y="208" text-anchor="middle">${kd('p = '+num(m.p)+' Pa')}</text><text class="rd" x="300" y="118">${kd(num(m.F2)+' N')}</text><text class="tiny" x="300" y="130">${T('នៅកង់នីមួយៗ')}</text>`;
+    h+=`<text class="tiny" x="142" y="102" text-anchor="middle">${kd('4 cm²')}</text><text class="tiny" x="92" y="78" text-anchor="middle">${kd('20 cm²')}</text>`;
+  }else{
+    const m=jack(),fl=10+40*F.jf/300,up=m.can?14:0;
+    // a bottle jack under the car's corner
+    h+=`<path d="M150 ${120-up}H330V${150-up}H150Z" fill="#e8e4d8" stroke="#8a8578" stroke-width="2"/><circle cx="300" cy="${172-up}" r="22" fill="#2a2a2a"/><circle cx="300" cy="${172-up}" r="8" fill="#c0c7cf"/>`;
+    h+=`<rect x="160" y="190" width="56" height="46" rx="4" fill="#d24b3e"/><rect x="176" y="${150-up}" width="24" height="${40+up}" fill="#c0c7cf"/><rect x="168" y="${146-up}" width="40" height="6" rx="2" fill="#555"/>`;
+    h+=`<rect x="136" y="200" width="14" height="36" rx="3" fill="#8fa3b0"/><path d="M143 200V182" stroke="#555" stroke-width="3"/><path d="M143 182L66 198" stroke="#333" stroke-width="5" stroke-linecap="round"/>`;
+    h+=`<path class="farr" d="M70 ${190-fl}V192" marker-end="url(#ah)"/><path class="oil2" d="M150 230H160"/><text class="tiny" x="70" y="214" text-anchor="middle">${T('ដៃរុញ')}</text>`;
+    h+=`<text class="rd" x="8" y="40">F₁ = ${kd(num(F.jf))} N · ${kd('S₁ = 2 cm²')}</text><text class="rd" x="8" y="60">F₂ = ${kd(num(m.F2))} N · ${kd('S₂ = 40 cm²')}</text>`;
+    h+=`<text class="sm" x="8" y="80">${T('ជ្រុងឡានធ្ងន់ '+num(JK.W)+' N')}</text><text class="tiny" x="188" y="250" text-anchor="middle">${T('ជែកធារាសាស្ត្រ')}</text>`;
+  }
+  return h;
+}
+let last=0;
+function tick(t){
+  const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  if(!RM.matches)for(const s of segs){s.o-=s.v*dt;s.p.style.strokeDashoffset=s.o.toFixed(1)}
+  if(PA){if(performance.now()-PA.t0>=AT){P.lift=PA.to;PA=null;update()}else draw()}
+  requestAnimationFrame(tick);
+}
+
+/* ---------- controls ---------- */
+function meters(){
+  let M;
+  if(L.view==='press'){const m=press();M=[['F','កម្លាំង F₁',num(P.F)+' N'],['p','សម្ពាធ p',num(m.p)+' Pa'],['P','កម្លាំង F₂',num(m.F2)+' N']]}
+  $('#met').hidden=!M;if(!M)return;
+  M.forEach(([k,n,v],i)=>{const b=$('#m'+i);b.dataset.term=k;b.querySelector('small').innerHTML=T(n);b.querySelector('b').textContent=kd(v);b.setAttribute('aria-expanded',TERM===k)});
+}
+const pr=(el,on)=>el.setAttribute('aria-pressed',!!on);
+function ctl(){
+  $('#ttl').innerHTML=T('ម៉ាស៊ីនលើកធារាសាស្ត្រ');$('#sub').innerHTML=T('រូបវិទ្យា ថ្នាក់ទី 7 · មន្ទីរពិសោធន៍');
+  [['vp','press','ម៉ាស៊ីនលើក'],['vl','life','ក្នុងជីវិត']].forEach(([id,v,t])=>{$('#'+id).innerHTML=T(t);pr($('#'+id),L.view===v)});
+  $('#sk').innerHTML=T('រសៀលល្ងាច · 4 / 5');
+  $('#stx').innerHTML=T('នៅហាងជួសជុលមាត់ផ្លូវ ជាងលើកឡានឡើងដោយរុញស្នប់តូចមួយចុះតិចៗ។ សាកមើលថា ហេតុអ្វីកម្លាំងដៃតិចអាចលើកឡានធ្ងន់បាន។');
+  $('#sback').innerHTML=T('← ត្រឡប់ទៅភូមិ');
+  $('#lab').classList.toggle('v3a',L.view==='press');$('#lab').classList.toggle('v3',L.view==='press'&&!L.d2);
+  $('#dd').innerHTML=T(L.d2?'មើលជា':'មើលជាគំនូស')+(L.d2?' 3D':' 2D');$('#drag').innerHTML=L.d2?'':T('អូសរូបដើម្បីបង្វិល · ច្បិចដើម្បីពង្រីក');
+  $('#cp').hidden=L.view!=='press';$('#cl').hidden=L.view!=='life';
+  meters();
+  const st=$('#st');st.className='chip';
+  if(L.view==='press'){const m=press();
+    $('#lpf').innerHTML=T('កម្លាំងរុញ F₁');$('#opf').textContent=kd(num(P.F)+' N');$('#pf').value=P.F;$('#pf').setAttribute('aria-valuetext',P.F+' N');
+    $('#lp1').innerHTML=T('ពីស្តុងតូច S₁');$('#lp2').innerHTML=T('ពីស្តុងធំ S₂');$('#lpw').innerHTML=T('វត្ថុដែលត្រូវលើក');
+    document.querySelectorAll('#p1 button').forEach(b=>{b.textContent=kd(S1[b.dataset.i]+' m²');pr(b,P.s1==b.dataset.i)});
+    document.querySelectorAll('#p2 button').forEach(b=>{b.textContent=kd(S2[b.dataset.i]+' m²');pr(b,P.s2==b.dataset.i)});
+    document.querySelectorAll('#pw button').forEach(b=>{const o=LOAD[b.dataset.w];b.innerHTML=`${T(o.n)}<small>${kd(num(o.w))} N</small>`;pr(b,P.load===b.dataset.w)});
+    $('#pp').innerHTML=`<b>${T('រុញពីស្តុងតូច')}</b><small>${T('ចុចម្តង = រុញ 5 ដង · ពីស្តុងតូចចុះ 20 cm រាល់ដង')}</small>`;$('#pp').disabled=!!PA;
+    $('#pd').innerHTML=T('បន្ទាបចុះវិញ');$('#pr').innerHTML=T('ដាក់ម៉ាស៊ីនដូចដើមវិញ');
+    if(P.msg==='weak'){st.innerHTML=T(`F₂ = ${num(m.F2)} N តូចជាងទម្ងន់ ${num(m.W)} N · ខ្សោយពេក មិនឡើងទេ`);st.classList.add('bad')}
+    else if(P.msg==='top'){st.innerHTML=T('ឡើងដល់កំពស់អតិបរមាហើយ (20 cm)');st.classList.add('ok')}
+    else if(P.msg==='up'){const r=PUMPS*STROKE*m.s1/m.s2;st.innerHTML=T(`ពីស្តុងតូចចុះសរុប 100 cm · ${LOAD[P.load].n}ឡើង ${num(r)} cm · សរុប ${num(P.lift)} cm`);st.classList.add('ok')}
+    else{st.innerHTML=T(m.can?`F₂ = ${num(m.F2)} N ≥ ទម្ងន់ ${num(m.W)} N · ចុច “រុញ” ដើម្បីលើក`:`F₂ = ${num(m.F2)} N < ទម្ងន់ ${num(m.W)} N · មិនទាន់គ្រប់គ្រាន់`);st.classList.add(m.can?'on':'x')}
+  }else{
+    const SC={brake:'ហ្វ្រាំងឡាន',jack:'ជែកលើកឡាន'};document.querySelectorAll('#ls button').forEach(b=>{b.innerHTML=T(SC[b.dataset.sc]);pr(b,F.sc===b.dataset.sc)});
+    const r=$('#lr');
+    if(F.sc==='brake'){const m=brake();Object.assign(r,{min:100,max:500,step:50});r.value=F.bf;$('#llr').innerHTML=T('កម្លាំងជើងជាន់ហ្វ្រាំង F₁');$('#olr').textContent=kd(F.bf+' N');
+      st.innerHTML=T(`p = ${num(F.bf)} ÷ 0.0004 = ${num(m.p)} Pa · កង់នីមួយៗ ${num(m.F2)} N`);st.classList.add('on');
+      $('#ln').innerHTML=T('ជើងរុញពីស្តុងតូច (4 cm²)។ ប្រេងហ្វ្រាំងបញ្ជូនសម្ពាធដូចគ្នា ទៅពីស្តុងធំជាង (20 cm²) នៅកង់ទាំង 4។ ដូច្នេះកម្លាំងនៅកង់នីមួយៗធំជាងកម្លាំងជើង 5 ដង។ បើប្រេងហ្វ្រាំងលេច ឬមានខ្យល់ចូល សម្ពាធមិនបញ្ជូនល្អ ហើយហ្វ្រាំងមិនស៊ី។');}
+    else{const m=jack();Object.assign(r,{min:50,max:300,step:25});r.value=F.jf;$('#llr').innerHTML=T('កម្លាំងដៃលើដងជែក F₁');$('#olr').textContent=kd(F.jf+' N');
+      st.innerHTML=T(m.can?`F₂ = ${num(m.F2)} N ≥ ${num(JK.W)} N · ជ្រុងឡានឡើង`:`F₂ = ${num(m.F2)} N < ${num(JK.W)} N · មិនទាន់ឡើងទេ`);st.classList.add(m.can?'ok':'x');
+      $('#ln').innerHTML=T('ជែកធារាសាស្ត្រដែលអ្នកបើកឡានទុកក្នុងឡាន ប្រើច្បាប់ដូចម៉ាស៊ីនលើកនៅហាងជួសជុល៖ ពីស្តុងធំ (40 cm²) ធំជាងពីស្តុងតូច (2 cm²) 20 ដង ដូច្នេះ F₂ ធំជាង F₁ 20 ដង។');}
+    r.setAttribute('aria-valuetext',r.value+' N');
+  }
+}
+
+/* ---------- lesson ---------- */
+const unlocked=i=>i<=1||(i===2&&L.pred.every(v=>v!==null))||(i===3&&L.tasks.every(Boolean))||(i===4&&L.tasks.every(Boolean)&&L.rule);
+function cue(){
+  let c='';const hint=L.step===4&&!L.done&&L.wr.length&&!L.ok;
+  if(hint)c=`<b>${T('ជំនួយ៖')}</b> ${T(QS[L.q].h)}`;
+  else if(L.step===2){
+    if(fresh>=0)c=`<span>✓ ${T(TASKS[fresh].o)}</span>`;
+    else{const k=L.tasks.findIndex(v=>!v);
+      if(k<0)c=T('ធ្វើបានទាំងអស់ហើយ! ចុច “មើលច្បាប់” ខាងក្រោម។');
+      else{c=`<b>${T('កិច្ចការ '+(k+1)+'/4៖')}</b> ${T(TASKS[k].t)}`;if(L.view!=='press')c+=`<button type="button" class="jump" data-jump="press">${T('បើក “ម៉ាស៊ីនលើក”')}</button>`}}
+  }
+  else if(L.view==='press')c=T('ជ្រើសទំហំពីស្តុង និងកម្លាំងរុញ F₁ ហើយចុច “រុញ”។ ចុចលើ F₁, p ឬ F₂ ដើម្បីដឹងន័យ។');
+  else c=T({brake:'ហ្វ្រាំងឡាន មើលពីលើ។ រំកិលដើម្បីប្តូរកម្លាំងជើងជាន់ហ្វ្រាំង។',jack:'ជែកធារាសាស្ត្រនៅក្រោមជ្រុងឡាន។ រំកិលដើម្បីប្តូរកម្លាំងដៃ។'}[F.sc]);
+  $('#cue').innerHTML=c;$('#cue').classList.toggle('fresh',L.step===2&&fresh>=0&&!hint);
+}
+function panel(){
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<button type="button" data-s="${i}" ${i===L.step?'aria-current="step"':''} ${unlocked(i)?'':'disabled'} class="${i<L.step||(i===4&&L.done)?'dn':''}"><b>${kd(i+1)}</b>${T(s)}</button>`).join('');
+  let h='';
+  if(L.step===0){
+    h=`<h2>${T('មុននឹងចាប់ផ្តើម៖ ពាក្យសំខាន់ 4')}</h2><p>${T('ជាងនៅហាងជួសជុល លើកឡានធ្ងន់ដោយរុញស្នប់តូចមួយ។ អានពាក្យទាំង 4 នេះ ហើយចុច “មើលក្នុងមន្ទីរពិសោធន៍” ដើម្បីឃើញវានៅខាងលើ។')}</p><ul class="bas">`;
+    h+=BASICS.map(b=>`<li>${ICO[b.k]}<div><h3>${T(b.n)} <span class="sym">${kd(b.sy)}</span></h3><p>${T(b.t)}</p><button type="button" class="see" data-see="${b.k}">${T('មើលក្នុងមន្ទីរពិសោធន៍')}</button></div></li>`).join('')+'</ul>';
+    h+=`<p class="need">${T('ចុចលើប្រអប់លេខក្រោមរូបខាងលើ ដើម្បីអានពាក្យទាំងនេះម្តងទៀតពេលណាក៏បាន។')}</p><button type="button" class="go" data-go="1">${T('ខ្ញុំយល់ហើយ · ទៅទាយ')}</button>`;
+  }else if(L.step===1){
+    h=`<h2>${T('ទាយមុនសាកល្បង')}</h2><p>${T('មុននឹងសាកល្បង សូមទាយចម្លើយរបស់អ្នក។ ទាយខុសក៏មិនអីដែរ។')}</p>`;
+    h+=PRED.map((p,i)=>`<fieldset><legend>${T((i+1)+'. '+p.q)}</legend>${p.o.map((o,j)=>`<button type="button" class="opt" data-p="${i}" data-o="${j}" aria-pressed="${L.pred[i]===j}">${T(o)}</button>`).join('')}</fieldset>`).join('');
+    const ok=unlocked(2);
+    h+=`<button type="button" class="go" data-go="2" ${ok?'':'disabled'}>${T('ចាប់ផ្តើមសាកល្បង')}</button>${ok?'':`<p class="need">${T('សូមជ្រើសចម្លើយទាំងពីរសិន')}</p>`}`;
+  }else if(L.step===2){
+    const k=L.tasks.findIndex(v=>!v);
+    h=`<h2>${T('សាកល្បងក្នុងមន្ទីរពិសោធន៍')}</h2><p>${T('ធ្វើកិច្ចការទាំង 4 ខាងក្រោម នៅផ្ទាំង “ម៉ាស៊ីនលើក”។')}</p><ol class="tasks">`;
+    h+=TASKS.map((t,i)=>`<li class="${L.tasks[i]?'ok':''} ${i===k?'now':''}"><span class="tk">${L.tasks[i]?'✓':kd(i+1)}</span><span>${T(t.t)}${L.tasks[i]?`<span class="obs">${T(t.o)}</span>`:''}</span></li>`).join('')+'</ol>';
+    const ok=unlocked(3);
+    h+=`<button type="button" class="go" data-go="3" ${ok?'':'disabled'}>${T('មើលច្បាប់')}</button>${ok?'':`<p class="need">${T('បញ្ចប់កិច្ចការទាំងអស់សិន')}</p>`}`;
+  }else if(L.step===3){
+    const q=press();
+    h=`<h2>${T('អ្វីដែលអ្នកបានរកឃើញ')}</h2>`;
+    h+=`<div class="rule"><h3>${T('ការបញ្ជូនសម្ពាធ និងម៉ាស៊ីនលើកធារាសាស្ត្រ')}</h3><p class="law">F₂ ÷ F₁ = S₂ ÷ S₁</p><p>${T('ពីស្តុងតូចបង្កើតសម្ពាធ p = F₁ ÷ S₁។ តាមច្បាប់ប៉ាស្កាល់ សម្ពាធនេះបញ្ជូនទៅពីស្តុងធំស្មើៗគ្នា ដូច្នេះ F₂ = p × S₂។ ពីស្តុងធំមានក្រឡាផ្ទៃធំជាងប៉ុន្មានដង កម្លាំង F₂ ក៏ធំជាង F₁ ប៉ុណ្ណោះដង។')}</p>`;
+    h+=`<div class="live">${T('ម៉ាស៊ីនរបស់អ្នក៖')}<b>${kd(`p = ${num(P.F)} N ÷ ${q.s1} m² = ${num(q.p)} Pa`)}</b><b>${kd(`F₂ = ${num(q.p)} Pa × ${q.s2} m² = ${num(q.F2)} N`)}</b></div>`;
+    h+=`<p>${T('តែមិនមែនបានទាំងអស់ទេ៖ កម្លាំងធំឡើង តែចម្ងាយខ្លីចុះ។ ពីស្តុងតូចចុះ 20 cm ពីស្តុងធំឡើងតែ 20 × S₁ ÷ S₂ cm។ ហេតុនេះហើយ ជាងត្រូវរុញច្រើនដងទើបលើកឡានបានខ្ពស់។')}</p>`;
+    h+=`<p>${T('មើលច្បាប់នេះក្នុងជីវិតពិត៖')}</p><div class="lifes"><button type="button" class="see" data-life="brake">${T('ហ្វ្រាំងឡាន')}</button><button type="button" class="see" data-life="jack">${T('ជែកលើកឡាន')}</button></div></div>`;
+    h+=`<h3>${T('ការទាយរបស់អ្នក')}</h3><ul class="pred">`+PRED.map((p,i)=>{const a=L.pred[i],y=a===p.a;return `<li>${T((i+1)+'. អ្នកទាយ៖ '+(a!==null?p.o[a]:'—'))} · ${y?`<span class="y">${T('ត្រូវ')}</span>`:`<span class="n">${T('ចម្លើយពិត៖')}</span> ${T(p.o[p.a])}`}</li>`}).join('')+'</ul>';
+    h+=`<p class="en">${T('ពាក្យជាភាសាអង់គ្លេស៖')} ${T('សម្ពាធ')} = pressure · ${T('ក្រឡាផ្ទៃ')} = area · ${T('ពីស្តុង')} = piston · ${T('ច្បាប់ប៉ាស្កាល់')} = Pascal's law · ${T('ហ្វ្រាំង')} = brake</p>`;
+    h+=`<button type="button" class="go" data-go="4">${T('ទៅសំណួរ')}</button>`;
+  }else if(L.done){
+    h=`<h2>${T('អស្ចារ្យ! អ្នកបានបញ្ចប់មេរៀននេះ។')}</h2><p class="score">${kd(L.score+'/'+QS.length)}</p><p style="text-align:center">${T('សំណួរដែលអ្នកឆ្លើយត្រូវលើកដំបូង')}</p><p>${T('មេរៀនបន្ទាប់ក្នុងភូមិ៖')} <a href="../circuit-lab/">${T('ភ្លើងក្នុងផ្ទះ · សៀគ្វីអគ្គិសនីសាមញ្ញ')}</a></p><button type="button" class="go" data-again="1">${T('ធ្វើមេរៀនម្តងទៀត')}</button>`;
+  }else{
+    const Q=QS[L.q];
+    h=`<p class="qn">${T('សំណួរ '+(L.q+1)+'/'+QS.length)}</p><div class="bar"><i style="width:${(L.q/QS.length*100).toFixed(0)}%"></i></div><h2>${T(Q.q.replace(/\d{4,}/g,num))}</h2>`;
+    h+=Q.o.map((o,j)=>{const c=L.ok&&j===Q.a?'yes':L.wr.includes(j)?'no':'';return `<button type="button" class="opt ${c}" data-a="${j}" ${L.ok||L.wr.includes(j)?'disabled':''}>${T(o.replace(/\d{4,}/g,num))}</button>`}).join('');
+    if(L.ok)h+=`<div class="good"><b>${T('ត្រូវហើយ!')}</b> ${T(Q.e.replace(/\d{4,}/g,num))}<button type="button" class="go" data-next="1">${T(L.q+1<QS.length?'សំណួរបន្ទាប់':'មើលលទ្ធផល')}</button></div>`;
+    else if(L.wr.length)h+=`<div class="hint"><b>${T('មិនទាន់ត្រូវទេ។')}</b> ${T(Q.h)}${L.tried?`<p>${T('អ្នកបានសាកល្បងហើយ។ សូមជ្រើសចម្លើយម្តងទៀត។')}</p>`:''}<button type="button" class="try" data-try="1">${T('សាកក្នុងមន្ទីរពិសោធន៍')}</button></div>`;
+  }
+  $('#step').innerHTML=h;
+  cue();
+}
+function renderRev(){
+  pr($('#rvb'),L.review);$('#rev').hidden=!L.review;
+  if(L.review)$('#gl').innerHTML=GLOSS.map(r=>`<tr><td>${kd(r[0])}</td><td>${r[1]}</td><td>${kd(r[2])}</td></tr>`).join('');
+}
+function update(){
+  if(L.step===2&&!L.done)TASKS.forEach((k,i)=>{if(!L.tasks[i]&&k.ok()){L.tasks[i]=1;fresh=i}});
+  draw();ctl();save();panel();renderRev();if(TERM)showTerm(TERM);
+}
+const ch=f=>{fresh=-1;f();update()};
+const scrollTo=el=>el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});
+const go=(i,el)=>{if(!unlocked(i))return;L.step=i;if(i===3)L.rule=1;fresh=-1;update();scrollTo(el||$('#panel'))};
+const setView=v=>{L.view=v;HL='';if(TERM&&v!=='press')showTerm('')};
+
+/* ---------- events ---------- */
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)ch(()=>setView(b.dataset.v))});
+$('#pf').addEventListener('input',e=>ch(()=>{P.F=+e.target.value;P.msg=''}));
+$('#p1').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!PA)ch(()=>{P.s1=+b.dataset.i;P.lift=0;P.msg=''})});
+$('#p2').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!PA)ch(()=>{P.s2=+b.dataset.i;P.lift=0;P.msg=''})});
+$('#pw').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b&&!PA)ch(()=>{P.load=b.dataset.w;P.lift=0;P.msg=''})});
+$('#pp').onclick=()=>{if(PA)return;const m=press();fresh=-1;
+  if(!m.can){P.msg='weak';if(L.step===2&&P.load==='t'&&P.s2===0)L.did.weak=1;return update()}
+  if(P.lift>=LIFTMAX){P.msg='top';return update()}
+  const to=Math.min(LIFTMAX,Math.round((P.lift+PUMPS*STROKE*m.s1/m.s2)*100)/100);P.msg='up';
+  if(L.step===2){if(P.load==='m')L.did.m=1;if(P.load==='c'&&P.F<=500)L.did.car=1;if(P.s1===2)L.did.wide=1}
+  if(RM.matches){P.lift=to;return update()}
+  PA={t0:performance.now(),from:P.lift,to};update()};
+$('#pd').onclick=()=>{if(!PA)ch(()=>{P.lift=0;P.msg=''})};
+$('#pr').onclick=()=>{if(!PA)ch(()=>Object.assign(P,P0))};
+$('#dd').onclick=()=>{L.d2=L.d2?0:1;update()};
+document.addEventListener('lab3d-ready',()=>{GL=1;update()});
+$('#ls').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b)ch(()=>F.sc=b.dataset.sc)});
+$('#lr').addEventListener('input',e=>ch(()=>{const v=+e.target.value;if(F.sc==='brake')F.bf=v;else F.jf=v}));
+$('#cue').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)ch(()=>setView(b.dataset.jump))});
+$('#panel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.s!==undefined)return go(+d.s);
+  if(d.see){setView('press');flash(d.see);showTerm(d.see);update();scrollTo($('#lab'));return}
+  if(d.life){setView('life');F.sc=d.life;update();scrollTo($('#lab'));return}
+  if(d.p!==undefined){L.pred[+d.p]=+d.o;return update()}
+  if(d.go!==undefined)return go(+d.go,+d.go===2?$('#lab'):null);
+  if(d.a!==undefined){const a=+d.a,Q=QS[L.q];if(a===Q.a){L.ok=1;if(!L.wr.length)L.score++}else{L.wr.push(a);L.tried=0}return update()}
+  if(d.try){const s=QS[L.q].s;setView(s.view);
+    if(s.view==='press'){Object.assign(P,P0,{F:s.F,s1:s.s1,s2:s.s2});PA=null}
+    else F.sc=s.sc;
+    L.tried=1;update();scrollTo($('#lab'));return}
+  if(d.next){L.q++;L.wr=[];L.ok=0;L.tried=0;if(L.q>=QS.length)L.done=1;update();scrollTo($('#panel'));return}
+  if(d.again){L=Object.assign(JSON.parse(JSON.stringify(L0)),{review:L.review});Object.assign(P,P0);Object.assign(F,F0);PA=null;fresh=-1;update();scrollTo($('#panel'))}
+});
+function showTerm(k){TERM=k;const b=BASICS.find(x=>x.k===k);const t=$('#term');
+  if(!b){t.hidden=true;t.innerHTML='';}else{t.hidden=false;t.innerHTML=`${ICO[k]}<div><b>${T(b.n)} <span class="sym">${kd(b.sy)}</span></b>${T(b.t)}</div><button type="button" class="x" aria-label="Close">×</button>`}
+  document.querySelectorAll('.met button').forEach(x=>x.setAttribute('aria-expanded',x.dataset.term===TERM));}
+$('#met').addEventListener('click',e=>{const b=e.target.closest('[data-term]');if(!b)return;const k=b.dataset.term;if(TERM===k){showTerm('');HL=''}else{showTerm(k);flash(k)}draw()});
+$('#term').addEventListener('click',e=>{if(e.target.closest('.x')){showTerm('');HL='';draw()}});
+$('#rvb').onclick=()=>{L.review=L.review?0:1;update()};
+if(L.q>=QS.length&&!L.done)L.q=0;
+update();requestAnimationFrame(tick);
+}
+</script>
+<script type="module" src="lift3d.js"></script>
+</body>
+</html>

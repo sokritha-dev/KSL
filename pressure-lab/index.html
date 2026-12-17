@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liquid pressure lab, grade 7 (Khmer)</title>
-<meta name="claude:search" content="An interactive grade 7 physics lab in Khmer about liquid pressure and the hydraulic press. Students lower a pressure gauge into a water tank, change the liquid (kerosene, fresh water, salt water), turn the gauge in different directions and open holes to see water jets. A hydraulic car lift lets them pick piston sizes and a push force to lift a motorbike, car or truck. Real-life scenes show a water tower feeding a house, a dam and a diver. A five-step lesson: basics, predict, try, the rules p = d × h and F2 ÷ F1 = S2 ÷ S1, and questions with hints.">
+<meta name="claude:search" content="An interactive grade 7 physics lab in Khmer about liquid pressure, set on the village water tank. Students lower a pressure gauge into the tank, change the liquid (kerosene, fresh water, salt water), turn the gauge, open three holes to see the jets, and look at a water tower, a dam and a diver.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
@@ -190,6 +190,7 @@ mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decor
 .vrow{display:none;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 0;font-size:12px;color:var(--mut)}
 .lab.gl.v3a .vrow{display:flex}
 .vrow .lnk{min-height:40px;font-size:13px}
+.tabs.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -201,7 +202,7 @@ mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decor
 <main class="wrap">
   <section class="lab" id="lab" aria-label="Lab">
     <div class="story"><span class="sk" id="sk"></span><p><span id="stx"></span> <a href="../#water" id="sback"></a></p></div>
-    <div class="tabs" role="group" aria-label="View"><button type="button" data-v="jar" id="vj"></button><button type="button" data-v="press" id="vp"></button><button type="button" data-v="life" id="vl"></button></div>
+    <div class="tabs t2" role="group" aria-label="View"><button type="button" data-v="jar" id="vj"></button><button type="button" data-v="life" id="vl"></button><button type="button" data-v="press" id="vp" hidden></button></div>
     <p class="cue" id="cue"></p>
     <svg id="sim" viewBox="0 0 360 252" role="img" aria-label="Lab"></svg>
     <div class="s3d" id="s3d" role="img" aria-label="The village water tank in 3D"><button type="button" class="s3r" id="s3r" aria-label="Reset view">⟲</button></div>
@@ -253,7 +254,6 @@ mark{background:#ffe27a;color:#2a1f00;border-radius:3px;padding:0 2px;text-decor
       <li><b>Liquids:</b> kerosene d = 8 000 N/m³, fresh water 10 000 N/m³, concentrated salt water 12 000 N/m³ (about 1.2 kg per litre, close to fully salted brine). The egg example in the basics step relies on this.</li>
       <li><b>Air pressure left out:</b> the gauge shows only the pressure from the liquid (gauge pressure), not the air pressing on the surface. The diver scene mentions air pressure once (10 m of water adds about 100 000 Pa, close to the air's pressure). Check that this matches what grade 7 is taught.</li>
       <li><b>Water jets:</b> the tank stands on a table as tall as the tank (1 m), and a tap keeps it full. With that height the lowest hole sprays farthest, which is the point of the lesson. If a teacher does the real experiment with the tank on the floor, the middle hole can spray farthest, so the tank should be raised. Jets are drawn without friction, and their speed does not depend on the liquid, which is physically correct.</li>
-      <li><b>Hydraulic press:</b> F₂ ÷ F₁ = S₂ ÷ S₁ and p = F ÷ S, areas in m², forces in N. Friction and piston weight are ignored. Each stroke moves the small piston 20 cm, so the load rises 20 × S₁ ÷ S₂ cm; one press of the push button makes 5 strokes, and the load stops at 20 cm. Vehicle weights are rounded: motorbike 1 000 N, car 10 000 N, small truck 40 000 N.</li>
       <li><b>Words:</b> សម្ពាធ (pressure), ទម្ងន់មាឌ (specific weight), ជម្រៅ (depth), ក្រឡាផ្ទៃ (area), ពីស្តុង (piston), ម៉ាស៊ីនលើកធារាសាស្ត្រ (hydraulic lift), ច្បាប់ប៉ាស្កាល់ (Pascal's law), ឧបករណ៍វាស់សម្ពាធ (pressure gauge). The textbook may use other words, for example ម៉ាស៊ីនចុចធារាសាស្ត្រ for the hydraulic press.</li>
       <li><b>Analogies in the basics step:</b> a pile of books for depth, a nail point and a knife edge for pressure, an egg in salt water for specific weight, and squeezing a water bag with holes for Pascal's law. Are these clear to grade 7 students?</li>
       <li><b>Real-life scenes:</b> a water tower feeding taps at 1 m and 5 m in a two-storey house, a 45 m dam whose water rises in the rainy season, and a diver in fresh water down to 30 m. Pressure in these scenes is from the water only.</li>
@@ -278,13 +278,14 @@ const LOAD={m:{n:'ម៉ូតូ',w:1000},c:{n:'ឡាន',w:10000},t:{n:'ឡ�
 const HOLES=[0.2,0.5,0.8];
 const J0={h:0.2,dir:'d',liq:'w',holes:0,arrows:0},P0={F:100,s1:0,s2:0,load:'c',lift:0,msg:''},F0={sc:'tower',th:10,lv:30,dv:10};
 const J={...J0},P={...P0},F={...F0};let PA=null;
-const L0={step:0,pred:[null,null],tasks:[0,0,0,0,0],seen:{o:0,s:0},pushOK:0,rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,review:0,view:'jar',d2:0};
+const L0={step:0,pred:[null,null],tasks:[0,0,0,0],seen:{o:0,s:0},rule:0,q:0,wr:[],ok:0,tried:0,score:0,done:0,review:0,view:'jar',d2:0};
 let L=JSON.parse(JSON.stringify(L0));
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')Object.assign(L,v)}catch(e){}
-if(!['jar','press','life'].includes(L.view))L.view='jar';
-// links from the village: #tank opens the water tank, #lift the garage's car lift
-if(location.hash==='#lift')L.view='press';else if(location.hash==='#tank')L.view='jar';
-if(!Array.isArray(L.tasks)||L.tasks.length!==5)L.tasks=[0,0,0,0,0];
+// the car lift has its own lab now (the village garage); old links to #lift go there
+if(location.hash==='#lift')location.replace('../lift-lab/');
+if(!['jar','life'].includes(L.view))L.view='jar';
+if(location.hash==='#tank')L.view='jar';
+if(!Array.isArray(L.tasks)||L.tasks.length!==4)L.tasks=[0,0,0,0];
 if(!L.seen||typeof L.seen!=='object')L.seen={o:0,s:0};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
 
@@ -297,14 +298,13 @@ const num=x=>{if(!isFinite(x))return '—';x=Math.round(x*100)/100;const [a,b]=S
 
 const PRED=[
  {q:'ធុងទឹកមួយមានរន្ធ 3 នៅកម្ពស់ខុសគ្នា។ តើទឹកពីរន្ធណាបាញ់ខ្លាំង និងឆ្ងាយជាងគេ?',o:['រន្ធខាងលើ','រន្ធកណ្តាល','រន្ធខាងក្រោម'],a:2},
- {q:'ស៊ីរ៉ាំងពីរ តូចមួយ ធំមួយ ភ្ជាប់គ្នាដោយបំពង់ពេញទឹក។ បើរុញស៊ីរ៉ាំងតូចតិចៗ តើកម្លាំងដែលរុញឡើងលើស៊ីរ៉ាំងធំទៅជាយ៉ាងណា?',o:['តូចជាង','ស្មើគ្នា','ធំជាង'],a:2}
+ {q:'ឧបករណ៍វាស់សម្ពាធនៅជម្រៅ 0.5 m ក្នុងធុងទឹក មាត់វាបែរចុះក្រោម។ បើបង្វែរមាត់វាទៅចំហៀង ដោយទុកជម្រៅដដែល តើសម្ពាធ p ទៅជាយ៉ាងណា?',o:['តូចជាង','ស្មើគ្នា','ធំជាង'],a:1}
 ];
 const TASKS=[
  {v:'jar',t:'រំកិលឧបករណ៍វាស់ចុះឲ្យជ្រៅដល់ 0.8 m ឬជ្រៅជាងនេះ។ មើលទ្រនិចវាស់សម្ពាធ p។',o:'កាន់តែជ្រៅ សម្ពាធកាន់តែធំ។ ជម្រៅកើន 2 ដង សម្ពាធក៏កើន 2 ដង។',ok:()=>L.view==='jar'&&J.h>=0.79},
  {v:'jar',t:'ទុកជម្រៅដដែល ហើយបង្វែរមាត់ឧបករណ៍វាស់ឲ្យបែរទៅចំហៀង ឬឡើងលើ។',o:'នៅជម្រៅដូចគ្នា សម្ពាធស្មើគ្នាគ្រប់ទិស៖ ចុះក្រោម ចំហៀង និងឡើងលើ។',ok:()=>L.view==='jar'&&J.dir!=='d'&&J.h>0},
  {v:'jar',t:'ប្តូរវត្ថុរាវទៅប្រេងកាត ហើយទៅទឹកអំបិលខាប់ នៅជម្រៅដដែល។ មើលសម្ពាធ p។',o:'វត្ថុរាវធ្ងន់ជាង (d ធំជាង) បង្កើតសម្ពាធធំជាង នៅជម្រៅដូចគ្នា។',ok:()=>L.seen.o&&L.seen.s},
- {v:'jar',t:'បើករន្ធទាំង 3 នៅជញ្ជាំងធុង ហើយមើលទឹកបាញ់។',o:'ទឹកពីរន្ធខាងក្រោមបាញ់ខ្លាំង និងឆ្ងាយជាងគេ ព្រោះនៅទីនោះសម្ពាធធំជាងគេ។',ok:()=>L.view==='jar'&&J.holes},
- {v:'press',t:'ក្នុងផ្ទាំង “ម៉ាស៊ីនលើក” លើកឡាន (10 000 N) ដោយរុញ F₁ មិនលើស 500 N។ ជ្រើសទំហំពីស្តុង ហើយចុច “រុញ”។',o:'ពីស្តុងតូចបង្កើតសម្ពាធ p = F₁ ÷ S₁។ សម្ពាធនេះបញ្ជូនទៅពីស្តុងធំ ដែលមានក្រឡាផ្ទៃធំជាង ដូច្នេះកម្លាំង F₂ ធំជាងច្រើនដង។',ok:()=>L.pushOK}
+ {v:'jar',t:'បើករន្ធទាំង 3 នៅជញ្ជាំងធុង ហើយមើលទឹកបាញ់។',o:'ទឹកពីរន្ធខាងក្រោមបាញ់ខ្លាំង និងឆ្ងាយជាងគេ ព្រោះនៅទីនោះសម្ពាធធំជាងគេ។',ok:()=>L.view==='jar'&&J.holes}
 ];
 const QS=[
  {q:'ហេតុអ្វីបានជាជញ្ជាំងទំនប់ក្រាស់នៅខាងក្រោម ជាងនៅខាងលើ?',o:['ព្រោះសម្ពាធទឹកធំបំផុតនៅបាត','ព្រោះទឹកនៅបាតត្រជាក់ជាង','ដើម្បីឲ្យមើលទៅស្អាត'],a:0,
@@ -313,8 +313,6 @@ const QS=[
   h:'ប្រើ p = d × h ឬដាក់ឧបករណ៍វាស់ក្នុងទឹកសាប នៅជម្រៅ 0.5 m ហើយអានទ្រនិច។',e:'p = 10000 N/m³ × 0.5 m = 5000 Pa',s:{view:'jar',h:0.5,liq:'w'}},
  {q:'នៅជម្រៅ 0.5 m ដូចគ្នា តើសម្ពាធក្នុងប្រេងកាត ធៀបនឹងក្នុងទឹកសាប ទៅជាយ៉ាងណា?',o:['តូចជាង','ធំជាង','ស្មើគ្នា'],a:0,
   h:'ដាក់ឧបករណ៍វាស់នៅ 0.5 m ហើយប្តូររវាងទឹកសាប និងប្រេងកាត។ មើលសម្ពាធ p។',e:'ប្រេងកាតស្រាលជាង (d = 8000 N/m³) ដូច្នេះ p = 8000 × 0.5 = 4000 Pa តូចជាង 5000 Pa ក្នុងទឹកសាប។',s:{view:'jar',h:0.5,liq:'w'}},
- {q:'ម៉ាស៊ីនលើកមួយមាន S₁ = 0.01 m² និង S₂ = 0.5 m²។ បើរុញពីស្តុងតូចដោយ F₁ = 100 N តើកម្លាំង F₂ លើពីស្តុងធំស្មើប៉ុន្មាន?',o:['5000 N','100 N','50 N'],a:0,
-  h:'ក្នុងផ្ទាំង “ម៉ាស៊ីនលើក” កំណត់ S₁ = 0.01 m², S₂ = 0.5 m² និង F₁ = 100 N ហើយអាន F₂។',e:'p = 100 N ÷ 0.01 m² = 10000 Pa។ F₂ = 10000 Pa × 0.5 m² = 5000 N គឺធំជាង F₁ 50 ដង។',s:{view:'press',F:100,s1:0,s2:2}},
  {q:'ផ្ទះមួយទទួលទឹកពីអាងទឹកលើប៉មទឹក។ តើរ៉ូប៊ីណេណាហូរទឹកខ្លាំងជាង?',o:['រ៉ូប៊ីណេជាន់ផ្ទាល់ដី','រ៉ូប៊ីណេជាន់លើ','ខ្លាំងស្មើគ្នា'],a:0,
   h:'មើលប៉មទឹកក្នុងផ្ទាំង “ក្នុងជីវិត”។ ប្រៀបធៀបទឹកពីរ៉ូប៊ីណេទាំងពីរ ហើយសាកបន្ទាបផ្ទៃទឹកក្នុងអាង។',e:'រ៉ូប៊ីណេជាន់ផ្ទាល់ដីនៅទាបជាង ដូច្នេះវាជ្រៅជាងពីផ្ទៃទឹកក្នុងអាង (h ធំជាង) ហើយសម្ពាធធំជាង។',s:{view:'life',sc:'tower',th:8}}
 ];
@@ -330,10 +328,9 @@ const BASICS=[
  {k:'F',n:'កម្លាំង',sy:'F · ញូតុន (N)',t:'កម្លាំង គឺការរុញ ឬការទាញ។ ទម្ងន់ គឺកម្លាំងដែលផែនដីទាញវត្ថុចុះក្រោម។ វត្ថុម៉ាស 1 kg មានទម្ងន់ប្រហែល 10 N ហើយឡានម៉ាស 1000 kg មានទម្ងន់ប្រហែល 10000 N។'},
  {k:'p',n:'សម្ពាធ',sy:'p · ប៉ាស្កាល់ (Pa)',t:'សម្ពាធ ប្រាប់ថាកម្លាំងសង្កត់ខ្លាំងប៉ុណ្ណាលើក្រឡាផ្ទៃនីមួយៗ៖ p = F ÷ S។ កម្លាំងដូចគ្នា សង្កត់លើក្រឡាផ្ទៃតូច បង្កើតសម្ពាធធំ ដូចចុងដែកគោល ឬមុខកាំបិតមុត។ 1 Pa គឺកម្លាំង 1 N លើក្រឡាផ្ទៃ 1 m²។'},
  {k:'h',n:'ជម្រៅ',sy:'h · ម៉ែត្រ (m)',t:'ជម្រៅ គឺចម្ងាយពីផ្ទៃវត្ថុរាវចុះទៅក្រោម។ ស្រមៃមើលសៀវភៅដាក់គរលើគ្នា៖ សៀវភៅខាងក្រោមបំផុតទ្រទម្ងន់សៀវភៅទាំងអស់ពីលើវា។ ទឹកក៏ដូចគ្នា៖ កាន់តែជ្រៅ ទឹកនៅពីលើកាន់តែច្រើន ហើយសម្ពាធកាន់តែធំ។'},
- {k:'d',n:'ទម្ងន់មាឌ',sy:'d · N/m³',t:'ទម្ងន់មាឌ គឺទម្ងន់នៃវត្ថុរាវ 1 m³។ ទឹកសាបមាន d = 10000 N/m³។ ប្រេងកាតស្រាលជាង (8000 N/m³) ហើយទឹកអំបិលខាប់ធ្ងន់ជាង (12000 N/m³)។ ហេតុនេះហើយ ពងមាន់លិចក្នុងទឹកសាប តែអណ្តែតក្នុងទឹកអំបិលខាប់។'},
- {k:'P',n:'ការបញ្ជូនសម្ពាធ',sy:'ច្បាប់ប៉ាស្កាល់',t:'បើយើងសង្កត់លើវត្ថុរាវដែលនៅក្នុងភាជន៍បិទជិត សម្ពាធនោះបញ្ជូនទៅគ្រប់កន្លែងក្នុងវត្ថុរាវ ស្មើៗគ្នា។ ដូចពេលច្របាច់ថង់ទឹកដែលមានរន្ធច្រើន៖ ទឹកបាញ់ចេញពីគ្រប់រន្ធ។ ម៉ាស៊ីនលើកឡាននៅហាងជួសជុល ប្រើច្បាប់នេះ។'}
+ {k:'d',n:'ទម្ងន់មាឌ',sy:'d · N/m³',t:'ទម្ងន់មាឌ គឺទម្ងន់នៃវត្ថុរាវ 1 m³។ ទឹកសាបមាន d = 10000 N/m³។ ប្រេងកាតស្រាលជាង (8000 N/m³) ហើយទឹកអំបិលខាប់ធ្ងន់ជាង (12000 N/m³)។ ហេតុនេះហើយ ពងមាន់លិចក្នុងទឹកសាប តែអណ្តែតក្នុងទឹកអំបិលខាប់។'}
 ];
-const HLV={p:'jar',h:'jar',d:'jar',F:'press',P:'press'};
+const HLV={p:'jar',h:'jar',d:'jar',F:'jar'};
 let HL='',HLt=0,TERM='',fresh=-1,segs=[];
 const flash=k=>{HL=k;clearTimeout(HLt);HLt=setTimeout(()=>{HL='';draw()},6000)};
 
@@ -481,13 +478,11 @@ function meters(){
 const pr=(el,on)=>el.setAttribute('aria-pressed',!!on);
 function ctl(){
   $('#ttl').innerHTML=T('សម្ពាធវត្ថុរាវ');$('#sub').innerHTML=T('រូបវិទ្យា ថ្នាក់ទី 7 · មន្ទីរពិសោធន៍');
-  [['vj','jar','ធុងទឹក'],['vp','press','ម៉ាស៊ីនលើក'],['vl','life','ក្នុងជីវិត']].forEach(([id,v,t])=>{$('#'+id).innerHTML=T(t);pr($('#'+id),L.view===v)});
-  const G=L.view==='press';
-  $('#sk').innerHTML=T(G?'រសៀលល្ងាច · 4 / 5':'ព្រឹក · 1 / 5');
-  $('#stx').innerHTML=T(G?'នៅហាងជួសជុលមាត់ផ្លូវ ជាងលើកឡានឡើងដោយរុញស្នប់តូចមួយចុះតិចៗ។ សាកមើលថា ហេតុអ្វីកម្លាំងដៃតិចអាចលើកឡានធ្ងន់បាន ហើយគេប្រើទំហំពីស្តុងប៉ុណ្ណា។':'ព្រឹកនេះ ក្មេងៗឡើងមើលធុងទឹកលើជើងខ្ពស់នៅក្នុងភូមិ។ តោះដាក់ឧបករណ៍វាស់សម្ពាធចូលក្នុងធុង ហើយបើករន្ធ 3 ដើម្បីដឹងថា ហេតុអ្វីទឹកហូរខ្លាំងពេលធុងនៅខ្ពស់។');
-  $('#sback').href=G?'../#garage':'../#water';
+  [['vj','jar','ធុងទឹក'],['vl','life','ក្នុងជីវិត']].forEach(([id,v,t])=>{$('#'+id).innerHTML=T(t);pr($('#'+id),L.view===v)});
+  $('#sk').innerHTML=T('ព្រឹក · 1 / 5');
+  $('#stx').innerHTML=T('ព្រឹកនេះ ក្មេងៗឡើងមើលធុងទឹកលើជើងខ្ពស់នៅក្នុងភូមិ។ តោះដាក់ឧបករណ៍វាស់សម្ពាធចូលក្នុងធុង ហើយបើករន្ធ 3 ដើម្បីដឹងថា ហេតុអ្វីទឹកហូរខ្លាំងពេលធុងនៅខ្ពស់។');
   $('#sback').innerHTML=T('← ត្រឡប់ទៅភូមិ');
-  const a3=L.view==='jar'||L.view==='press';$('#lab').classList.toggle('v3a',a3);$('#lab').classList.toggle('v3',a3&&!L.d2);
+  const a3=L.view==='jar';$('#lab').classList.toggle('v3a',a3);$('#lab').classList.toggle('v3',a3&&!L.d2);
   $('#dd').innerHTML=T(L.d2?'មើលជា':'មើលជាគំនូស')+(L.d2?' 3D':' 2D');$('#drag').innerHTML=L.d2?'':T('អូសរូបដើម្បីបង្វិល · ច្បិចដើម្បីពង្រីក');
   $('#cj').hidden=L.view!=='jar';$('#cp').hidden=L.view!=='press';$('#cl').hidden=L.view!=='life';
   meters();
@@ -531,7 +526,7 @@ function ctl(){
 
 /* ---------- lesson ---------- */
 const unlocked=i=>i<=1||(i===2&&L.pred.every(v=>v!==null))||(i===3&&L.tasks.every(Boolean))||(i===4&&L.tasks.every(Boolean)&&L.rule);
-const VN={jar:'ធុងទឹក',press:'ម៉ាស៊ីនលើក',life:'ក្នុងជីវិត'};
+const VN={jar:'ធុងទឹក',life:'ក្នុងជីវិត'};
 function cue(){
   let c='';const hint=L.step===4&&!L.done&&L.wr.length&&!L.ok;
   if(hint)c=`<b>${T('ជំនួយ៖')}</b> ${T(QS[L.q].h)}`;
@@ -539,7 +534,7 @@ function cue(){
     if(fresh>=0)c=`<span>✓ ${T(TASKS[fresh].o)}</span>`;
     else{const k=L.tasks.findIndex(v=>!v);
       if(k<0)c=T('ធ្វើបានទាំងអស់ហើយ! ចុច “មើលច្បាប់” ខាងក្រោម។');
-      else{c=`<b>${T('កិច្ចការ '+(k+1)+'/5៖')}</b> ${T(TASKS[k].t)}`;if(TASKS[k].v!==L.view)c+=`<button type="button" class="jump" data-jump="${TASKS[k].v}">${T('បើក “'+VN[TASKS[k].v]+'”')}</button>`}}
+      else{c=`<b>${T('កិច្ចការ '+(k+1)+'/4៖')}</b> ${T(TASKS[k].t)}`;if(TASKS[k].v!==L.view)c+=`<button type="button" class="jump" data-jump="${TASKS[k].v}">${T('បើក “'+VN[TASKS[k].v]+'”')}</button>`}}
   }
   else if(L.view==='jar')c=T('រំកិលគ្រាប់រំកិលខាងក្រោម ដើម្បីដាក់ឧបករណ៍វាស់ឲ្យជ្រៅ ឬរាក់។ ចុចលើ h, d ឬ p ដើម្បីដឹងន័យ។');
   else if(L.view==='press')c=T('ជ្រើសទំហំពីស្តុង និងកម្លាំងរុញ F₁ ហើយចុច “រុញ”។ ចុចលើ F₁, p ឬ F₂ ដើម្បីដឹងន័យ។');
@@ -550,7 +545,7 @@ function panel(){
   $('#steps').innerHTML=STEPS.map((s,i)=>`<button type="button" data-s="${i}" ${i===L.step?'aria-current="step"':''} ${unlocked(i)?'':'disabled'} class="${i<L.step||(i===4&&L.done)?'dn':''}"><b>${kd(i+1)}</b>${T(s)}</button>`).join('');
   let h='';
   if(L.step===0){
-    h=`<h2>${T('មុននឹងចាប់ផ្តើម៖ ពាក្យសំខាន់ 5')}</h2><p>${T('យើងជួបសម្ពាធរាល់ថ្ងៃ៖ ពេលមុជទឹក ពេលបើករ៉ូប៊ីណេ ឬពេលជាងលើកឡាន។ អានពាក្យទាំង 5 នេះ ហើយចុច “មើលក្នុងមន្ទីរពិសោធន៍” ដើម្បីឃើញវានៅខាងលើ។')}</p><ul class="bas">`;
+    h=`<h2>${T('មុននឹងចាប់ផ្តើម៖ ពាក្យសំខាន់ 4')}</h2><p>${T('យើងជួបសម្ពាធរាល់ថ្ងៃ៖ ពេលមុជទឹក ឬពេលបើករ៉ូប៊ីណេ។ អានពាក្យទាំង 4 នេះ ហើយចុច “មើលក្នុងមន្ទីរពិសោធន៍” ដើម្បីឃើញវានៅខាងលើ។')}</p><ul class="bas">`;
     h+=BASICS.map(b=>`<li>${ICO[b.k]}<div><h3>${T(b.n)} <span class="sym">${kd(b.sy)}</span></h3><p>${T(b.t)}</p><button type="button" class="see" data-see="${b.k}">${T('មើលក្នុងមន្ទីរពិសោធន៍')}</button></div></li>`).join('')+'</ul>';
     h+=`<p class="need">${T('ចុចលើប្រអប់លេខក្រោមរូបខាងលើ ដើម្បីអានពាក្យទាំងនេះម្តងទៀតពេលណាក៏បាន។')}</p><button type="button" class="go" data-go="1">${T('ខ្ញុំយល់ហើយ · ទៅទាយ')}</button>`;
   }else if(L.step===1){
@@ -560,24 +555,21 @@ function panel(){
     h+=`<button type="button" class="go" data-go="2" ${ok?'':'disabled'}>${T('ចាប់ផ្តើមសាកល្បង')}</button>${ok?'':`<p class="need">${T('សូមជ្រើសចម្លើយទាំងពីរសិន')}</p>`}`;
   }else if(L.step===2){
     const k=L.tasks.findIndex(v=>!v);
-    h=`<h2>${T('សាកល្បងក្នុងមន្ទីរពិសោធន៍')}</h2><p>${T('ធ្វើកិច្ចការទាំង 5 ខាងក្រោម។ កិច្ចការ 1 ដល់ 4 នៅផ្ទាំង “ធុងទឹក” ហើយកិច្ចការ 5 នៅផ្ទាំង “ម៉ាស៊ីនលើក”។')}</p><ol class="tasks">`;
+    h=`<h2>${T('សាកល្បងក្នុងមន្ទីរពិសោធន៍')}</h2><p>${T('ធ្វើកិច្ចការទាំង 4 ខាងក្រោម នៅផ្ទាំង “ធុងទឹក”។')}</p><ol class="tasks">`;
     h+=TASKS.map((t,i)=>`<li class="${L.tasks[i]?'ok':''} ${i===k?'now':''}"><span class="tk">${L.tasks[i]?'✓':kd(i+1)}</span><span>${T(t.t)}${L.tasks[i]?`<span class="obs">${T(t.o)}</span>`:''}</span></li>`).join('')+'</ol>';
     const ok=unlocked(3);
     h+=`<button type="button" class="go" data-go="3" ${ok?'':'disabled'}>${T('មើលច្បាប់')}</button>${ok?'':`<p class="need">${T('បញ្ចប់កិច្ចការទាំងអស់សិន')}</p>`}`;
   }else if(L.step===3){
     const m=jar(),q=press();
     h=`<h2>${T('អ្វីដែលអ្នកបានរកឃើញ')}</h2>`;
-    h+=`<div class="rule"><h3>${T('1. សម្ពាធក្នុងវត្ថុរាវ')}</h3><p class="law">p = d × h</p><p>${T('សម្ពាធ p (Pa) ស្មើនឹងទម្ងន់មាឌ d (N/m³) គុណនឹងជម្រៅ h (m)។ កាន់តែជ្រៅ ឬវត្ថុរាវកាន់តែធ្ងន់ សម្ពាធកាន់តែធំ។ នៅជម្រៅដូចគ្នា សម្ពាធស្មើគ្នាគ្រប់ទិស។')}</p>`;
+    h+=`<div class="rule"><h3>${T('សម្ពាធក្នុងវត្ថុរាវ')}</h3><p class="law">p = d × h</p><p>${T('សម្ពាធ p (Pa) ស្មើនឹងទម្ងន់មាឌ d (N/m³) គុណនឹងជម្រៅ h (m)។ កាន់តែជ្រៅ ឬវត្ថុរាវកាន់តែធ្ងន់ សម្ពាធកាន់តែធំ។ នៅជម្រៅដូចគ្នា សម្ពាធស្មើគ្នាគ្រប់ទិស។')}</p>`;
     h+=`<div class="live">${T('ឧបករណ៍វាស់របស់អ្នកក្នុង'+LIQ[J.liq].n+'៖')}<b>${kd(`p = ${num(m.d)} N/m³ × ${num(m.h)} m = ${num(m.p)} Pa`)}</b></div>`;
     h+=`<p>${T('មើលច្បាប់នេះក្នុងជីវិតពិត៖')}</p><div class="lifes"><button type="button" class="see" data-life="tower">${T('ប៉មទឹក')}</button><button type="button" class="see" data-life="dam">${T('ទំនប់')}</button><button type="button" class="see" data-life="diver">${T('មុជទឹក')}</button></div></div>`;
-    h+=`<div class="rule"><h3>${T('2. ការបញ្ជូនសម្ពាធ និងម៉ាស៊ីនលើកធារាសាស្ត្រ')}</h3><p class="law">F₂ ÷ F₁ = S₂ ÷ S₁</p><p>${T('ពីស្តុងតូចបង្កើតសម្ពាធ p = F₁ ÷ S₁។ តាមច្បាប់ប៉ាស្កាល់ សម្ពាធនេះបញ្ជូនទៅពីស្តុងធំស្មើៗគ្នា ដូច្នេះ F₂ = p × S₂។ ពីស្តុងធំមានក្រឡាផ្ទៃធំជាងប៉ុន្មានដង កម្លាំងក៏ធំជាងប៉ុណ្ណោះដង។')}</p>`;
-    h+=`<div class="live">${T('ម៉ាស៊ីនរបស់អ្នក៖')}<b>${kd(`p = ${num(P.F)} N ÷ ${q.s1} m² = ${num(q.p)} Pa`)}</b><b>${kd(`F₂ = ${num(q.p)} Pa × ${q.s2} m² = ${num(q.F2)} N`)}</b></div>`;
-    h+=`<p>${T('តែមិនមែនបានទាំងអស់ទេ៖ កម្លាំងធំឡើង តែចម្ងាយខ្លីចុះ។ ពីស្តុងតូចចុះ 20 cm ពីស្តុងធំឡើងតែ 20 × S₁ ÷ S₂ cm។ ហេតុនេះហើយ ជាងត្រូវរុញច្រើនដងទើបលើកឡានបានខ្ពស់។')}</p></div>`;
     h+=`<h3>${T('ការទាយរបស់អ្នក')}</h3><ul class="pred">`+PRED.map((p,i)=>{const a=L.pred[i],y=a===p.a;return `<li>${T((i+1)+'. អ្នកទាយ៖ '+(a!==null?p.o[a]:'—'))} · ${y?`<span class="y">${T('ត្រូវ')}</span>`:`<span class="n">${T('ចម្លើយពិត៖')}</span> ${T(p.o[p.a])}`}</li>`}).join('')+'</ul>';
-    h+=`<p class="en">${T('ពាក្យជាភាសាអង់គ្លេស៖')} ${T('សម្ពាធ')} = pressure · ${T('ជម្រៅ')} = depth · ${T('ទម្ងន់មាឌ')} = specific weight · ${T('ពីស្តុង')} = piston · ${T('ច្បាប់ប៉ាស្កាល់')} = Pascal's law</p>`;
+    h+=`<p class="en">${T('ពាក្យជាភាសាអង់គ្លេស៖')} ${T('សម្ពាធ')} = pressure · ${T('ជម្រៅ')} = depth · ${T('ទម្ងន់មាឌ')} = specific weight</p>`;
     h+=`<button type="button" class="go" data-go="4">${T('ទៅសំណួរ')}</button>`;
   }else if(L.done){
-    h=`<h2>${T('អស្ចារ្យ! អ្នកបានបញ្ចប់មេរៀននេះ។')}</h2><p class="score">${kd(L.score+'/'+QS.length)}</p><p style="text-align:center">${T('សំណួរដែលអ្នកឆ្លើយត្រូវលើកដំបូង')}</p><p>${T('មេរៀនបន្ទាប់៖ កម្លាំង ម៉ាស និងចលនា ថ្នាក់ទី 8 (នឹងមកដល់ឆាប់ៗ)')}</p><button type="button" class="go" data-again="1">${T('ធ្វើមេរៀនម្តងទៀត')}</button>`;
+    h=`<h2>${T('អស្ចារ្យ! អ្នកបានបញ្ចប់មេរៀននេះ។')}</h2><p class="score">${kd(L.score+'/'+QS.length)}</p><p style="text-align:center">${T('សំណួរដែលអ្នកឆ្លើយត្រូវលើកដំបូង')}</p><p>${T('មេរៀនបន្ទាប់ក្នុងភូមិ៖')} <a href="../lift-lab/">${T('ហាងជួសជុល · ម៉ាស៊ីនលើកធារាសាស្ត្រ')}</a></p><button type="button" class="go" data-again="1">${T('ធ្វើមេរៀនម្តងទៀត')}</button>`;
   }else{
     const Q=QS[L.q];
     h=`<p class="qn">${T('សំណួរ '+(L.q+1)+'/'+QS.length)}</p><div class="bar"><i style="width:${(L.q/QS.length*100).toFixed(0)}%"></i></div><h2>${T(Q.q.replace(/\d{4,}/g,num))}</h2>`;
